@@ -1,0 +1,86 @@
+<template>
+    <view class="page-width">
+	    <form report-submit v-on:submit="getFormId">
+		    <view class="page-width switch-tab dir-left-nowrap">
+				<block v-for="(item,index) in list" :key="index">
+					<button class="box-grow-1 item" v-on:click="setTab(item.key)" formType="submit">
+					    <text :class="[`${tab_status === item.key ? theme + '-border-bottom' : 'default'}`, `${tab_status === item.key ? theme + '-color' : 'default-color'}`, `text`]">{{item.name}}</text>
+					</button>
+				</block>
+		    </view>
+	    </form>
+    </view>
+</template>
+
+<script>
+	
+    export default {
+        name: 'switch-tab',
+        
+        props: {
+            theme: String,
+        },
+
+        data() {
+            return {
+              tab_status: 0,
+			  list: [
+				  {
+					  key: 0,
+					  name: '我送出的'
+				  },
+				  {
+					  key: 1,
+					  name: '我收到的'
+				  },
+				  {
+					  key: 2,
+					  name: '我参与的'
+				  }
+			  ]
+            }
+        },
+
+        methods: {
+          getFormId() {},
+
+          setTab(data) {
+              this.$emit('setTab', data);
+              this.tab_status = data;
+          },
+        },
+
+    }
+</script>
+
+<style scoped lang="scss">
+    @import "../../css/gift.scss";
+    .switch-tab {
+        .item {
+            text-align: center;
+            background-color: #f7f7f7;
+	        border: none;
+	        margin: 0;
+	        height: #{104upx};
+	        line-height: #{104upx};
+	        border-radius: 0;
+        }
+    }
+
+    // 文字
+    .text {
+        display: inline-block;
+        font-size: #{28upx};
+        line-height: #{60upx};
+	    border-bottom-width: #{2upx};
+	    border-bottom-style: solid;
+    }
+    
+	.default {
+		border-bottom-color: transparent;
+	}
+	
+	.default-color {
+		color: #666666;
+	}
+</style>
