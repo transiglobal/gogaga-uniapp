@@ -4,7 +4,8 @@
             <view class="refund-box">
                 <view class="goods-info">
                     <app-jump-button :url="refundDetail.page_url">
-                        <app-order-goods-info :goods="refundDetail.goods_info" :is-last-one="false" :plugin-data="refundDetail.plugin_data" :plugin-index="0">
+                        <app-order-goods-info :goods="refundDetail.goods_info" :is-last-one="false"
+                            :plugin-data="refundDetail.plugin_data" :plugin-index="0">
                         </app-order-goods-info>
                     </app-jump-button>
                 </view>
@@ -14,8 +15,9 @@
                             货物状态
                         </span>
                         <view class="select-box" @click="setVisible('goodsStatus')">
-                            <span :class="{'active': form.goods_status, 'no-active': !form.goods_status}" class="select-label">
-                                {{form.goods_status ? goodsStatus.list[goodsStatus.index] : '请选择'}}
+                            <span :class="{ 'active': form.goods_status, 'no-active': !form.goods_status }"
+                                class="select-label">
+                                {{ form.goods_status ? goodsStatus.list[goodsStatus.index] : '请选择' }}
                             </span>
                             <image class="arrow-right" src="/static/image/icon/arrow-right.png">
                             </image>
@@ -26,8 +28,8 @@
                             退款原因
                         </span>
                         <view class="select-box" @click="setVisible('refundList')">
-                            <span :class="{'active': form.cause, 'no-active': !form.cause}" class="select-label">
-                                {{form.cause ? refundList.list[refundList.index] : '请选择'}}
+                            <span :class="{ 'active': form.cause, 'no-active': !form.cause }" class="select-label">
+                                {{ form.cause ? refundList.list[refundList.index] : '请选择' }}
                             </span>
                             <image class="arrow-right" src="/static/image/icon/arrow-right.png">
                             </image>
@@ -37,7 +39,8 @@
                         <span class="label">
                             换货原因
                         </span>
-                        <input class="text" placeholder="请输入换货原因" placeholder-style="color:#999999;font-size:28rpx;" v-model="form.cause"/>
+                        <input class="text" placeholder="请输入换货原因" placeholder-style="color:#999999;font-size:28rpx;"
+                            v-model="form.cause" />
 
                     </view>
                     <view class="content-item" v-if="form.type != 2">
@@ -45,19 +48,22 @@
                             退款金额
                         </span>
                         <span v-if="form.refund_price" class="price-label">￥</span>
-                        <input :placeholder="`最多可退款${refundDetail.refund_price_text}`" class="text price-text" placeholder-style="color:#999999;font-size:28rpx;" type="digit" v-model="form.refund_price">
+                        <input :placeholder="`最多可退款${refundDetail.refund_price_text}`" class="text price-text"
+                            placeholder-style="color:#999999;font-size:28rpx;" type="digit" v-model="form.refund_price">
                     </view>
                     <view class="content-item">
                         <span class="label">
                             备注信息
                         </span>
-                        <input class="text" placeholder="最多可填200个字" placeholder-style="color:#999999;font-size:28rpx;" v-model="form.remark"/>
+                        <input class="text" placeholder="最多可填200个字" placeholder-style="color:#999999;font-size:28rpx;"
+                            v-model="form.remark" />
                     </view>
                     <view class="content-item">
                         <span class="label">
                             联系方式
                         </span>
-                        <input class="text" placeholder="请填写联系方式，便于卖家联系你 " placeholder-style="color:#999999;font-size:28rpx;" type="number" v-model="form.mobile">
+                        <input class="text" placeholder="请填写联系方式，便于卖家联系你 "
+                            placeholder-style="color:#999999;font-size:28rpx;" type="number" v-model="form.mobile">
                     </view>
                 </view>
                 <view class="upload-box">
@@ -75,8 +81,10 @@
                     提交
                 </view>
             </view>
-            <app-select height="264rpx" title="货物状态" :is-show="goodsStatus.visible" :list="goodsStatus.list" @confirm="goodsStatusChange" ></app-select>
-            <app-select title="退款原因" :is-show="refundList.visible" :list="refundList.list" @confirm="refundListChange"></app-select>
+            <app-select height="264rpx" title="货物状态" :is-show="goodsStatus.visible" :list="goodsStatus.list"
+                @confirm="goodsStatusChange"></app-select>
+            <app-select title="退款原因" :is-show="refundList.visible" :list="refundList.list"
+                @confirm="refundListChange"></app-select>
         </view>
     </app-layout>
 </template>
@@ -289,7 +297,8 @@ export default {
             this[key].visible = true;
         }
     },
-    onLoad(options) { this.$commonLoad.onload(options);
+    onLoad(options) {
+        this.$commonLoad.onload(options);
         this.form.id = options.id;
         this.form.type = options.type;
         this.getRefundDetail();
@@ -304,53 +313,53 @@ export default {
     position: absolute;
     width: 100%;
     height: 100%;
-    padding: 24#{rpx};
+    padding: 24rpx;
 
     .goods-info {
         background: #ffffff;
-        border-radius: 16#{rpx};
-        padding: 28#{rpx};
-        margin-bottom: 24#{rpx};
+        border-radius: 16rpx;
+        padding: 28rpx;
+        margin-bottom: 24rpx;
     }
 
     .upload-box {
         background: #ffffff;
-        border-radius: 16#{rpx};
-        padding:28#{rpx};
+        border-radius: 16rpx;
+        padding: 28rpx;
         display: flex;
         flex-direction: column;
-        margin-top:24#{rpx};
+        margin-top: 24rpx;
 
         .label {
-            font-size: 28#{rpx};
+            font-size: 28rpx;
             color: #353535;
-            margin-bottom:20#{rpx};
+            margin-bottom: 20rpx;
         }
     }
 
     .content {
-        margin-top:24#{rpx};
-        padding:0 28#{rpx};
+        margin-top: 24rpx;
+        padding: 0 28rpx;
         background: #ffffff;
-        border-radius: 16#{rpx};
+        border-radius: 16rpx;
         display: flex;
         flex-direction: column;
 
         .content-item {
             display: flex;
-            height: 88#{rpx};
+            height: 88rpx;
             align-items: center;
-            border-bottom:1#{rpx} solid #e2e2e2;
+            border-bottom: 1rpx solid #e2e2e2;
 
             .label {
-                font-size:28#{rpx};
+                font-size: 28rpx;
                 color: #353535;
-                width: 152#{rpx};
+                width: 152rpx;
             }
 
             .text {
                 color: #353535;
-                font-size:28#{rpx};
+                font-size: 28rpx;
                 flex-grow: 1;
             }
 
@@ -359,7 +368,7 @@ export default {
             }
 
             .price-label {
-                font-size:28#{rpx};
+                font-size: 28rpx;
                 color: #ff4544;
             }
         }
@@ -374,7 +383,7 @@ export default {
             width: 100%;
 
             .select-label {
-                font-size:28#{rpx};
+                font-size: 28rpx;
                 width: 100%;
                 white-space: nowrap;
                 text-overflow: ellipsis;
@@ -392,9 +401,9 @@ export default {
             }
 
             .arrow-right {
-                width: 12#{rpx};
-                height: 22#{rpx};
-                margin-left: 16#{rpx};
+                width: 12rpx;
+                height: 22rpx;
+                margin-left: 16rpx;
             }
         }
     }
@@ -404,17 +413,17 @@ export default {
     position: fixed;
     bottom: 0;
     width: 100%;
-    padding: 24#{rpx};
+    padding: 24rpx;
     background: #f7f7f7;
     z-index: 999;
 
     .btn {
-        border-radius: 40#{rpx};
-        height: 80#{rpx};
+        border-radius: 40rpx;
+        height: 80rpx;
         background: #ff4544;
-        padding: 24#{rpx} 0;
+        padding: 24rpx 0;
         color: #ffffff;
-        font-size: 32#{rpx};
+        font-size: 32rpx;
     }
 }
 </style>

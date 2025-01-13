@@ -4,20 +4,21 @@
             <view v-if="info.picUrl">
                 <app-image :img-src="info.picUrl" mode="widthFix" width="750rpx" height="auto"></app-image>
             </view>
-            <view :style="{'background-image':  `url(${info.bgPicUrl ? info.bgPicUrl : ''})`,paddingTop: timerStr ? `${info.c_padding_top}rpx`: 0}"
-                  class="timer dir-top-nowrap"
-                  >
-                <view v-if="info.type == 1" :style="{paddingLeft: `${info.c_padding_left}px`}">
+            <view
+                :style="{ 'background-image': `url(${info.bgPicUrl ? info.bgPicUrl : ''})`, paddingTop: timerStr ? `${info.c_padding_top}rpx` : 0 }"
+                class="timer dir-top-nowrap">
+                <view v-if="info.type == 1" :style="{ paddingLeft: `${info.c_padding_left}px` }">
                     <template v-if="timerStr">
-                        <view :style="{color: info.title_color}" class="time-label">{{ titleText}}</view>
-                        <view :style="{color: info.text_color}">{{ timerStr }}</view>
+                        <view :style="{ color: info.title_color }" class="time-label">{{ titleText }}</view>
+                        <view :style="{ color: info.text_color }">{{ timerStr }}</view>
                     </template>
-                    <view v-else :style="{color: info.title_color}" class="time-label" style="line-height: 140rpx">{{ titleText}}</view>
+                    <view v-else :style="{ color: info.title_color }" class="time-label" style="line-height: 140rpx">{{
+                        titleText}}</view>
                 </view>
-                <view v-if="info.type == 2" class="diy-timer-type2" :style="{paddingLeft: `${info.c_padding_left}px`}">
+                <view v-if="info.type == 2" class="diy-timer-type2" :style="{ paddingLeft: `${info.c_padding_left}px` }">
                     <template v-if="timerStr">
-                        <view :style="{color: info.title_color}" class="time-label">{{ titleText }}</view>
-                        <view :style="{color: info.place_text_color}" class="dir-left-nowrap cross-center">
+                        <view :style="{ color: info.title_color }" class="time-label">{{ titleText }}</view>
+                        <view :style="{ color: info.place_text_color }" class="dir-left-nowrap cross-center">
                             <view class="time-box main-center cross-center" :style="[typeFour]">{{ realTime.d }}</view>
                             <view class="time-text">天</view>
                             <view class="time-box main-center cross-center" :style="[typeFour]">{{ realTime.h }}</view>
@@ -28,17 +29,18 @@
                             <view class="time-text">秒</view>
                         </view>
                     </template>
-                    <view v-else :style="{color: info.title_color}" class="time-label" style="line-height: 140rpx">{{ titleText}}</view>
+                    <view v-else :style="{ color: info.title_color }" class="time-label" style="line-height: 140rpx">{{
+                        titleText}}</view>
                 </view>
                 <view v-if="info.type == 3" class="diy-timer-type3">
                     <template v-if="timerStr">
-                        <view :style="{color: info.title_color}"
-                              class="dir-left-nowrap cross-center main-center time-label">
-                            <view class="line" :style="{borderColor: info.title_color}"></view>
+                        <view :style="{ color: info.title_color }"
+                            class="dir-left-nowrap cross-center main-center time-label">
+                            <view class="line" :style="{ borderColor: info.title_color }"></view>
                             <view style="margin: 0 18rpx;line-height: 1">{{ titleText }}</view>
-                            <view class="line" :style="{borderColor: info.title_color}"></view>
+                            <view class="line" :style="{ borderColor: info.title_color }"></view>
                         </view>
-                        <view :style="{color: info.place_text_color}" class="dir-left-nowrap cross-center main-center">
+                        <view :style="{ color: info.place_text_color }" class="dir-left-nowrap cross-center main-center">
                             <view class="time-box main-center cross-center" :style="[typeFour]">
                                 {{ realTime.d }}
                             </view>
@@ -51,16 +53,17 @@
                             <view class="time-text">秒</view>
                         </view>
                     </template>
-                    <view v-else :style="{color: info.title_color,height: 'inherit'}"
-                          class="dir-left-nowrap cross-center main-center time-label">
-                        <view class="line" :style="{borderColor: info.title_color}"></view>
+                    <view v-else :style="{ color: info.title_color, height: 'inherit' }"
+                        class="dir-left-nowrap cross-center main-center time-label">
+                        <view class="line" :style="{ borderColor: info.title_color }"></view>
                         <view style="margin: 0 18rpx;line-height: 1;font-size: 45rpx">{{ titleText }}</view>
-                        <view class="line" :style="{borderColor: info.title_color}"></view>
+                        <view class="line" :style="{ borderColor: info.title_color }"></view>
                     </view>
                 </view>
                 <view v-if="info.type == 4" class="diy-timer-type4">
-                    <view v-if="timerStr" :style="{color: info.place_text_color}" class="dir-left-nowrap cross-center main-center">
-                        <view :style="{color: info.title_color}" class="t-omit" style="margin-right: 18rpx">
+                    <view v-if="timerStr" :style="{ color: info.place_text_color }"
+                        class="dir-left-nowrap cross-center main-center">
+                        <view :style="{ color: info.title_color }" class="t-omit" style="margin-right: 18rpx">
                             {{ titleText }}
                         </view>
                         <view class="time-box main-center cross-center" :style="[typeFour]">{{ realTime.d }}</view>
@@ -71,7 +74,8 @@
                         <view class="time-text">:</view>
                         <view class="time-box main-center cross-center" :style="[typeFour]">{{ realTime.s }}</view>
                     </view>
-                    <view v-else :style="{color: info.title_color,textAlign: 'center',paddingTop: '86rpx'}" class="t-omit">
+                    <view v-else :style="{ color: info.title_color, textAlign: 'center', paddingTop: '86rpx' }"
+                        class="t-omit">
                         {{ titleText }}
                     </view>
                 </view>
@@ -81,7 +85,7 @@
 </template>
 
 <script>
-import {mapState} from 'vuex';
+import { mapState } from 'vuex';
 
 export default {
     name: "app-timer",
@@ -94,7 +98,7 @@ export default {
             startTime: null,
             endTime: null,
             timerStr: null,
-            realTime: {d: '00', h: '00', m: '00', s: '00'}
+            realTime: { d: '00', h: '00', m: '00', s: '00' }
         };
     },
     computed: {
@@ -102,7 +106,7 @@ export default {
             appImg: state => state.mallConfig.__wxapp_img
         }),
         titleText() {
-            let {title_before, title_progress, title_after} = this.info;
+            let { title_before, title_progress, title_after } = this.info;
             if (this.startTime) {
                 return title_before;
             }
@@ -114,7 +118,7 @@ export default {
             }
         },
         typeFour() {
-            let {bg_color, text_color} = this.info;
+            let { bg_color, text_color } = this.info;
             return {
                 background: bg_color,
                 color: text_color,
@@ -172,73 +176,75 @@ export default {
 
 <style scoped lang="scss">
 .diy-timer-type2 .time-label {
-    font-size: 28#{rpx};
+    font-size: 28rpx;
     color: #FFFFFF;
-    line-height: 40#{rpx};
-    margin-bottom: 6#{rpx};
+    line-height: 40rpx;
+    margin-bottom: 6rpx;
 }
 
 .diy-timer-type2 .time-box {
-    width: 42#{rpx};
-    line-height: 40#{rpx};
-    font-size: 28#{rpx};
-    border-radius: 4#{rpx};
+    width: 42rpx;
+    line-height: 40rpx;
+    font-size: 28rpx;
+    border-radius: 4rpx;
 }
 
 .diy-timer-type2 .time-text {
-    margin: 0 4#{rpx};
+    margin: 0 4rpx;
 }
 
-.diy-timer-type3,.diy-timer-type4 {
+.diy-timer-type3,
+.diy-timer-type4 {
     height: 100%;
 }
+
 .diy-timer-type3 .time-label {
-    font-size: 30#{rpx};
+    font-size: 30rpx;
     width: 100%;
-    margin-bottom: 10#{rpx};
+    margin-bottom: 10rpx;
 }
 
 .diy-timer-type3 .time-box {
-    width: 68#{rpx};
-    line-height: 64#{rpx};
-    font-size: 45#{rpx};
-    border-radius: 6#{rpx};
+    width: 68rpx;
+    line-height: 64rpx;
+    font-size: 45rpx;
+    border-radius: 6rpx;
 }
 
 .diy-timer-type3 .time-text {
-    margin: 0 18#{rpx};
+    margin: 0 18rpx;
 }
 
 .diy-timer-type3 .line {
     height: 1px;
-    width: 60#{rpx};
+    width: 60rpx;
     border-top-style: dashed;
     border-top-width: 1px;
 }
 
 .diy-timer-type4 .time-label {
-    font-size: 56#{rpx};
+    font-size: 56rpx;
     line-height: 1;
     text-align: center;
     font-weight: 800;
     width: 100%;
-    margin-bottom: 20#{rpx};
+    margin-bottom: 20rpx;
 }
 
 .diy-timer-type4 .time-box {
-    width: 42#{rpx};
-    line-height: 40#{rpx};
-    font-size: 28#{rpx};
-    border-radius: 4#{rpx};
+    width: 42rpx;
+    line-height: 40rpx;
+    font-size: 28rpx;
+    border-radius: 4rpx;
 }
 
 .diy-timer-type4 .time-text {
-    margin: 0 8#{rpx};
+    margin: 0 8rpx;
 }
 
 .timer {
     width: 100%;
-    height: 140#{rpx};
+    height: 140rpx;
     font-size: $uni-font-size-general-one;
     color: #ffffff;
     background-color: white;

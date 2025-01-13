@@ -1,62 +1,48 @@
 <template>
     <view class="diy-form-uimage dir-top-nowrap" :style="[boxStyle]">
-        <view class="_diy-form-label"
-              :style="{ color: data.title_color}"
-              :class="{required: data.is_required}">
+        <view class="_diy-form-label" :style="{ color: data.title_color }" :class="{ required: data.is_required }">
             {{ data.title }}
         </view>
-        <view v-if="data.type === 'ordinary'" class="dir-left-wrap cross-center"
-              :style="[uploadStyle]">
-            <view
-                v-for="(image,index) of imageList" :key="index"
-                @click="previewImage(index)"
+        <view v-if="data.type === 'ordinary'" class="dir-left-wrap cross-center" :style="[uploadStyle]">
+            <view v-for="(image, index) of imageList" :key="index" @click="previewImage(index)"
                 class="ordinary-pic img-list dir-left-nowrap cross-center main-center"
-                :style="{backgroundColor: data.ordinary_bg_color}">
+                :style="{ backgroundColor: data.ordinary_bg_color }">
                 <image :src="appImg.uimage_close" class="close" @click.stop="delImage"></image>
                 <image :src="image" class="img"></image>
             </view>
-            <view
-                v-if="imageList.length < data.max_num"
-                @click="chooseImage(-1)"
+            <view v-if="imageList.length < data.max_num" @click="chooseImage(-1)"
                 class="ordinary-pic dir-left-nowrap cross-center main-center"
-                :style="{backgroundColor: data.ordinary_bg_color}">
+                :style="{ backgroundColor: data.ordinary_bg_color }">
                 <image :src="appImg.uimage_photo"></image>
             </view>
-            <view class="ordinary-text" v-if="!imageList || !imageList.length"
-                  :style="{color: data.place_color}">
+            <view class="ordinary-text" v-if="!imageList || !imageList.length" :style="{ color: data.place_color }">
                 最多上传{{ data.max_num }}张
             </view>
         </view>
         <view v-if="data.type === 'idcard'" class="dir-left-nowrap cross-center main-between">
-            <view class="f-idcard cross-center main-center box-grow-0"
-                  :style="[uploadStyle]" @click="chooseImage(0)">
-                <image mode="aspectFit" style="height:100%;width:100%" v-if="imageList && imageList[0]" :src="imageList[0]"></image>
+            <view class="f-idcard cross-center main-center box-grow-0" :style="[uploadStyle]" @click="chooseImage(0)">
+                <image mode="aspectFit" style="height:100%;width:100%" v-if="imageList && imageList[0]"
+                    :src="imageList[0]"></image>
                 <image v-else class="idcard-box-pic" :src="appImg.uimage_idcard_l"></image>
-                <view class="idcard-alone main-center cross-center"
-                      :style="{background: data.icon_bg_color}"
-                >
+                <view class="idcard-alone main-center cross-center" :style="{ background: data.icon_bg_color }">
                     <image class="idcard-photo" :src="appImg.uimage_photo_white"></image>
                 </view>
             </view>
-            <view class="f-idcard cross-center main-center box-grow-0"
-                  :style="[uploadStyle]" @click="chooseImage(1)">
-                <image mode="aspectFit" style="height: 100%;width: 100%" v-if="imageList && imageList[1]" :src="imageList[1]"></image>
+            <view class="f-idcard cross-center main-center box-grow-0" :style="[uploadStyle]" @click="chooseImage(1)">
+                <image mode="aspectFit" style="height: 100%;width: 100%" v-if="imageList && imageList[1]"
+                    :src="imageList[1]"></image>
                 <image v-else class="idcard-box-pic" :src="appImg.uimage_idcard_r"></image>
-                <view class="idcard-alone main-center cross-center"
-                      :style="{background: data.icon_bg_color}"
-                >
+                <view class="idcard-alone main-center cross-center" :style="{ background: data.icon_bg_color }">
                     <image class="idcard-photo" :src="appImg.uimage_photo_white"></image>
                 </view>
             </view>
         </view>
         <view v-if="data.type === 'license'" class="dir-left-nowrap cross-center">
-            <view class="f-idcard f-license cross-center main-center"
-                  :style="[uploadStyle]" @click="chooseImage(0)">
-                <image mode="aspectFit" style="height: 100%;width: 100%" v-if="imageList && imageList[0]" :src="imageList[0]"></image>
+            <view class="f-idcard f-license cross-center main-center" :style="[uploadStyle]" @click="chooseImage(0)">
+                <image mode="aspectFit" style="height: 100%;width: 100%" v-if="imageList && imageList[0]"
+                    :src="imageList[0]"></image>
                 <image v-else class="idcard-box-pic" :src="appImg.uimage_license"></image>
-                <view class="idcard-alone main-center cross-center"
-                      :style="{background: data.icon_bg_color}"
-                >
+                <view class="idcard-alone main-center cross-center" :style="{ background: data.icon_bg_color }">
                     <image class="idcard-photo" :src="appImg.uimage_photo_white"></image>
                 </view>
             </view>
@@ -65,7 +51,7 @@
 </template>
 
 <script>
-import {mapState} from "vuex";
+import { mapState } from "vuex";
 import uploadFile from "@/core/upload";
 
 export default {
@@ -136,7 +122,7 @@ export default {
     },
     methods: {
         validateRules() {
-            let {min_num, max_num, is_required} = this.data;
+            let { min_num, max_num, is_required } = this.data;
             let length = this.imageList;
             if (is_required == 0) {
                 return true;
@@ -175,7 +161,7 @@ export default {
             } = self;
             // #ifdef MP
             uni.chooseImage({
-                count: self.data.type === 'ordinary' ? Number(self.data.max_num) - imageList.length: 1,
+                count: self.data.type === 'ordinary' ? Number(self.data.max_num) - imageList.length : 1,
                 success: function (e) {
                     for (let i in e.tempFilePaths) {
                         // if (i >= (maxNum - imageList.length)) {
@@ -235,7 +221,7 @@ export default {
 
             // #ifdef H5
             uni.chooseImage({
-                count: self.data.type === 'ordinary' ? Number(self.data.max_num) - imageList.length: 1,
+                count: self.data.type === 'ordinary' ? Number(self.data.max_num) - imageList.length : 1,
                 success: function (e) {
                     for (let i in e.tempFilePaths) {
                         // if (i >= (maxNum - imageList.length)) {
@@ -253,7 +239,7 @@ export default {
                             let dataURL = canvas.toDataURL("image/" + ext);
                             uploadFile({
                                 url: self.$api.upload.file,
-                                success: function ({res, header}) {
+                                success: function ({ res, header }) {
                                     self.$request({
                                         url: self.$api.upload.file + '&name=base64',
                                         header: header,
@@ -300,26 +286,26 @@ export default {
 
 ._diy-form-label.required:after {
     content: '*';
-    margin-left: 6#{rpx};
+    margin-left: 6rpx;
     color: #FF4544;
 }
 
 .diy-form-uimage {
     .idcard-photo {
-        height: 60#{rpx};
-        width: 60#{rpx};
+        height: 60rpx;
+        width: 60rpx;
         display: block;
     }
 
     .ordinary-pic {
-        height: 100#{rpx};
-        width: 100#{rpx};
-        border-radius: 10#{rpx};
-        margin: 10#{rpx} 17#{rpx} 28#{rpx};
+        height: 100rpx;
+        width: 100rpx;
+        border-radius: 10rpx;
+        margin: 10rpx 17rpx 28rpx;
 
-        > image {
-            height: 60#{rpx};
-            width: 60#{rpx};
+        >image {
+            height: 60rpx;
+            width: 60rpx;
             display: block;
         }
     }
@@ -329,10 +315,10 @@ export default {
 
         .close {
             position: absolute;
-            top: -18#{rpx};
-            right: -18#{rpx};
-            height: 36#{rpx};
-            width: 36#{rpx};
+            top: -18rpx;
+            right: -18rpx;
+            height: 36rpx;
+            width: 36rpx;
             display: block;
             z-index: 1;
         }
@@ -348,42 +334,42 @@ export default {
         margin-left: auto;
         color: #545B60;
         margin-bottom: #{16rpx};
-        font-size: 24#{rpx};
+        font-size: 24rpx;
     }
 
     .f-idcard {
         overflow: hidden;
-        height: 200#{rpx};
-        width: 340#{rpx};
+        height: 200rpx;
+        width: 340rpx;
         position: relative;
 
         .idcard-box-pic {
-            height: 134#{rpx};
-            width: 214#{rpx};
+            height: 134rpx;
+            width: 214rpx;
             display: block;
         }
 
         .idcard-alone {
             opacity: 0.5;
             position: absolute;
-            top: 50#{rpx};
-            left: 115#{rpx};
+            top: 50rpx;
+            left: 115rpx;
             border-radius: 50%;
-            height: 100#{rpx};
-            width: 100#{rpx};
+            height: 100rpx;
+            width: 100rpx;
         }
     }
 
     .f-idcard.f-license {
-        width: 340#{rpx};
+        width: 340rpx;
 
         .idcard-box-pic {
-            height: 174#{rpx};
-            width: 214#{rpx};
+            height: 174rpx;
+            width: 214rpx;
             display: block;
 
             .idcard-alone {
-                top: 36#{rpx};
+                top: 36rpx;
             }
         }
     }

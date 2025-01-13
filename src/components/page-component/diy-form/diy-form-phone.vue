@@ -1,59 +1,41 @@
 <template>
     <view class="diy-form-phone dir-top-nowrap" :style="[boxStyle]">
-        <view class="_diy-form-label"
-              :style="{ color: data.title_color}"
-              v-if="data.list_style != 3"
-              :class="{required: data.is_required}">
+        <view class="_diy-form-label" :style="{ color: data.title_color }" v-if="data.list_style != 3"
+            :class="{ required: data.is_required }">
             {{ data.title }}
         </view>
         <view :style="[inputStyle]" style="margin-bottom: 40rpx" class="dir-left-nowrap cross-center">
-            <view class="_diy-form-label left box-grow-0"
-                  :style="{ color: data.title_color}"
-                  v-if="data.list_style == 3"
-                  :class="{required: data.is_required}">
+            <view class="_diy-form-label left box-grow-0" :style="{ color: data.title_color }"
+                v-if="data.list_style == 3" :class="{ required: data.is_required }">
                 {{ calcTextWidth(data.title) }}
             </view>
-            <view class="p-input box-grow-1" :class="{right: data.list_style == 3}">
-                <app-input type="digit"
-                           v-model="form.mobile"
-                           :placeholder="data.place_text"
-                           :padding-left="0"
-                           :color="data.in_color"
-                           background-color="inherit"
-                           :placeholder-style="`color:${data.place_color};font-size: 30rpx`"
-                ></app-input>
+            <view class="p-input box-grow-1" :class="{ right: data.list_style == 3 }">
+                <app-input type="digit" v-model="form.mobile" :placeholder="data.place_text" :padding-left="0"
+                    :color="data.in_color" background-color="inherit"
+                    :placeholder-style="`color:${data.place_color};font-size: 30rpx`"></app-input>
             </view>
 
         </view>
 
-        <view class="_diy-form-label"
-              :style="{ color: data.title_color}"
-              v-if="data.list_style != 3"
-              :class="{required: data.is_required}">
+        <view class="_diy-form-label" :style="{ color: data.title_color }" v-if="data.list_style != 3"
+            :class="{ required: data.is_required }">
             验证码
         </view>
 
         <view :style="[inputStyle]" class="dir-left-nowrap cross-center">
-            <view class="_diy-form-label left box-grow-0"
-                  :style="{ color: data.title_color}"
-                  v-if="data.list_style == 3"
-                  :class="{required: data.is_required}">
+            <view class="_diy-form-label left box-grow-0" :style="{ color: data.title_color }"
+                v-if="data.list_style == 3" :class="{ required: data.is_required }">
                 验证码
             </view>
             <view class="dir-left-nowrap box-grow-1 cross-center main-between">
-                <view class="p-input box-grow-1" :class="{right: data.list_style == 3}">
-                    <app-input type="text"
-                               v-model="form.check"
-                               placeholder="请输入验证码"
-                               :padding-left="0"
-                               background-color="inherit"
-                               :color="data.in_color"
-                               :placeholder-style="`color:${data.place_color};font-size: 30rpx`"
-                    ></app-input>
+                <view class="p-input box-grow-1" :class="{ right: data.list_style == 3 }">
+                    <app-input type="text" v-model="form.check" placeholder="请输入验证码" :padding-left="0"
+                        background-color="inherit" :color="data.in_color"
+                        :placeholder-style="`color:${data.place_color};font-size: 30rpx`"></app-input>
                 </view>
                 <view class="box-grow-0" v-if="is_send" :style="[btnStyle('send')]">已发送{{ second }}S</view>
                 <view class="box-grow-0" v-else :disabled="inputDisabled" :style="[btnStyle('nosend')]"
-                      @click="handleSend">发送
+                    @click="handleSend">发送
                 </view>
             </view>
         </view>
@@ -98,13 +80,13 @@ export default {
     methods: {
         handleSend() {
             const self = this;
-            let {mobile} = self.form;
+            let { mobile } = self.form;
 
             if (!mobile) {
-                uni.showToast({title: '请输入手机号', icon: 'none'});
+                uni.showToast({ title: '请输入手机号', icon: 'none' });
                 return false;
             }
-            if(self.inputDisabled){
+            if (self.inputDisabled) {
                 return;
             }
             self.inputDisabled = true;
@@ -117,7 +99,7 @@ export default {
                 },
                 method: 'POST',
             }).then(e => {
-                let {code, msg} = e;
+                let { code, msg } = e;
                 self.inputDisabled = false;
 
                 if (code === 0) {
@@ -139,10 +121,10 @@ export default {
                     }
 
                     time();
-                    uni.showToast({title: msg});
+                    uni.showToast({ title: msg });
                 } else {
                     this.inputDisabled = false;
-                    uni.showToast({title: msg, icon: 'none'});
+                    uni.showToast({ title: msg, icon: 'none' });
                 }
             });
         },
@@ -231,7 +213,7 @@ export default {
 
 ._diy-form-label.required:after {
     content: '*';
-    margin-left: 6#{rpx};
+    margin-left: 6rpx;
     color: #FF4544;
 }
 
@@ -239,12 +221,13 @@ export default {
     ._diy-form-label.left {
         padding: 0;
         margin: 0;
-        width: 140#{rpx};
+        width: 140rpx;
     }
 
     .p-input {
-        height: 84#{rpx};
+        height: 84rpx;
     }
+
     .p-input.right {
         text-align: right;
     }

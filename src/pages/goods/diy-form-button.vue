@@ -1,10 +1,9 @@
 <template>
     <view>
         <u-popup v-model="showInfo" mask :safeAreaInsetBottom="true" border-radius="14" mode="bottom"
-                 @close="showInfo = false">
-            <view :style="{marginBottom: `${botNavHei}rpx`}" class="bd-model"
-                  style="width: 750upx;display:block"
-                  @touchmove.stop.prevent>
+            @close="showInfo = false">
+            <view :style="{ marginBottom: `${botNavHei}rpx` }" class="bd-model" style="width: 750upx;display:block"
+                @touchmove.stop.prevent>
                 <view class="form-info dir-top-nowrap">
                     <view class="form-head box-grow-0 dir-left-nowrap cross-center main-between">
                         <view>总计</view>
@@ -15,8 +14,8 @@
                         <view class="dir-left-nowrap main-between cross-center">
                             <view class="dir-left-nowrap cross-center" @click="showItemInfo = !showItemInfo">
                                 <view style="color:#999999">商品价格</view>
-                                <view :style="{transform: showItemInfo?  'rotate(180deg)' : 'rotate(0deg)'}"
-                                      class="showItemInfo dir-left-nowrap cross-center main-center">
+                                <view :style="{ transform: showItemInfo ? 'rotate(180deg)' : 'rotate(0deg)' }"
+                                    class="showItemInfo dir-left-nowrap cross-center main-center">
                                     <view></view>
                                     <view></view>
                                 </view>
@@ -25,12 +24,11 @@
                         </view>
                     </view>
                     <view v-if="showItemInfo" class="calc-box">
-                        <scroll-view class="scroll-view calc-swiper" enhanced scroll-with-animation
-                                     scroll-y
-                                     style="max-height: calc(41vh - 72px);">
-                            <view v-for="(item,index) of allData" :key="index" class="calc-box-item">
-                                <view v-for="(i,index2) in item" :key="index2"
-                                      :index="index2" class="calc-box-c dir-left-nowrap main-between cross-center">
+                        <scroll-view class="scroll-view calc-swiper" enhanced scroll-with-animation scroll-y
+                            style="max-height: calc(41vh - 72px);">
+                            <view v-for="(item, index) of allData" :key="index" class="calc-box-item">
+                                <view v-for="(i, index2) in item" :key="index2" :index="index2"
+                                    class="calc-box-c dir-left-nowrap main-between cross-center">
                                     <view>{{ i.label }}</view>
                                     <view>{{ i.value }}</view>
                                 </view>
@@ -43,7 +41,7 @@
         <view :style="[boxStyle]" class="dir-left-nowrap cross-center main-between form-fixed">
             <view class="dir-left-nowrap cross-bottom">
                 <view v-show="calcError" style="color: #FF4544;font-size: 22rpx;max-width: 264rpx">
-{{ErrorMsg}}
+                    {{ ErrorMsg }}
                 </view>
                 <view v-show="!calcError" class="dir-left-nowrap cross-bottom">
                     <view style="font-size: 32rpx;line-height: 1;margin-bottom: 2px">￥</view>
@@ -53,8 +51,8 @@
             <view class="dir-left-nowrap cross-center">
                 <view class="dir-left-nowrap cross-center" @click="showInfo = !showInfo">
                     <view class="button-info">明细</view>
-                    <view :style="{transform: showInfo?  'rotate(0deg)' : 'rotate(180deg)'}"
-                          class="jiantou dir-left-nowrap cross-center main-center">
+                    <view :style="{ transform: showInfo ? 'rotate(0deg)' : 'rotate(180deg)' }"
+                        class="jiantou dir-left-nowrap cross-center main-center">
                         <view></view>
                         <view></view>
                     </view>
@@ -71,7 +69,7 @@
 <script>
 import appModel from '../../components/basic-component/app-model/app-model.vue';
 import formValue from '../../components/page-component/diy-form/formValue.js';
-import {mapGetters} from "vuex";
+import { mapGetters } from "vuex";
 import uPopup from "../../components/basic-component/u-popup/u-popup.vue";
 import formCalc from './form-calc.js';
 
@@ -84,7 +82,7 @@ export default {
         formId: [Number, String],
         pageId: [Number, String],
     },
-    components: {appModel, uPopup,},
+    components: { appModel, uPopup, },
 
     data() {
         return {
@@ -142,7 +140,7 @@ export default {
                 lineHeight: '1',
                 border: `1px solid ${border_color || padding_color}`,
                 borderRadius: `${btn_radius}rpx`,
-                opacity: this.calcError ? '0.5': 1,
+                opacity: this.calcError ? '0.5' : 1,
             }
         },
     },
@@ -157,13 +155,13 @@ export default {
 
     methods: {
         toExchange() {
-            let {goods_id, stock, date, mch_list, attr_groups} = this.goodsForm.options;
+            let { goods_id, stock, date, mch_list, attr_groups } = this.goodsForm.options;
             mch_list = JSON.parse(mch_list);
-            Object.assign(mch_list[0], {date, stock})
+            Object.assign(mch_list[0], { date, stock })
             if (mch_list[0].mch_id) {
-                Object.assign(mch_list[0], {mch_id: mch_list[0].mch_id})
+                Object.assign(mch_list[0], { mch_id: mch_list[0].mch_id })
             } else {
-                Object.assign(mch_list[0], {mch_id: 0})
+                Object.assign(mch_list[0], { mch_id: 0 })
             }
 
             let url = `/pages/order-submit/order-submit?mch_list=${JSON.stringify(mch_list)}`;
@@ -171,7 +169,7 @@ export default {
             if (this.goodsForm.mch_id) {
                 url += `&plugin=mch`;
             }
-            uni.navigateTo({url})
+            uni.navigateTo({ url })
         },
 
         handleSubmit() {
@@ -185,19 +183,19 @@ export default {
                 value: {},
                 required: 0
             });
-            form.add({unique: this.data.key || ''});
+            form.add({ unique: this.data.key || '' });
             let form_data = [].concat(this.goodsForm.otherForm, form.getObject());
 
             form_data = form_data.map(_ => {
-                let {hideIds, hideIdsStatus} = this.goodsForm;
-                Object.assign(_, {is_hide: 0});
+                let { hideIds, hideIdsStatus } = this.goodsForm;
+                Object.assign(_, { is_hide: 0 });
                 if ([].concat(hideIds, hideIdsStatus).indexOf(_.unique) !== -1) {
                     //_.value = null;
-                    Object.assign(_, {is_hide: 1});
+                    Object.assign(_, { is_hide: 1 });
                 }
                 return _;
             })
-            const {goods_id,mch_list} = this.goodsForm.options;
+            const { goods_id, mch_list } = this.goodsForm.options;
 
             let para = {
                 goods_id: goods_id,
@@ -214,7 +212,7 @@ export default {
                 if (response.code === 0) {
                     this.toExchange();
                 } else {
-                    uni.showToast({title: response.msg, icon: 'none'});
+                    uni.showToast({ title: response.msg, icon: 'none' });
                 }
             }).catch(response => {
                 this.clickSubmit = false;
@@ -239,7 +237,7 @@ export default {
 
             this.goodsForm.testSubmit()
             if (this.goodsForm.error) {
-                uni.showToast({title: this.goodsForm.error, icon: 'none'});
+                uni.showToast({ title: this.goodsForm.error, icon: 'none' });
                 return false;
             }
             this.clickSubmit = true
@@ -251,7 +249,7 @@ export default {
         },
         contentFormat() {
             let allData = [];
-            const {goods_id, stock, date, mch_list, attr_groups} = this.goodsForm.options;
+            const { goods_id, stock, date, mch_list, attr_groups } = this.goodsForm.options;
             ///
             let attrValue = [];
             for (let i of JSON.parse(mch_list)[0].goods_list[0].attrs) {
@@ -299,37 +297,37 @@ export default {
 
 <style lang="scss" scoped>
 .showItemInfo {
-    margin-right: 30#{rpx};
-    margin-left: 18#{rpx};
-    margin-top: 4#{rpx};
+    margin-right: 30rpx;
+    margin-left: 18rpx;
+    margin-top: 4rpx;
 
-    > view {
-        height: 21#{rpx};
-        width: 2#{rpx};
+    >view {
+        height: 21rpx;
+        width: 2rpx;
         background: #c0c4cc;
     }
 
-    > view:first-child {
+    >view:first-child {
         transform: rotate(-45deg);
     }
 
-    > view:last-child {
-        margin-left: 12#{rpx};
+    >view:last-child {
+        margin-left: 12rpx;
         transform: rotate(45deg);
     }
 }
 
 
 .calc-box {
-    border-radius: 10#{rpx};
+    border-radius: 10rpx;
     background: #f6f6f6;
-    margin: 0 14#{rpx} 30#{rpx};
+    margin: 0 14rpx 30rpx;
     color: #999999;
-    font-size: 28#{rpx};
+    font-size: 28rpx;
 
     .calc-swiper {
         .calc-box-item {
-            padding: 10#{rpx} 0;
+            padding: 10rpx 0;
             border-bottom: 1px solid rgba(0, 0, 0, 0.1);
         }
 
@@ -339,7 +337,7 @@ export default {
 
         .calc-box-c {
             width: 100%;
-            padding: 10#{rpx};
+            padding: 10rpx;
         }
 
     }
@@ -355,27 +353,27 @@ export default {
     z-index: 2001;
 
     .button-info {
-        font-size: 28#{rpx};
+        font-size: 28rpx;
         color: #999999;
     }
 
     .jiantou {
-        margin-right: 30#{rpx};
-        margin-left: 18#{rpx};
-        margin-top: 4#{rpx};
+        margin-right: 30rpx;
+        margin-left: 18rpx;
+        margin-top: 4rpx;
 
-        > view {
-            height: 21#{rpx};
-            width: 4#{rpx};
+        >view {
+            height: 21rpx;
+            width: 4rpx;
             background: #c0c4cc;
         }
 
-        > view:first-child {
+        >view:first-child {
             transform: rotate(-45deg);
         }
 
-        > view:last-child {
-            margin-left: 8#{rpx};
+        >view:last-child {
+            margin-left: 8rpx;
             transform: rotate(45deg);
         }
     }
@@ -383,24 +381,24 @@ export default {
 
 .form-info {
     width: 100%;
-    bottom: 110#{rpx};
+    bottom: 110rpx;
 
     .form-head {
         background: #FFFFFF;
-        border-radius: 16#{rpx} 16#{rpx} 0 0;
-        height: 95#{rpx};
+        border-radius: 16rpx 16rpx 0 0;
+        height: 95rpx;
         width: 100%;
-        padding: 0 24#{rpx};
+        padding: 0 24rpx;
         border-bottom: 1px solid rgba(0, 0, 0, 0.1);
 
-        > view {
-            font-size: 38#{rpx};
+        >view {
+            font-size: 38rpx;
             color: #333333;
         }
 
-        > image {
-            width: 28#{rpx};
-            height: 28#{rpx};
+        >image {
+            width: 28rpx;
+            height: 28rpx;
             display: block;
         }
     }

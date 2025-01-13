@@ -9,51 +9,46 @@
                     <view id="content" class="s-n-bg">
                         <image v-if="editForm.is_card == 1" :src="editForm.card_pic"></image>
                     </view>
-                    <view v-if="editForm.is_shop == 1 && mch.store"
-                          :style="{top: `${editForm.shop_info_top + 104}rpx`}"
-                          class="dir-top-nowrap main-center cross-center"
-                          style="position: absolute;z-index:3;">
+                    <view v-if="editForm.is_shop == 1 && mch.store" :style="{ top: `${editForm.shop_info_top + 104}rpx` }"
+                        class="dir-top-nowrap main-center cross-center" style="position: absolute;z-index:3;">
                         <image v-if="editForm.logo_show == 1" :src="mch.store.cover_url" class="s-n-avatar"></image>
                         <view v-if="editForm.shop_name_show == 1" class="s-n-shopname t-omit">{{
-                                mch.store.name
-                            }}
+                            mch.store.name
+                        }}
                         </view>
                         <image id="calcImage" :src="editForm.line_pic" class="s-n-img"></image>
                     </view>
                     <!-- 店铺背景 -->
                     <template v-if="editForm.code_pos === 'left'">
-                        <view
-                            class="dir-top-nowrap"
-                            style="width: 652rpx; background: #FFFFFF;border-radius: 32rpx;position: relative;margin-top: -40rpx"
-                        >
+                        <view class="dir-top-nowrap"
+                            style="width: 652rpx; background: #FFFFFF;border-radius: 32rpx;position: relative;margin-top: -40rpx">
                             <!-- 店铺背景 -->
-                            <view :style="{marginTop: `${calcHeight}`}"
-                                  class="dir-left-nowrap main-between cross-center"
-                                  style="width: 100%;padding: 20rpx 30rpx">
+                            <view :style="{ marginTop: `${calcHeight}` }"
+                                class="dir-left-nowrap main-between cross-center"
+                                style="width: 100%;padding: 20rpx 30rpx">
                                 <view class="dir-top-nowrap" style="text-align: left">
                                     <view style="font-size: 32rpx;color:#000000;">{{ editForm.code_title }}
                                     </view>
-                                    <view :style="{paddingTop: `${editForm.code_title_padding}rpx`}"
-                                          style="font-size: 24rpx;color: #999999">
+                                    <view :style="{ paddingTop: `${editForm.code_title_padding}rpx` }"
+                                        style="font-size: 24rpx;color: #999999">
                                         {{ editForm.code_sub_title }}
                                     </view>
                                 </view>
                                 <image :src="editForm.customize_poster"
-                                       :style="{height: `${editForm.code_size}rpx`,width:`${editForm.code_size}rpx`}"></image>
+                                    :style="{ height: `${editForm.code_size}rpx`, width: `${editForm.code_size}rpx` }">
+                                </image>
                             </view>
                         </view>
                     </template>
                     <template v-if="editForm.code_pos === 'center'">
-                        <view
-                            class="dir-top-nowrap"
-                            style="width: 652rpx; background: #FFFFFF;border-radius: 32rpx;position: relative;margin-top: -40rpx"
-                        >
+                        <view class="dir-top-nowrap"
+                            style="width: 652rpx; background: #FFFFFF;border-radius: 32rpx;position: relative;margin-top: -40rpx">
                             <!-- 店铺背景 -->
-                            <view :style="{marginTop: `${calcHeight}`}"
-                                  flex="dir:top main:center cross:center"
-                                  style="width: 100%;padding: 20rpx 0;text-align: center">
+                            <view :style="{ marginTop: `${calcHeight}` }" flex="dir:top main:center cross:center"
+                                style="width: 100%;padding: 20rpx 0;text-align: center">
                                 <image :src="editForm.customize_poster"
-                                       :style="{height: `${editForm.code_size}rpx`,width:`${editForm.code_size}rpx` }"></image>
+                                    :style="{ height: `${editForm.code_size}rpx`, width: `${editForm.code_size}rpx` }">
+                                </image>
                                 <view style="font-size: 32rpx;color:#000000;">
                                     {{ editForm.code_title }}
                                 </view>
@@ -64,22 +59,19 @@
                         </view>
                     </template>
                     <template v-if="editForm.code_pos === 'right'">
-                        <view
-                            class="dir-top-nowrap"
-                            style="width: 652rpx; background: #FFFFFF;border-radius: 32rpx;position: relative;margin-top: -40rpx"
-                        >
+                        <view class="dir-top-nowrap"
+                            style="width: 652rpx; background: #FFFFFF;border-radius: 32rpx;position: relative;margin-top: -40rpx">
                             <!-- 店铺背景 -->
-                            <view
-                                :style="{marginTop: `${calcHeight}`}"
-                                class="dir-left-nowrap cross-center"
+                            <view :style="{ marginTop: `${calcHeight}` }" class="dir-left-nowrap cross-center"
                                 style="width: 100%;padding: 20rpx 30rpx">
                                 <image :src="editForm.customize_poster"
-                                       :style="{height: `${editForm.code_size}rpx`,width:`${editForm.code_size}rpx` }"></image>
+                                    :style="{ height: `${editForm.code_size}rpx`, width: `${editForm.code_size}rpx` }">
+                                </image>
                                 <view class="dir-top-nowrap" style="text-align: left;margin-left: 20rpx">
                                     <view style="font-size: 32rpx;color:#000000;">{{ editForm.code_title }}
                                     </view>
-                                    <view :style="{paddingTop: `${editForm.code_title_padding}rpx`}"
-                                          style="font-size: 24rpx;color: #999999">
+                                    <view :style="{ paddingTop: `${editForm.code_title_padding}rpx` }"
+                                        style="font-size: 24rpx;color: #999999">
                                         {{ editForm.code_sub_title }}
                                     </view>
                                 </view>
@@ -87,9 +79,8 @@
                         </view>
                     </template>
                 </view>
-                <view :style="{background: editForm.btn_theme == 1 ? getTheme.color : editForm.btn_bg}"
-                      class="main-center cross-center self-poster-btn"
-                      @click="savePoster">
+                <view :style="{ background: editForm.btn_theme == 1 ? getTheme.color : editForm.btn_bg }"
+                    class="main-center cross-center self-poster-btn" @click="savePoster">
                     {{ editForm.btn_title }}
                 </view>
             </view>
@@ -97,7 +88,7 @@
     </app-layout>
 </template>
 <script>
-import {mapGetters} from 'vuex';
+import { mapGetters } from 'vuex';
 
 export default {
     name: "qrcode",
@@ -171,13 +162,13 @@ export default {
                 self.editForm = info.data.config;
                 self.mch = info.data.mch;
             } else {
-                uni.showToast({title: info.msg, icon: 'none'})
+                uni.showToast({ title: info.msg, icon: 'none' })
             }
         })
     },
     methods: {
         savePoster: function () {
-            this.$showLoading({text: '生成中'});
+            this.$showLoading({ text: '生成中' });
             this.$request({
                 url: this.$api.mch.self_save_poster,
                 data: {
@@ -188,10 +179,10 @@ export default {
                 this.$hideLoading();
                 if (info.code === 0) {
                     this.$utils.batchSave(info.data.pic_url).then(_ => {
-                        uni.showToast({title: '保存成功'});
+                        uni.showToast({ title: '保存成功' });
                     });
                 } else {
-                    uni.showToast({title: info.msg, icon: 'none'})
+                    uni.showToast({ title: info.msg, icon: 'none' })
                 }
             }).catch(() => {
                 this.$hideLoading();
@@ -210,10 +201,10 @@ export default {
     text-align: center;
 
     .s-n-bg {
-        height: 652#{rpx};
-        width: 652#{rpx};
-        border-radius: 32#{rpx} 32#{rpx} 0 0;
-        margin-top: 104#{rpx};
+        height: 652rpx;
+        width: 652rpx;
+        border-radius: 32rpx 32rpx 0 0;
+        margin-top: 104rpx;
         overflow: hidden;
 
         image {
@@ -223,24 +214,24 @@ export default {
     }
 
     .s-n-avatar {
-        height: 140#{rpx};
-        width: 140#{rpx};
+        height: 140rpx;
+        width: 140rpx;
         background: #D8D8D8;
         border-radius: 50%;
-        border: 6#{rpx} solid white
+        border: 6rpx solid white
     }
 
     .s-n-shopname {
-        margin-top: 20#{rpx};
+        margin-top: 20rpx;
         color: #333333;
-        font-size: 36#{rpx};
+        font-size: 36rpx;
         white-space: normal !important;
-        max-width: 625#{rpx};
+        max-width: 625rpx;
     }
 
     .s-n-img {
-        height: 48#{rpx};
-        width: 594#{rpx};
+        height: 48rpx;
+        width: 594rpx;
         margin: 0 auto;
     }
 
@@ -253,13 +244,13 @@ export default {
     }
 
     .self-poster-btn {
-        width: 652#{rpx};
-        height: 100#{rpx};
-        font-size: 32#{rpx};
+        width: 652rpx;
+        height: 100rpx;
+        font-size: 32rpx;
         position: relative;
-        border-radius: 50#{rpx};
+        border-radius: 50rpx;
         color: white;
-        margin: 40#{rpx} auto 0;
+        margin: 40rpx auto 0;
     }
 }
 </style>

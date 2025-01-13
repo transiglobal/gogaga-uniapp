@@ -3,16 +3,17 @@
         <view class="order-box">
             <view v-if="is_show" class='content-box'>
                 <template v-if="orders.length">
-                    <view v-for='(item, index) in orders' :key='item.id' :style="{'margin-top': index == 0 ? '24rpx' : '0'}" class='order-item-box dir-top-wrap'>
+                    <view v-for='(item, index) in orders' :key='item.id'
+                        :style="{ 'margin-top': index == 0 ? '24rpx' : '0' }" class='order-item-box dir-top-wrap'>
                         <app-jump-button type="redirect" :url="item.id | getPageUrl(currentIndex)">
                             <view class="dir-top-nowrap" style="width: 100%">
                                 <view class='dir-left-nowrap view-1'>
-                                    <view class='box-grow-1'>订单号：{{item.order_no}}</view>
+                                    <view class='box-grow-1'>订单号：{{ item.order_no }}</view>
                                     <template v-if='item.status == 0'>
-                                        <text v-if='item.sign == "pintuan"'>{{item.is_pay == 1 ? '拼团中' : '待付款'}}</text>
+                                        <text v-if='item.sign == "pintuan"'>{{ item.is_pay == 1 ? '拼团中' : '待付款' }}</text>
                                     </template>
                                     <template v-else>
-                                        <view>{{item.status_text}}</view>
+                                        <view>{{ item.status_text }}</view>
                                     </template>
                                 </view>
                                 <view v-for='(dItem) in item.detail' :key='dItem.id' class='view-2'>
@@ -22,14 +23,14 @@
                         </app-jump-button>
                         <view class='dir-left-nowrap view-3 status-text'>
                             <view class='box-grow-1'>
-                                {{item.status_text}}
+                                {{ item.status_text }}
                             </view>
                             <view v-if="item.type == 1 || item.type == 3" class='box-grow-0 dir-top-nowrap'>
                                 <text>
-                                    申请退款：{{item.refund_price}}
+                                    申请退款：{{ item.refund_price }}
                                 </text>
                                 <text style="margin-top:5rpx;" v-if="item.is_refund == 1">
-                                    实际退款：{{item.reality_refund_price}}
+                                    实际退款：{{ item.reality_refund_price }}
                                 </text>
                             </view>
                         </view>
@@ -137,10 +138,10 @@ export default {
 
 .order-item-box {
     background: #fff;
-    padding: 0 24#{rpx};
-    margin: 0 24#{rpx};
-    margin-bottom: 24#{rpx};
-    border-radius: 16#{rpx};
+    padding: 0 24rpx;
+    margin: 0 24rpx;
+    margin-bottom: 24rpx;
+    border-radius: 16rpx;
     font-size: $uni-font-size-general-two;
 }
 
@@ -148,7 +149,7 @@ export default {
     width: 100%;
     font-size: $uni-font-size-weak-one;
     color: $uni-important-color-black;
-    margin: 32#{rpx} 0;
+    margin: 32rpx 0;
 }
 
 .order-item-box .view-2 {}
@@ -158,7 +159,7 @@ export default {
 }
 
 .order-item-box .view-3 .btn {
-    margin-left: 15#{rpx};
+    margin-left: 15rpx;
 }
 
 .price-color {

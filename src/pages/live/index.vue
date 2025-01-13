@@ -5,39 +5,40 @@
                 <view class="item" v-for="(item, index) in list" :key="index" @click="liveClick(item)">
                     <view class="anchor-img-box">
                         <image mode="aspectFill" class="anchor-img" :src="item.anchor_img"></image>
-                        <image v-if="item.live_status === 103" class="play-icon" src="/static/image/video-play.png"></image>
+                        <image v-if="item.live_status === 103" class="play-icon" src="/static/image/video-play.png">
+                        </image>
                     </view>
                     <view class="room-info-box">
-                        <view class="name">{{item.name}}</view>
+                        <view class="name">{{ item.name }}</view>
                         <view class="user-info-box">
                             <image mode="aspectFill" class="anchor-img" :src="item.anchor_img"></image>
-                            <span class="anchor-name">{{item.anchor_name}}</span>
+                            <span class="anchor-name">{{ item.anchor_name }}</span>
                         </view>
                     </view>
                     <view v-if="item.live_status === 101" class="tag-box tag-box-3">
                         <view class="text">
                             <image class="live-icon" src="/static/image/icon/liveing.png"></image>
-                            <span>{{item.status_text}}</span>
+                            <span>{{ item.status_text }}</span>
                         </view>
                     </view>
                     <!--预告-->
                     <view v-else-if="item.live_status === 102" class="tag-box tag-box-1">
                         <view class="text">
                             <view class="round"></view>
-                            <span>{{item.status_text}}</span>
+                            <span>{{ item.status_text }}</span>
                         </view>
-                        <view class="text-time">{{item.text_time}}</view>
+                        <view class="text-time">{{ item.text_time }}</view>
                     </view>
                     <view v-else-if="item.live_status === 103" class="tag-box tag-box-2">
                         <view class="text">
                             <view class="round"></view>
-                            <span>{{item.status_text}}</span>
+                            <span>{{ item.status_text }}</span>
                         </view>
                     </view>
                     <view v-else class="tag-box tag-box-3">
                         <view class="text">
                             <view class="round"></view>
-                            <span>{{item.status_text}}</span>
+                            <span>{{ item.status_text }}</span>
                         </view>
                     </view>
                 </view>
@@ -116,7 +117,8 @@ export default {
             });
         }
     },
-    onLoad() { this.$commonLoad.onload();
+    onLoad() {
+        this.$commonLoad.onload();
         this.getList();
     },
     onReachBottom() {
@@ -139,16 +141,16 @@ export default {
 </script>
 <style scoped lang="scss">
 .list-box {
-    padding: 20#{rpx};
+    padding: 20rpx;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
 
     .item {
-        width: 346#{rpx};
-        border-radius: 16#{rpx};
-        box-shadow: 0 0 10#{rpx} 1#{rpx} rgba(0, 0, 0, 0.1);
-        margin-bottom: 20#{rpx};
+        width: 346rpx;
+        border-radius: 16rpx;
+        box-shadow: 0 0 10rpx 1rpx rgba(0, 0, 0, 0.1);
+        margin-bottom: 20rpx;
         position: relative;
         background: #ffffff;
 
@@ -165,14 +167,14 @@ export default {
             }
 
             .text-time {
-                padding: 12#{rpx} 20#{rpx};
-                font-size: 24#{rpx};
+                padding: 12rpx 20rpx;
+                font-size: 24rpx;
                 color: #fff;
                 background: rgba(0, 0, 0, 0.5);
                 margin-left: -20rpx;
-                border-bottom-right-radius: 30#{rpx};
-                border-top-right-radius: 30#{rpx};
-                padding-left: 30#{rpx};
+                border-bottom-right-radius: 30rpx;
+                border-top-right-radius: 30rpx;
+                padding-left: 30rpx;
             }
         }
 
@@ -188,27 +190,27 @@ export default {
             }
 
             .live-icon {
-                width: 24#{rpx};
-                height: 24#{rpx};
-                margin-right: 12#{rpx};
+                width: 24rpx;
+                height: 24rpx;
+                margin-right: 12rpx;
             }
         }
 
         .round {
-            width: 15#{rpx};
-            height: 15#{rpx};
+            width: 15rpx;
+            height: 15rpx;
             background: #fff;
             border-radius: 50%;
-            margin-right: 12#{rpx};
+            margin-right: 12rpx;
 
         }
 
         .text {
-            padding: 12#{rpx} 20#{rpx};
-            font-size: 26#{rpx};
-            border-top-left-radius: 16#{rpx};
-            border-top-right-radius: 30#{rpx};
-            border-bottom-right-radius: 30#{rpx};
+            padding: 12rpx 20rpx;
+            font-size: 26rpx;
+            border-top-left-radius: 16rpx;
+            border-top-right-radius: 30rpx;
+            border-bottom-right-radius: 30rpx;
             z-index: 10;
             color: #fff;
             display: flex;
@@ -217,9 +219,9 @@ export default {
         }
 
         .anchor-img-box {
-            width: 346#{rpx};
-            height: 346#{rpx};
-            border-radius: 16#{rpx};
+            width: 346rpx;
+            height: 346rpx;
+            border-radius: 16rpx;
             position: relative;
             overflow: hidden;
 
@@ -232,26 +234,26 @@ export default {
             }
 
             .play-icon {
-                width: 100#{rpx};
-                height: 100#{rpx};
+                width: 100rpx;
+                height: 100rpx;
                 position: absolute;
-                top: 123#{rpx};
-                left: 123#{rpx};
+                top: 123rpx;
+                left: 123rpx;
 
             }
 
             .subscribe-box {
                 position: absolute;
-                top: 153#{rpx};
-                left: 53#{rpx};
+                top: 153rpx;
+                left: 53rpx;
             }
         }
 
         .room-info-box {
-            padding: 15#{rpx} 28#{rpx};
+            padding: 15rpx 28rpx;
 
             .name {
-                font-size: 28#{rpx};
+                font-size: 28rpx;
                 color: #353535;
                 white-space: nowrap;
                 -ms-text-overflow: ellipsis;
@@ -262,21 +264,21 @@ export default {
             .user-info-box {
                 display: flex;
                 align-items: center;
-                margin-top: 12#{rpx};
+                margin-top: 12rpx;
 
                 .anchor-img {
-                    width: 40#{rpx};
-                    height: 40#{rpx};
+                    width: 40rpx;
+                    height: 40rpx;
                     -webkit-border-radius: 50%;
                     -moz-border-radius: 50%;
                     border-radius: 50%;
                 }
 
                 .anchor-name {
-                    width: 200#{rpx};
-                    font-size: 24#{rpx};
+                    width: 200rpx;
+                    font-size: 24rpx;
                     color: #999999;
-                    margin-left: 12#{rpx};
+                    margin-left: 12rpx;
                     white-space: nowrap;
                     -ms-text-overflow: ellipsis;
                     text-overflow: ellipsis;
@@ -296,23 +298,23 @@ export default {
     flex-direction: column;
 
     image {
-        width: 280#{rpx};
-        height: 280#{rpx};
+        width: 280rpx;
+        height: 280rpx;
     }
 
     span {
-        margin-top: 15#{rpx};
+        margin-top: 15rpx;
         color: #999;
-        font-size: 28#{rpx};
+        font-size: 28rpx;
     }
 }
 
 .hint {
-    font-size: 24#{rpx};
+    font-size: 24rpx;
     color: #999999;
     text-align: center;
     width: 100%;
-    margin-bottom: 15#{rpx};
+    margin-bottom: 15rpx;
 
 }
 </style>

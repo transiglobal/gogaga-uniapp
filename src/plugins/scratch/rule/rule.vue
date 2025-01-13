@@ -10,39 +10,40 @@
 
 <script>
 
-    export default {
-        name: "rule",
-        data() {
-            return {
-                rules: '',
-            }
-        },
-        onLoad(options) { this.$commonLoad.onload(options);
-            const self = this;
-            self.$request({
-                url: self.$api.scratch.setting,
-            }).then(info => {
-                if (info.code === 0) {
-                    self.rules = info.data.setting.rule;
-                }
-            });
+export default {
+    name: "rule",
+    data() {
+        return {
+            rules: '',
         }
-
+    },
+    onLoad(options) {
+        this.$commonLoad.onload(options);
+        const self = this;
+        self.$request({
+            url: self.$api.scratch.setting,
+        }).then(info => {
+            if (info.code === 0) {
+                self.rules = info.data.setting.rule;
+            }
+        });
     }
+
+}
 </script>
 
 <style scoped lang="scss">
-    .app-layout /deep/ .app-layout {
-        background-color: #FFFFFF;
-        min-height: 100vh;
-    }
+.app-layout ::v-deep .app-layout {
+    background-color: #FFFFFF;
+    min-height: 100vh;
+}
 
-    .rule {
-        padding: #{30rpx};
+.rule {
+    padding: #{30rpx};
 
-        .text {
-            word-break: break-all;
-            text-align: justify;
-        }
+    .text {
+        word-break: break-all;
+        text-align: justify;
     }
+}
 </style>

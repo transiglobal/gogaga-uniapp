@@ -1,32 +1,21 @@
 <template>
     <view class="diy-calc dir-top-nowrap" :style="[boxStyle]">
-        <view class="_diy-form-label"
-              :style="{ color: data.title_color}"
-              v-if="data.list_style != 3"
-              :class="{required: data.is_required}">
+        <view class="_diy-form-label" :style="{ color: data.title_color }" v-if="data.list_style != 3"
+            :class="{ required: data.is_required }">
             {{ data.title }}
         </view>
         <view :style="[inputStyle]" class="dir-left-nowrap cross-center">
-            <view class="_diy-form-label left box-grow-0"
-                  :style="{ color: data.title_color}"
-                  v-if="data.list_style == 3"
-                  :class="{required: data.is_required}">
-                {{ data.title  | calcTextWidth }}
+            <view class="_diy-form-label left box-grow-0" :style="{ color: data.title_color }"
+                v-if="data.list_style == 3" :class="{ required: data.is_required }">
+                {{ data.title | calcTextWidth }}
             </view>
-            <view class="p-input box-grow-1" :class="{right: data.list_style == 3}">
-                <div class="dir-left-nowrap cross-center" :class="data.list_style == 3 ? 'main-right': 'main-between'"
-                     style="width: 100%;height: 100%">
-                    <input type="digit"
-                           style="height: 100%"
-                               v-model="calcError ? '': form.value"
-                               disabled
-                               :placeholder="calcError ? '按钮计算不合法': ''"
-                               :padding-left="0"
-                               :color="data.in_color"
-                               background-color="inherit"
-                               :placeholder-style="`color:#ff4544;font-size: 30rpx`"
-                    ></input>
-                    <div :style="{color: data.in_color}" style="margin-left: 20rpx;font-size:30rpx">
+            <view class="p-input box-grow-1" :class="{ right: data.list_style == 3 }">
+                <div class="dir-left-nowrap cross-center" :class="data.list_style == 3 ? 'main-right' : 'main-between'"
+                    style="width: 100%;height: 100%">
+                    <input type="digit" style="height: 100%" v-model="calcError ? '' : form.value" disabled
+                        :placeholder="calcError ? '按钮计算不合法' : ''" :padding-left="0" :color="data.in_color"
+                        background-color="inherit" :placeholder-style="`color:#ff4544;font-size: 30rpx`"></input>
+                    <div :style="{ color: data.in_color }" style="margin-left: 20rpx;font-size:30rpx">
                         {{ data.unit }}
                     </div>
                 </div>
@@ -73,7 +62,7 @@ export default {
         },
     },
     watch: {
-        'otherForm': {immediate: true, handler: "calcNumber"},
+        'otherForm': { immediate: true, handler: "calcNumber" },
         'form.value': {
             immediate: true,
             handler(newValue) {
@@ -165,7 +154,7 @@ export default {
 
 ._diy-form-label.required:after {
     content: '*';
-    margin-left: 6#{rpx};
+    margin-left: 6rpx;
     color: #FF4544;
 }
 
@@ -173,11 +162,11 @@ export default {
     ._diy-form-label.left {
         padding: 0;
         margin: 0;
-        width: 140#{rpx};
+        width: 140rpx;
     }
 
     .p-input {
-        height: 84#{rpx};
+        height: 84rpx;
     }
 
     .p-input.right {

@@ -1,36 +1,34 @@
 <template>
     <app-layout>
         <template v-if="result">
-            <view :class="{'over-page' : community}" class="pay-result mb-24">
+            <view :class="{ 'over-page': community }" class="pay-result mb-24">
                 <image :src="appImg.mall.order_pay_success" class="top-pic mb-24"></image>
                 <view class="mb-24" style="font-weight: bold;">订单提交成功</view>
                 <view class="pay-price mb-24">￥{{ result.total_pay_price }}</view>
                 <view class="dir-left-nowrap main-center">
                     <view v-if="!community" class="btn-wrap">
-                        <view class="return-btn"
-                              style="color: #999999;border-color: #e2e2e2"
-                              @click="reLaunch('/pages/index/index')">返回首页
+                        <view class="return-btn" style="color: #999999;border-color: #e2e2e2"
+                            @click="reLaunch('/pages/index/index')">返回首页
                         </view>
                     </view>
                     <view class="btn-wrap">
-                        <view :style="{'color': getTheme.color}" class="return-btn" @click="redirectTo(orderPageUrl)">
+                        <view :style="{ 'color': getTheme.color }" class="return-btn" @click="redirectTo(orderPageUrl)">
                             {{ community ? '查看详情' : '查看订单' }}
                         </view>
                     </view>
                 </view>
-                <view
-                    v-if="result.pay_send_data"
-                    :style="{backgroundImage: `url(${result.pay_send_data.send_bg})`}"
+                <view v-if="result.pay_send_data" :style="{ backgroundImage: `url(${result.pay_send_data.send_bg})` }"
                     class="lottery-plugin" @click="jumpPlugin">
-                    <view :style="{color: result.pay_send_data.send_text_color}" class="cross-center">
-                        恭喜你获得{{ result.pay_send_data.send_num }}次{{ result.pay_send_data.give_type !== 'pond' ? result.pay_send_data.give_type !== 'scratch' ? '': '刮刮卡' :'九宫格' }}抽奖
+                    <view :style="{ color: result.pay_send_data.send_text_color }" class="cross-center">
+                        恭喜你获得{{ result.pay_send_data.send_num }}次{{ result.pay_send_data.give_type !== 'pond' ?
+                            result.pay_send_data.give_type !== 'scratch' ? '': '刮刮卡' :'九宫格' }}抽奖
                     </view>
                 </view>
                 <view v-if="showGift" class="gift">
                     <image :src="appImg.mall.order_pay_result_coupon" class="background"></image>
                     <view class="title">恭喜你获得</view>
                     <scroll-view class="gift-scroll" scroll-y>
-                        <template v-if="result.send_data && result.send_data.send_integral_num>0">
+                        <template v-if="result.send_data && result.send_data.send_integral_num > 0">
                             <view class="item dir-left-nowrap cross-center">
                                 <view class="box-grow-0">
                                     <image class="integral-img" src="/static/image/integral.png"></image>
@@ -42,16 +40,15 @@
                                 <view class="box-grow-0">
                                     <app-form-id>
                                         <view
-                                            :style="{'background-color': getTheme.background, 'border-color': getTheme.border}"
-                                            class="return-btn small"
-                                            @click="redirectTo('/pages/index/index')">
+                                            :style="{ 'background-color': getTheme.background, 'border-color': getTheme.border }"
+                                            class="return-btn small" @click="redirectTo('/pages/index/index')">
                                             立即使用
                                         </view>
                                     </app-form-id>
                                 </view>
                             </view>
                         </template>
-                        <template v-if="result.send_data && result.send_data.send_balance>0">
+                        <template v-if="result.send_data && result.send_data.send_balance > 0">
                             <view class="item dir-left-nowrap cross-center">
                                 <view class="box-grow-0">
                                     <image class="hongbao-img" src="/static/image/hongbao.png"></image>
@@ -63,9 +60,8 @@
                                 <view class="box-grow-0">
                                     <app-form-id>
                                         <view
-                                            :style="{'background-color': getTheme.background, 'border-color': getTheme.border}"
-                                            class="return-btn small"
-                                            @click="redirectTo('/pages/index/index')">
+                                            :style="{ 'background-color': getTheme.background, 'border-color': getTheme.border }"
+                                            class="return-btn small" @click="redirectTo('/pages/index/index')">
                                             立即使用
                                         </view>
                                     </app-form-id>
@@ -73,15 +69,14 @@
                             </view>
                         </template>
                         <template v-if="result.user_coupon_list && result.user_coupon_list.length">
-                            <view v-for="(item,index) in result.user_coupon_list"
-                                  :key="index"
-                                  class="item dir-left-nowrap cross-center">
+                            <view v-for="(item, index) in result.user_coupon_list" :key="index"
+                                class="item dir-left-nowrap cross-center">
                                 <view class="box-grow-0 dir-left-nowrap cross-bottom main-center">
-                                    <template v-if="item.type==1">
+                                    <template v-if="item.type == 1">
                                         <view class="coupon-discount">{{ item.discount }}</view>
                                         <view class="coupon-discount-unit">折</view>
                                     </template>
-                                    <template v-if="item.type==2">
+                                    <template v-if="item.type == 2">
                                         <view class="coupon-price-unit">￥</view>
                                         <view class="coupon-price">{{ item.sub_price }}</view>
                                     </template>
@@ -89,7 +84,7 @@
                                 <view class="box-grow-1">
                                     <view class="coupon-name mb-12">{{ item.name }}</view>
                                     <view class="coupon-desc">
-                                        <block v-if="item.min_price>0">满{{ item.min_price }}元可用</block>
+                                        <block v-if="item.min_price > 0">满{{ item.min_price }}元可用</block>
                                         <block v-else>满任意金额可用</block>
                                     </view>
                                     <view v-if="item.discount_limit" class="coupon-desc">
@@ -99,9 +94,9 @@
                                 <view class="box-grow-0">
                                     <app-form-id>
                                         <view
-                                            :style="{'background-color': getTheme.background, 'border-color': getTheme.border}"
+                                            :style="{ 'background-color': getTheme.background, 'border-color': getTheme.border }"
                                             class="return-btn small"
-                                            @click="redirectTo(item.appoint_type == 4 ? '/plugins/scan_code/index/index': '/pages/coupon/index/index')">
+                                            @click="redirectTo(item.appoint_type == 4 ? '/plugins/scan_code/index/index' : '/pages/coupon/index/index')">
                                             立即使用
                                         </view>
                                     </app-form-id>
@@ -109,8 +104,8 @@
                             </view>
                         </template>
                         <template v-if="result.card_list && result.card_list.length">
-                            <view v-for="(item,index) in result.card_list" :key="index"
-                                  class="item dir-left-nowrap cross-center">
+                            <view v-for="(item, index) in result.card_list" :key="index"
+                                class="item dir-left-nowrap cross-center">
                                 <view class="box-grow-0">
                                     <image :src="item.pic_url" class="card-img"></image>
                                 </view>
@@ -120,9 +115,8 @@
                                 <view class="box-grow-0">
                                     <app-form-id>
                                         <view
-                                            :style="{'background-color': getTheme.background, 'border-color': getTheme.border}"
-                                            class="return-btn small"
-                                            @click="redirectTo('/pages/card/index/index')">
+                                            :style="{ 'background-color': getTheme.background, 'border-color': getTheme.border }"
+                                            class="return-btn small" @click="redirectTo('/pages/card/index/index')">
                                             立即使用
                                         </view>
                                     </app-form-id>
@@ -134,30 +128,25 @@
 
                 <template v-if="result.rubik_data">
                     <view style="position: relative;left: -36rpx;margin-top: 30rpx">
-                        <app-image-ad
-                            v-bind:height="result.rubik_data.height"
+                        <app-image-ad v-bind:height="result.rubik_data.height"
                             v-bind:image-style="result.rubik_data.style"
-                            v-bind:list="result.rubik_data.list"
-                        ></app-image-ad>
-                        <block v-if="result.rubik_data" v-for="(hotspot, hotspot_index) in result.rubik_data.hotspot" v-bind:key="hotspot_index">
+                            v-bind:list="result.rubik_data.list"></app-image-ad>
+                        <block v-if="result.rubik_data" v-for="(hotspot, hotspot_index) in result.rubik_data.hotspot"
+                            v-bind:key="hotspot_index">
                             <app-hotspot v-bind:hotspot="rubikHotspot(hotspot)"></app-hotspot>
                         </block>
                     </view>
                 </template>
             </view>
-            <app-goods-recommend :comment-style="comment_style"
-                                 :goods-list="recommendGoodsList"
-                                 :sureCart="true"
-                                 :newList="true"
-                                 :theme="getTheme"
-            ></app-goods-recommend>
+            <app-goods-recommend :comment-style="comment_style" :goods-list="recommendGoodsList" :sureCart="true"
+                :newList="true" :theme="getTheme"></app-goods-recommend>
             <app-order-share-modal :condition="becomeCondition" v-if="shareCheck"></app-order-share-modal>
         </template>
     </app-layout>
 </template>
 
 <script>
-import {mapGetters, mapState} from 'vuex';
+import { mapGetters, mapState } from 'vuex';
 import appGoodsRecommend from "../../components/page-component/app-goods-recommend/app-goods-recommend.vue";
 import appOrderShareModal from "./app-order-share-modal.vue";
 import appImageAd from "../../components/page-component/app-image-ad/app-image-ad";
@@ -196,7 +185,7 @@ export default {
             if (!this.result || this.community) {
                 return false;
             }
-            let {send_data, user_coupon_list, card_list} = this.result;
+            let { send_data, user_coupon_list, card_list } = this.result;
             if ((send_data && send_data.send_integral_num > 0) || (send_data && send_data.send_balance > 0) || (user_coupon_list && user_coupon_list.length) || (card_list && card_list.length)) {
                 return true;
             }
@@ -345,15 +334,15 @@ export default {
         background-size: 100% 100%;
         background-repeat: no-repeat;
         display: block;
-        height: 160#{rpx};
+        height: 160rpx;
         width: 100%;
 
-        > view {
-            margin-left: 83#{rpx};
+        >view {
+            margin-left: 83rpx;
             text-align: left;
             height: 100%;
             width: 100%;
-            font-size: 28#{rpx};
+            font-size: 28rpx;
             font-weight: 500;
             color: #FFFFFF;
         }
@@ -364,7 +353,7 @@ export default {
         padding: #{24rpx};
         border-radius: #{20rpx};
         background: #ffbe6a;
-        margin-top: 30#{rpx};
+        margin-top: 30rpx;
 
         .background {
             position: absolute;
@@ -393,11 +382,11 @@ export default {
             padding: #{18rpx};
             min-height: #{160rpx};
 
-            > view:nth-of-type(1) {
+            >view:nth-of-type(1) {
                 min-width: #{180rpx};
             }
 
-            > view:nth-of-type(2) {
+            >view:nth-of-type(2) {
                 text-align: left;
                 margin-left: #{10rpx};
             }
@@ -448,5 +437,4 @@ export default {
         }
     }
 }
-
 </style>

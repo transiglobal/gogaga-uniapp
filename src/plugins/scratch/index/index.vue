@@ -2,15 +2,12 @@
     <view class="app-layout">
         <app-layout :haveBackground="false">
             <view class="scratch">
-                <view class="bg" :style="{'background-image': `url(${setting.bg_pic})`}"></view>
+                <view class="bg" :style="{ 'background-image': `url(${setting.bg_pic})` }"></view>
                 <view class="scratch-head">
                     <view class="s-h" @click="rules">规则</view>
                     <view class="s-h" @click="share">分享</view>
-                    <app-share-qr-code-poster @share="hShareAppMessage"
-                                              v-model="shareShow"
-                                              :theme="getTheme"
-                                              :url="poster" title="生成海报"
-                    ></app-share-qr-code-poster>
+                    <app-share-qr-code-poster @share="hShareAppMessage" v-model="shareShow" :theme="getTheme"
+                        :url="poster" title="生成海报"></app-share-qr-code-poster>
                 </view>
                 <view class="scratch-oppty">
                     <view>您还有
@@ -20,8 +17,7 @@
                 </view>
                 <view class="container">
                     <image class="image-bg-a" src="./../image/scratch_border_bg.png" load-lazy></image>
-                    <image id='frame' class="image-bg-b" src="./../image/scratch_border.png"
-                           load-lazy></image>
+                    <image id='frame' class="image-bg-b" src="./../image/scratch_border.png" load-lazy></image>
                     <view v-if="is_integral">
                         <image class="image-bg-b" src="./../image/scratch_hide.png" load-lazy></image>
                         <view @click="register" class="image-bg-c">
@@ -32,27 +28,18 @@
                     <view v-else class="integral-show">
                         <view class="scratch-award main-center" :hidden="shareShow || userLoginShow">
                             <!--头条小程序不支持action -->
-                            <canvas v-if="is_start"
-                                    class="scratch-canvas"
-                                    id="scratch"
-                                    canvas-id="scratch"
-                                    @touchstart="touchStart"
-                                    @touchmove="touchMove"
-                                    @touchend="touchEnd"
-                                    disable-scroll></canvas>
+                            <canvas v-if="is_start" class="scratch-canvas" id="scratch" canvas-id="scratch"
+                                @touchstart="touchStart" @touchmove="touchMove" @touchend="touchEnd"
+                                disable-scroll></canvas>
                             <view v-if="is_name" class="award-name">
                                 <text>{{ list ? list.name : '' }}</text>
                                 <app-button v-if="oppty + free_oppty > 0" @click="onStart" background="#f05525"
-                                            height="80"
-                                            width="400"
-                                            border-color="#f05525"
-                                            color="#FFFFFF" font-size="32" round>再刮一次
+                                    height="80" width="400" border-color="#f05525" color="#FFFFFF" font-size="32"
+                                    round>再刮一次
                                 </app-button>
                                 <app-button v-if="oppty + free_oppty == 0" @click="onStart" background="#cdcdcd"
-                                            height="80"
-                                            width="400"
-                                            border-color="#cdcdcd"
-                                            color="#FFFFFF" font-size="32" round>再刮一次
+                                    height="80" width="400" border-color="#cdcdcd" color="#FFFFFF" font-size="32"
+                                    round>再刮一次
                                 </app-button>
                             </view>
                         </view>
@@ -90,8 +77,8 @@
                     <view class="act-modal-bg"></view>
                     <view class="act-modal-pic cross-center main-center">
                         <view class="success main-center">
-                            <icon class="image-bg" :style="{'background-image': `url(${appImg.scratch_win})`}"
-                                  type></icon>
+                            <icon class="image-bg" :style="{ 'background-image': `url(${appImg.scratch_win})` }" type>
+                            </icon>
                             <view class="dir-top-nowrap name main-center">
                                 <view>恭喜获得</view>
                                 <text class="main-center">{{ list.name }}</text>
@@ -99,8 +86,7 @@
                         </view>
                         <view class="act-modal-end dir-top-nowrap cross-center main-center">
                             <app-button @click="onStart" height="72" width="320" color="#FFFFFF" background="#f05525"
-                                        border-color="#f05525"
-                                        round>再刮一次
+                                border-color="#f05525" round>再刮一次
                             </app-button>
                             <view class="act-zh">奖品已放入您的账号</view>
                         </view>
@@ -113,11 +99,11 @@
 
 <script>
 import appShareQrCodePoster from '../../../components/page-component/app-share-qr-code-poster/app-share-qr-code-poster';
-import {mapState, mapGetters} from 'vuex';
+import { mapState, mapGetters } from 'vuex';
 
 export default {
     name: "index",
-    components: {appShareQrCodePoster},
+    components: { appShareQrCodePoster },
     computed: {
         ...mapGetters('mallConfig', {
             getTheme: 'getTheme',
@@ -188,18 +174,18 @@ export default {
     // #endif
     onShow() {
         const self = this;
-        self.$showLoading({title: '加载中'});
+        self.$showLoading({ title: '加载中' });
         self.$request({
             url: self.$api.scratch.index,
         }).then(info => {
             self.$hideLoading();
             self.is_award = false;
             if (info.data) {
-                let {oppty, list, free_oppty, setting} = info.data;
+                let { oppty, list, free_oppty, setting } = info.data;
                 [self.msg, self.setting, self.oppty, self.list, self.free_oppty] = [info.code === 1 ? info.msg : '', setting, oppty, list, free_oppty];
                 self.is_integral = setting.deplete_integral_num > 0;
             } else {
-                uni.showToast({'title': info.msg, icon: 'none'});
+                uni.showToast({ 'title': info.msg, icon: 'none' });
             }
             self.init();
         });
@@ -225,7 +211,7 @@ export default {
         },
         register() {
             if (this.msg) {
-                uni.showToast({icon: `none`, title: this.msg});
+                uni.showToast({ icon: `none`, title: this.msg });
                 return;
             }
             this.is_integral = false;
@@ -236,10 +222,10 @@ export default {
             this.shareShow = true;
         },
         home() {
-            uni.redirectTo({url: `/pages/index/index`});
+            uni.redirectTo({ url: `/pages/index/index` });
         },
         prize() {
-            uni.navigateTo({url: `/plugins/scratch/prize/prize`});
+            uni.navigateTo({ url: `/plugins/scratch/prize/prize` });
         },
         rules() {
             // uni.navigateTo({url: `/plugins/scratch/rule/rule`});
@@ -331,7 +317,7 @@ export default {
                 this.userLoginShow = true;
                 self.$store.dispatch('user/info');
             } else if (self.msg) {
-                uni.showToast({icon: 'none', title: self.msg})
+                uni.showToast({ icon: 'none', title: self.msg })
             }
         },
 
@@ -367,7 +353,7 @@ export default {
                         [self.msg, self.setting, self.oppty, self.extra_list, self.free_oppty] = [info.msg, info.data.setting, info.data.oppty, info.data.list, info.data.free_oppty];
                         [self.is_start, self.is_award] = [false, self.list.type != 5];
                     } else {
-                        uni.showToast({icon: 'none', content: info.msg});
+                        uni.showToast({ icon: 'none', content: info.msg });
                         self.onStart();
                     }
                     self.touch_end = true;
@@ -378,7 +364,7 @@ export default {
 }
 </script>
 <style scoped lang="scss">
-.app-layout /deep/ .app-layout {
+.app-layout ::v-deep .app-layout {
     background: #5e00b8;
     min-height: 100vh;
 }
@@ -437,7 +423,8 @@ export default {
             color: #ffffff;
             padding: 0 #{30rpx};
             display: inline-block;
-            background: rgba(0, 0, 0, 0.3);;
+            background: rgba(0, 0, 0, 0.3);
+            ;
             border-radius: #{28rpx};
         }
 
@@ -565,9 +552,7 @@ export default {
             width: 100%;
             height: 100%;
 
-            canvas {
-
-            }
+            canvas {}
 
             .award-name {
                 text {
@@ -583,9 +568,7 @@ export default {
                     -webkit-box-orient: vertical;
                 }
 
-                view {
-
-                }
+                view {}
             }
         }
     }

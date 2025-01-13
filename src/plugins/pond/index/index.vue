@@ -2,13 +2,11 @@
     <view class="app-layout">
         <app-layout :haveBackground="false">
             <view class="pond">
-                <view class="pond-head"
-                      :style="{'background-image': `url(${ setting.bg_pic})`}">
+                <view class="pond-head" :style="{ 'background-image': `url(${setting.bg_pic})` }">
                     <view class="p-b" @click="rules">规则</view>
                     <view class="p-b" @click="share">分享</view>
-                    <app-share-qr-code-poster @share="hShareAppMessage"
-                                              :theme="getTheme"
-                                               v-model="shareShow" :url="poster" title="生成海报"></app-share-qr-code-poster>
+                    <app-share-qr-code-poster @share="hShareAppMessage" :theme="getTheme" v-model="shareShow"
+                        :url="poster" title="生成海报"></app-share-qr-code-poster>
                 </view>
                 <view class="pond-oppty">
                     <view>您还有
@@ -17,16 +15,18 @@
                     </view>
                 </view>
                 <view class="pond-box"
-                      :style="{height: 'calc(100vh - 480rpx - '+ ` ${platHeight} `+'  - ' + `${bottomHeight}` + 'rpx)',
-                      background: 'linear-gradient(' + setting.bg_color +', '+ (setting.bg_color_type === 'gradient' ? setting.bg_gradient_color: setting.bg_color) + ')'}">
+                    :style="{
+                        height: 'calc(100vh - 480rpx - ' + ` ${platHeight} ` + '  - ' + `${bottomHeight}` + 'rpx)',
+                        background: 'linear-gradient(' + setting.bg_color + ', ' + (setting.bg_color_type === 'gradient' ? setting.bg_gradient_color : setting.bg_color) + ')'
+                    }">
                     <view class="container-out">
                         <view
-                            :style="{top: v.topCircle, left: v.leftCircle, background: i%2 === 0 ? colorCircleFirst : colorCircleSecond}"
-                            class="container-circle" v-for="(v,i) in circleList" :key="i"></view>
+                            :style="{ top: v.topCircle, left: v.leftCircle, background: i % 2 === 0 ? colorCircleFirst : colorCircleSecond }"
+                            class="container-circle" v-for="(v, i) in circleList" :key="i"></view>
                         <view class="container-in">
                             <view
-                                :style="{top: v.topAward, left: v.leftAward, background: i == indexSelect ? colorAwardSelect : colorAwardDefault}"
-                                class="content-out" v-for="(v,i) in awardList" :key="i">
+                                :style="{ top: v.topAward, left: v.leftAward, background: i == indexSelect ? colorAwardSelect : colorAwardDefault }"
+                                class="content-out" v-for="(v, i) in awardList" :key="i">
                                 <image class="img" :src="v.image_url" mode="aspectFit" load-lazy></image>
                                 <view class="name">{{ v.name }}</view>
                             </view>
@@ -38,13 +38,13 @@
                                     </view>
                                     <view class="main-center pond-register">
                                         <view :animation="animationData">
-                                            <text style="font-weight: normal" v-if="free_oppty">免费{{free_oppty}}次</text>
+                                            <text style="font-weight: normal" v-if="free_oppty">免费{{ free_oppty }}次</text>
                                             <text v-else>-{{ setting.deplete_integral_num }}积分</text>
                                         </view>
                                     </view>
                                 </block>
                                 <image v-else class="pond-start3" src="./../image/pond-start.png"
-                                       :animation="animationData" load-lazy></image>
+                                    :animation="animationData" load-lazy></image>
                             </view>
                         </view>
                     </view>
@@ -61,12 +61,13 @@
                 </view>
             </view>
             <!-- 活动弹窗 -->
-            <view v-if="status==2">
+            <view v-if="status == 2">
                 <view class="act-modal">
                     <view class="act-modal-bg"></view>
                     <view class="act-modal-pic cross-center main-center">
                         <view class="act-modal-info success">
-                            <icon class="image-bg" :style="{'background-image': `url(${appImg.pond_success})`}"> type></icon>
+                            <icon class="image-bg" :style="{ 'background-image': `url(${appImg.pond_success})` }"> type>
+                            </icon>
                             <view @click="closeActModal">
                                 <icon class="image-close" type></icon>
                             </view>
@@ -76,10 +77,7 @@
                             <view class="main-center">
                                 <view class="box main-center">
                                     <app-button @click="closeActModal" color="#FFFFFF" background="#FF4544"
-                                                font-size="32"
-                                                border-color="#FF4544"
-                                                height="80" width="480"
-                                                round>继续抽奖
+                                        font-size="32" border-color="#FF4544" height="80" width="480" round>继续抽奖
                                     </app-button>
                                 </view>
                             </view>
@@ -88,12 +86,13 @@
                 </view>
             </view>
 
-            <view v-if="status==1">
+            <view v-if="status == 1">
                 <view class="act-modal show">
                     <view class="act-modal-bg"></view>
                     <view class="act-modal-pic cross-center main-center">
                         <view class="act-modal-info error">
-                            <icon class="image-bg" :style="{'background-image': `url(${appImg.pond_empty})`}"> type></icon>
+                            <icon class="image-bg" :style="{ 'background-image': `url(${appImg.pond_empty})` }"> type>
+                            </icon>
                             <view @click="closeActModal">
                                 <icon class="image-close" type></icon>
                             </view>
@@ -103,10 +102,7 @@
                             <view class="main-center">
                                 <view class="box main-center">
                                     <app-button @click="closeActModal" color="#FFFFFF" background="#FF4544"
-                                                font-size="32"
-                                                border-color="#FF4544"
-                                                height="80" width="480"
-                                                round>继续抽奖
+                                        font-size="32" border-color="#FF4544" height="80" width="480" round>继续抽奖
                                     </app-button>
                                 </view>
                             </view>
@@ -122,11 +118,11 @@
 <script>
 import appShareQrCodePoster from '../../../components/page-component/app-share-qr-code-poster/app-share-qr-code-poster';
 
-import {mapGetters, mapState} from 'vuex';
+import { mapGetters, mapState } from 'vuex';
 
 export default {
     name: "index",
-    components: {appShareQrCodePoster},
+    components: { appShareQrCodePoster },
     computed: {
         ...mapGetters('mallConfig', {
             getTheme: 'getTheme',
@@ -187,7 +183,8 @@ export default {
         }
     },
     // #ifdef MP-WEIXIN
-    onLoad(options) { this.$commonLoad.onload(options);
+    onLoad(options) {
+        this.$commonLoad.onload(options);
         wx.showShareMenu({
             withShareTicket: true,
             menus: ['shareAppMessage', 'shareTimeline']
@@ -203,13 +200,13 @@ export default {
     // #endif
     onShow: function () {
         const self = this;
-        self.$showLoading({title: '加载中'});
+        self.$showLoading({ title: '加载中' });
         self.$request({
             url: this.$api.pond.index,
         }).then(info => {
             self.$hideLoading();
             if (!info.data) {
-                uni.showToast({title: info.msg, icon: 'none'});
+                uni.showToast({ title: info.msg, icon: 'none' });
                 return;
             }
             self.free_oppty = info.data.free_oppty;
@@ -250,11 +247,11 @@ export default {
     },
     // #ifdef MP
     onShareAppMessage() {
-       return this.hShareAppMessage();
+        return this.hShareAppMessage();
     },
     // #endif
     methods: {
-        hShareAppMessage(s = false){
+        hShareAppMessage(s = false) {
             return this.$shareAppMessage({
                 title: this.$children[0].navigationBarTitle,
                 path: '/plugins/pond/index/index',
@@ -262,10 +259,10 @@ export default {
             }, s);
         },
         home() {
-            uni.redirectTo({url: `/pages/index/index`});
+            uni.redirectTo({ url: `/pages/index/index` });
         },
         prize() {
-            uni.navigateTo({url: `/plugins/pond/prize/prize`});
+            uni.navigateTo({ url: `/plugins/pond/prize/prize` });
         },
         rules() {
             uni.navigateTo({
@@ -281,7 +278,7 @@ export default {
             const self = this;
             if (self.isRunning) return
             if (self.msg) {
-                uni.showToast({title: self.msg, icon: 'none'});
+                uni.showToast({ title: self.msg, icon: 'none' });
                 self.isRunning = false;
                 return;
             }
@@ -328,7 +325,7 @@ export default {
                     return;
                 }
                 clearInterval(timer);
-                uni.showToast({title: info.msg, icon: 'none'});
+                uni.showToast({ title: info.msg, icon: 'none' });
                 self.isRunning = false;
                 self.btnAnimation();
             }).catch(info => {
@@ -372,7 +369,7 @@ export default {
                 } else {
                     return
                 }
-                circleList.push({topCircle: topCircle + 'rpx', leftCircle: leftCircle + 'rpx'});
+                circleList.push({ topCircle: topCircle + 'rpx', leftCircle: leftCircle + 'rpx' });
             }
             self.circleList = circleList;
             //圆点闪烁
@@ -417,7 +414,7 @@ export default {
     min-height: 100vh;
 }
 
-.app-layout /deep/ .app-layout {
+.app-layout ::v-deep .app-layout {
     min-height: 100vh;
 }
 
@@ -531,7 +528,8 @@ export default {
         .name {
             position: absolute;
             bottom: 0;
-            top: #{24rpx + 80rpx};;
+            top: #{24rpx + 80rpx};
+            ;
             color: #c62015;
             font-size: #{24rpx};
             width: #{196rpx};
@@ -699,7 +697,8 @@ export default {
             background-image: url('../../../static/image/icon/close.png');
         }
 
-        .text, .box {
+        .text,
+        .box {
             width: #{591rpx};
             background: #ffffff;
             color: #353535;
@@ -735,7 +734,8 @@ export default {
             background-image: url('../../../static/image/icon/close.png');
         }
 
-        .text, .box {
+        .text,
+        .box {
             width: #{591rpx};
             background: #ffffff;
             color: #353535;
@@ -748,5 +748,4 @@ export default {
         }
     }
 }
-
 </style>

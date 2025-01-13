@@ -1,16 +1,18 @@
 <template>
     <view class="app-upload-image">
-        <view class='upload-box' :style="{'background':backgroundColor}">
+        <view class='upload-box' :style="{ 'background': backgroundColor }">
             <view class='flex-wrap'>
                 <view v-for='(item, index) in imageList' :key='item.id' class='img-box'>
                     <view mode="aspectFill" @click='remove(index)' class='remove cross-center main-center'>x</view>
                     <image @click='previewImage(index)' :src='item' mode="aspectFill" class='img'></image>
                 </view>
                 <view @click='chooseImage'>
-                    <view v-if='isAddImg' :style="{'margin':margin + 'rpx'}" :class="{'other-border': diy ? true : false}" class="add-img dir-top-nowrap cross-center main-center">
+                    <view v-if='isAddImg' :style="{ 'margin': margin + 'rpx' }"
+                        :class="{ 'other-border': diy ? true : false }"
+                        class="add-img dir-top-nowrap cross-center main-center">
                         <image mode="aspectFill" class='add-img-icon' :src='defaultImg'></image>
-                        <text class='text'>{{text}}</text>
-                        <text class='text' v-if="showNumber">(最多{{maxNum}}张)</text>
+                        <text class='text'>{{ text }}</text>
+                        <text class='text' v-if="showNumber">(最多{{ maxNum }}张)</text>
                     </view>
                 </view>
             </view>
@@ -99,7 +101,7 @@ export default {
             // #ifdef MP
             uni.chooseImage({
                 count: self.maxNum,
-                success: function(e) {
+                success: function (e) {
                     for (let i in e.tempFilePaths) {
                         if (i >= (self.maxNum - imageList.length)) {
                             break;
@@ -153,7 +155,7 @@ export default {
                         });
                     }
                 },
-                complete: function(e) {
+                complete: function (e) {
                     // 触发事件 tabEvent
                     self.$emit('imageEvent', {
                         imageList: imageList,
@@ -168,7 +170,7 @@ export default {
             // #ifdef H5
             uni.chooseImage({
                 count: Number(self.maxNum),
-                success: function(e) {
+                success: function (e) {
                     for (let i in e.tempFilePaths) {
                         if (i >= (self.maxNum - imageList.length)) {
                             break;
@@ -186,7 +188,7 @@ export default {
                             uploadFile({
                                 url: self.$api.upload.file,
                                 maxNum: self.maxNum,
-                                success: function({res, header}) {
+                                success: function ({ res, header }) {
                                     self.$request({
                                         url: self.$api.upload.file + '&name=base64',
                                         header: header,
@@ -215,7 +217,7 @@ export default {
                         };
                     }
                 },
-                complete: function(e) {
+                complete: function (e) {
                     // 触发事件 tabEvent
                     self.$emit('imageEvent', {
                         imageList: imageList,
@@ -249,20 +251,20 @@ export default {
 }
 
 .upload-box .title {
-    padding: 15#{rpx} 0 15#{rpx} 20#{rpx};
+    padding: 15rpx 0 15rpx 20rpx;
 }
 
 .upload-box .img {
-    width: 188#{rpx};
-    height: 188#{rpx};
-    margin: 10#{rpx};
+    width: 188rpx;
+    height: 188rpx;
+    margin: 10rpx;
     display: block;
 }
 
 .upload-box .add-img {
-    width: 188#{rpx};
-    height: 188#{rpx};
-    border: 1#{rpx} dotted $uni-weak-color-one;
+    width: 188rpx;
+    height: 188rpx;
+    border: 1rpx dotted $uni-weak-color-one;
     background-color: #fff;
 }
 
@@ -272,9 +274,9 @@ export default {
 }
 
 .upload-box .add-img-icon {
-    width: 56#{rpx};
-    height: 56#{rpx};
-    margin-bottom: 10#{rpx};
+    width: 56rpx;
+    height: 56rpx;
+    margin-bottom: 10rpx;
 }
 
 .upload-box .img-box {
@@ -283,20 +285,20 @@ export default {
 
 
 .upload-box .remove {
-    width: 40#{rpx};
-    height: 40#{rpx};
+    width: 40rpx;
+    height: 40rpx;
     position: absolute;
     right: -5rpx;
     top: -10rpx;
     background: $uni-important-color-red;
     color: #fff;
     border-radius: 50%;
-    padding-bottom: 8#{rpx};
-    font-size: 24#{rpx};
+    padding-bottom: 8rpx;
+    font-size: 24rpx;
     z-index: 968;
 }
 
 .upload-box .add-img.other-border {
-    border: 1#{rpx} solid $uni-weak-color-one
+    border: 1rpx solid $uni-weak-color-one
 }
 </style>

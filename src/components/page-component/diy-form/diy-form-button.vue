@@ -1,15 +1,14 @@
 <template>
     <view class="diy-form-button dir-top-nowrap" :style="[boxStyle]">
-        <view v-if="data.is_pay == 1" :style="{padding: `0 ${data.box_padding}rpx`}">
+        <view v-if="data.is_pay == 1" :style="{ padding: `0 ${data.box_padding}rpx` }">
             <view class="dir-left-nowrap cross-center main-between">
-                <view class="_diy-form-label"
-                      :style="{color: data.title_color,padding:0}"
-                      :class="{required: data.is_required}">
+                <view class="_diy-form-label" :style="{ color: data.title_color, padding: 0 }"
+                    :class="{ required: data.is_required }">
                     {{ data.title }}
                 </view>
 
                 <view class="update-btn box-grow-0" v-if="data.pay_update == 1 && data.pay_status === 'alone'"
-                      @click="openUpdate">
+                    @click="openUpdate">
                     <image :src="data.pay_update_icon"></image>
                 </view>
             </view>
@@ -18,100 +17,91 @@
                 <view v-if="data.pay_status === 'alone'" class="dir-top-nowrap">
                     <view class="dir-left-nowrap cross-center" stye="width:100%">
                         <view class="box-grow-1">
-                            <view :class="data.pay_update == 0 ? 'box-grow-1': 'box-grow-0'"
-                                  :style="{'color': data.label_color}"
-                                  class="b-label t-omit-two">
+                            <view :class="data.pay_update == 0 ? 'box-grow-1' : 'box-grow-0'"
+                                :style="{ 'color': data.label_color }" class="b-label t-omit-two">
                                 {{ data.pay_title }}
                             </view>
                         </view>
-                        <view :style="{'color': data.label_color}" class="b-price box-grow-0">
+                        <view :style="{ 'color': data.label_color }" class="b-price box-grow-0">
                             {{
-                                FloatMul(pay_num * chen, pay_price || data.user_member_price) != 0 ? '￥' + FloatMul(pay_num * chen, pay_price || data.user_member_price) : '免费'
+                                FloatMul(pay_num * chen, pay_price || data.user_member_price) != 0 ? '￥' + FloatMul(pay_num
+                                    * chen, pay_price || data.user_member_price) : '免费'
                             }}
                         </view>
                     </view>
-                    <view class="dir-left-nowrap cross-center main-between"
-                          style="margin-top: 20rpx"
-                          v-if="data.has_stock == 1">
-                        <view :style="{color: data.label_color}" class="yuan-num">数量
+                    <view class="dir-left-nowrap cross-center main-between" style="margin-top: 20rpx"
+                        v-if="data.has_stock == 1">
+                        <view :style="{ color: data.label_color }" class="yuan-num">数量
                             <template v-if="data.has_limit_stock_num == 0">
                                 （仅剩{{ data.stock_num }}{{ data.goods_unit }}）
                             </template>
                         </view>
                         <view class="dir-left-nowrap cross-center">
                             <view
-                                :style="{backgroundImage: `url(${pay_num == 1 ? 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADwAAAA8AQMAAAAAMksxAAAABlBMVEX09PTV1dUeYHV3AAAAFElEQVQoz2MY2aD+//8H+BgjGgAAMQANdT7AwNcAAAAASUVORK5CYII=': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADwAAAA8AQMAAAAAMksxAAAABlBMVEX39/eZmZmXx6vxAAAAFElEQVQoz2MY2aD+//8H+BgjGgAAMQANdT7AwNcAAAAASUVORK5CYII='})`}"
-                                class="yuan-icon"
-                                @click="changeLess"></view>
+                                :style="{ backgroundImage: `url(${pay_num == 1 ? 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADwAAAA8AQMAAAAAMksxAAAABlBMVEX09PTV1dUeYHV3AAAAFElEQVQoz2MY2aD+//8H+BgjGgAAMQANdT7AwNcAAAAASUVORK5CYII=' : 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADwAAAA8AQMAAAAAMksxAAAABlBMVEX39/eZmZmXx6vxAAAAFElEQVQoz2MY2aD+//8H+BgjGgAAMQANdT7AwNcAAAAASUVORK5CYII='})` }"
+                                class="yuan-icon" @click="changeLess"></view>
                             <view class="yuan-input">
-                                <input
-                                    v-model="pay_num"
+                                <input v-model="pay_num"
                                     style="color: #242424;font-size: 24rpx;height: 100%;width:100%;text-align: center"
-                                    type="number"
-                                    @input="changeInput">
+                                    type="number" @input="changeInput">
                             </view>
                             <view
-                                :style="{backgroundImage: `url(${pay_num < maxStock || has_limit_max_stock == 1 ? 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADwAAAA8AQMAAAAAMksxAAAABlBMVEX39/eZmZmXx6vxAAAAGklEQVQoz2MYzICf5oz6//8f4GHQ3hmDGQAAjcAOv+IPUVgAAAAASUVORK5CYII=': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADwAAAA8AQMAAAAAMksxAAAABlBMVEX09PTV1dUeYHV3AAAAGklEQVQoz2MYzICf5oz6//8f4GHQ3hmDGQAAjcAOv+IPUVgAAAAASUVORK5CYII='})`}"
-                                class="yuan-icon"
-                                @click="changeAdd"
-                            ></view>
+                                :style="{ backgroundImage: `url(${pay_num < maxStock || has_limit_max_stock == 1 ? 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADwAAAA8AQMAAAAAMksxAAAABlBMVEX39/eZmZmXx6vxAAAAGklEQVQoz2MYzICf5oz6//8f4GHQ3hmDGQAAjcAOv+IPUVgAAAAASUVORK5CYII=' : 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADwAAAA8AQMAAAAAMksxAAAABlBMVEX09PTV1dUeYHV3AAAAGklEQVQoz2MYzICf5oz6//8f4GHQ3hmDGQAAjcAOv+IPUVgAAAAASUVORK5CYII='})` }"
+                                class="yuan-icon" @click="changeAdd"></view>
                         </view>
                     </view>
                 </view>
                 <view v-if="data.pay_status === 'much'" style="width: 100%">
-                    <view v-for="(item,index) in data.pay_price_list" :key="index" class="btn-much dir-top-nowrap">
+                    <view v-for="(item, index) in data.pay_price_list" :key="index" class="btn-much dir-top-nowrap">
                         <view class="dir-left-nowrap cross-center">
                             <view
-                                :style="{'background-color': pay_select_index === index ? data.select_bg : data.noselect_bg, 'border-color': pay_select_index === index ? data.select_bg : data.noselect_bg}"
-                                class="yuan box-grow-0" :class="{active: pay_select_index === index}"
-                                @click="choosePay(item,index)"></view>
+                                :style="{ 'background-color': pay_select_index === index ? data.select_bg : data.noselect_bg, 'border-color': pay_select_index === index ? data.select_bg : data.noselect_bg }"
+                                class="yuan box-grow-0" :class="{ active: pay_select_index === index }"
+                                @click="choosePay(item, index)">
+                            </view>
                             <view class="box-grow-1">
-                                <view :style="{'color': data.label_color}" @click="choosePay(item,index)"
-                                      class="b-label t-omit-two box-grow-1">
+                                <view :style="{ 'color': data.label_color }" @click="choosePay(item, index)"
+                                    class="b-label t-omit-two box-grow-1">
                                     {{ item.title }}
                                 </view>
                             </view>
-                            <view :style="{'color': data.label_color}" class="b-price box-grow-0">
+                            <view :style="{ 'color': data.label_color }" class="b-price box-grow-0">
                                 {{
-                                    FloatMul(pay_select_index === index ? pay_num * chen : 1, item.user_member_price) != 0 ? '￥' + FloatMul(pay_select_index === index ? pay_num * chen : 1, item.user_member_price) : '免费'
+                                    FloatMul(pay_select_index === index ? pay_num * chen : 1, item.user_member_price) != 0 ?
+                                        '￥' +
+                                        FloatMul(pay_select_index === index ? pay_num * chen : 1, item.user_member_price) : '免费'
                                 }}
                             </view>
                         </view>
-                        <view v-if="pay_select_index === index && data.has_stock == 1"
-                              style="margin-top: 20rpx"
-                              class="dir-left-nowrap cross-center main-between">
-                            <view :style="{color: data.label_color}" class="yuan-num" style="margin-left:52rpx">数量
+                        <view v-if="pay_select_index === index && data.has_stock == 1" style="margin-top: 20rpx"
+                            class="dir-left-nowrap cross-center main-between">
+                            <view :style="{ color: data.label_color }" class="yuan-num" style="margin-left:52rpx">数量
                                 <template v-if="data.has_limit_stock_num == 0">
                                     （仅剩{{ item.stock_num }}{{ data.goods_unit }}）
                                 </template>
                             </view>
                             <view class="dir-left-nowrap cross-center">
                                 <view
-                                    :style="{backgroundImage: `url(${pay_num == 1 ? 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADwAAAA8AQMAAAAAMksxAAAABlBMVEX09PTV1dUeYHV3AAAAFElEQVQoz2MY2aD+//8H+BgjGgAAMQANdT7AwNcAAAAASUVORK5CYII=': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADwAAAA8AQMAAAAAMksxAAAABlBMVEX39/eZmZmXx6vxAAAAFElEQVQoz2MY2aD+//8H+BgjGgAAMQANdT7AwNcAAAAASUVORK5CYII='})`}"
-                                    class="yuan-icon"
-                                    @click="changeLess"></view>
+                                    :style="{ backgroundImage: `url(${pay_num == 1 ? 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADwAAAA8AQMAAAAAMksxAAAABlBMVEX09PTV1dUeYHV3AAAAFElEQVQoz2MY2aD+//8H+BgjGgAAMQANdT7AwNcAAAAASUVORK5CYII=' : 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADwAAAA8AQMAAAAAMksxAAAABlBMVEX39/eZmZmXx6vxAAAAFElEQVQoz2MY2aD+//8H+BgjGgAAMQANdT7AwNcAAAAASUVORK5CYII='})` }"
+                                    class="yuan-icon" @click="changeLess"></view>
                                 <view class="yuan-input">
-                                    <input
-                                        v-model="pay_num"
+                                    <input v-model="pay_num"
                                         style="color: #242424;font-size: 24rpx;height: 100%;width:100%;text-align: center"
-                                        type="number"
-                                        @input="changeInput">
+                                        type="number" @input="changeInput">
                                 </view>
 
                                 <view
-                                    :style="{backgroundImage: `url(${pay_num < maxStock || has_limit_max_stock == 1 ? 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADwAAAA8AQMAAAAAMksxAAAABlBMVEX39/eZmZmXx6vxAAAAGklEQVQoz2MYzICf5oz6//8f4GHQ3hmDGQAAjcAOv+IPUVgAAAAASUVORK5CYII=': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADwAAAA8AQMAAAAAMksxAAAABlBMVEX09PTV1dUeYHV3AAAAGklEQVQoz2MYzICf5oz6//8f4GHQ3hmDGQAAjcAOv+IPUVgAAAAASUVORK5CYII='})`}"
-                                    class="yuan-icon"
-                                    @click="changeAdd"
-                                ></view>
+                                    :style="{ backgroundImage: `url(${pay_num < maxStock || has_limit_max_stock == 1 ? 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADwAAAA8AQMAAAAAMksxAAAABlBMVEX39/eZmZmXx6vxAAAAGklEQVQoz2MYzICf5oz6//8f4GHQ3hmDGQAAjcAOv+IPUVgAAAAASUVORK5CYII=' : 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADwAAAA8AQMAAAAAMksxAAAABlBMVEX09PTV1dUeYHV3AAAAGklEQVQoz2MYzICf5oz6//8f4GHQ3hmDGQAAjcAOv+IPUVgAAAAASUVORK5CYII='})` }"
+                                    class="yuan-icon" @click="changeAdd"></view>
                             </view>
                         </view>
                     </view>
                 </view>
             </view>
         </view>
-        <view :style="[btnStyle,{background: '#cccccc',color: 'white', borderColor: '#cccccc'}]"
-              v-if="data.time_status == 1 && new Date((data.time_at || '').replace(/-/g, '/')).getTime() < new Date().getTime()"
-              class="main-center cross-center">
+        <view :style="[btnStyle, { background: '#cccccc', color: 'white', borderColor: '#cccccc' }]"
+            v-if="data.time_status == 1 && new Date((data.time_at || '').replace(/-/g, '/')).getTime() < new Date().getTime()"
+            class="main-center cross-center">
             活动已结束
         </view>
         <view v-else :style="[btnStyle]" class="main-center cross-center" @click="validSubmit">
@@ -123,14 +113,11 @@
             </template>
             <template slot="content">
                 <view style="width: 393rpx;border-bottom: 1px solid #BEC3C7;margin: 0 auto"
-                      class="dir-left-nowrap cross-center" @click.stop="stopClick">
+                    class="dir-left-nowrap cross-center" @click.stop="stopClick">
                     <view style="font-size: 46rpx;font-weight: bold;color: #FF4544;">￥</view>
-                    <app-input v-model="temp_pay_price" style="padding-right: 24rpx"
-                               type="digit"
-                               :input-style="{fontSize: '46rpx',fontWeight:'bold'}"
-                               placeholder-style="font-size:30rpx;color:#BEC3C7"
-                               placeholder="请输入修改后价格"
-                    ></app-input>
+                    <app-input v-model="temp_pay_price" style="padding-right: 24rpx" type="digit"
+                        :input-style="{ fontSize: '46rpx', fontWeight: 'bold' }"
+                        placeholder-style="font-size:30rpx;color:#BEC3C7" placeholder="请输入修改后价格"></app-input>
                 </view>
                 <view class="dir-left-nowrap cross-center main-center" style="margin:35rpx 0">
                     <view class="main-center cross-center model-update-cancel-btn" @click="updateModel = false">
@@ -190,7 +177,7 @@ export default {
         formId: [Number, String],
         pageId: [Number, String],
     },
-    components: {appModel},
+    components: { appModel },
 
     data() {
         return {
@@ -248,7 +235,7 @@ export default {
     },
     created() {
         this.data = this.value;
-        let {pay_status, has_limit_stock_num, pay_price_list, stock_num} = this.data;
+        let { pay_status, has_limit_stock_num, pay_price_list, stock_num } = this.data;
         this.has_limit_max_stock = has_limit_stock_num
 
         if (pay_status === 'much') {
@@ -261,11 +248,11 @@ export default {
         otherForm: {
             handler(newVal) {
                 this.tempOtherForm = newVal || [];
-                let {has_calendar, calendar_key} = this.data;
+                let { has_calendar, calendar_key } = this.data;
                 if (has_calendar == 1) {
                     let chen = 1;
                     for (let i = 0; i < this.tempOtherForm.length; i++) {
-                        let {key, value} = this.tempOtherForm[i];
+                        let { key, value } = this.tempOtherForm[i];
                         if (
                             key === 'calendar'
                             && value
@@ -288,7 +275,7 @@ export default {
     },
     methods: {
         FloatMul(arg1, arg2) {
-            if(!arg1 || !arg2){
+            if (!arg1 || !arg2) {
                 return 0;
             }
             var m = 0, s1 = arg1.toString(), s2 = arg2.toString();
@@ -300,12 +287,12 @@ export default {
                 m += s2.split(".")[1].length
             } catch (e) {
             }
-            let number =Number(s1.replace(".", "")) * Number(s2.replace(".", "")) / Math.pow(10, m);
+            let number = Number(s1.replace(".", "")) * Number(s2.replace(".", "")) / Math.pow(10, m);
             return Number(number.toString().match(/^\d+(?:\.\d{0,2})?/))
         },
 
         toExchange() {
-            let {goods} = this.data;
+            let { goods } = this.data;
             let mch_list = [{
                 form_list_id: this.formId,
                 page_id: this.pageId,
@@ -330,7 +317,7 @@ export default {
                     this.pay_num = 1;
                 } else if (event.target.value > this.maxStock && this.has_limit_max_stock == 0) {
                     this.pay_num = this.maxStock || 1;
-                    uni.showToast({title: '库存不足', icon: 'none'});
+                    uni.showToast({ title: '库存不足', icon: 'none' });
                 }
             })
         },
@@ -340,7 +327,7 @@ export default {
         changeAdd() {
             if (this.pay_num >= this.maxStock && this.has_limit_max_stock == 0) {
                 this.pay_num = this.maxStock || 1;
-                uni.showToast({title: '库存不足', icon: 'none'});
+                uni.showToast({ title: '库存不足', icon: 'none' });
             } else {
                 this.pay_num = ++this.pay_num;
             }
@@ -352,7 +339,7 @@ export default {
         },
         validSubmit() {
             if (this.error) {
-                uni.showToast({title: this.error, icon: 'none'});
+                uni.showToast({ title: this.error, icon: 'none' });
                 return false;
             }
             if (this.data.before_status == 1) {
@@ -362,7 +349,7 @@ export default {
             }
         },
         afterSubmit() {
-            if(this.clickSubmit) {
+            if (this.clickSubmit) {
                 return false;
             }
             this.clickSubmit = true;
@@ -388,9 +375,9 @@ export default {
                 page_id: this.pageId,
                 form_data: JSON.stringify(form_data),
             }
-            if(this.data.is_pay == 1) {
+            if (this.data.is_pay == 1) {
                 para.new_price = this.pay_price || 0;
-                if(this.data.pay_status === 'much') {
+                if (this.data.pay_status === 'much') {
                     para.new_index = this.pay_select_index
                 }
             }
@@ -402,7 +389,7 @@ export default {
                 uni.hideLoading();
                 this.clickSubmit = false;
                 if (response.code === 0) {
-                    if(response.data.is_pay == 1) {
+                    if (response.data.is_pay == 1) {
                         this.toExchange();
                     } else {
                         this.$emit('click', true);
@@ -429,10 +416,10 @@ export default {
             });
 
         },
-        onPay(pay_id,form_id){
+        onPay(pay_id, form_id) {
             const self = this;
             self.$payment.pay(pay_id).then(e => {
-                this.$emit('click',true);
+                this.$emit('click', true);
                 uni.navigateTo({
                     url: '/plugins/diy/form-success?form_id=' + form_id
                 })
@@ -451,13 +438,13 @@ export default {
                     pay_id: pay_id
                 },
                 method: 'post'
-            }).then(response=>{
+            }).then(response => {
                 uni.hideLoading();
-                if(response.code === 0) {
+                if (response.code === 0) {
                     uni.navigateTo({
                         url: '/plugins/diy/form-success?is_error=1'
                     })
-                }else {
+                } else {
                     uni.showToast({
                         title: response.msg,
                         icon: 'none',
@@ -471,7 +458,7 @@ export default {
         getValue() {
             let {
                 pay_status,
-            } = this.data,title;
+            } = this.data, title;
 
             let pay_price, attr_key;
             if (pay_status === 'alone') {
@@ -481,7 +468,7 @@ export default {
             } else {
                 let item = this.data.pay_price_list[this.pay_select_index];
                 if (!item) {
-                    uni.showToast({title: '请选择', icon: 'none'});
+                    uni.showToast({ title: '请选择', icon: 'none' });
                     return;
                 }
                 title = item.title;
@@ -507,7 +494,7 @@ export default {
             return value;
         },
 
-        stopClick() {},
+        stopClick() { },
         openUpdate() {
             this.temp_pay_price = this.pay_price || this.data.pay_price;
             this.updateModel = true;
@@ -527,14 +514,14 @@ export default {
             return +num
         },
         submitUpdate() {
-            if(this.temp_pay_price > 0) {
+            if (this.temp_pay_price > 0) {
                 if (this.temp_pay_price > 9999999) {
                     this.pay_price = 9999999;
                 } else {
                     this.pay_price = this.money(this.temp_pay_price);
                 }
-            }else {
-                uni.showToast({title: '价格需大于0', icon: 'none'});
+            } else {
+                uni.showToast({ title: '价格需大于0', icon: 'none' });
             }
         },
     }
@@ -551,46 +538,46 @@ export default {
 
 ._diy-form-label.required:after {
     content: '*';
-    margin-left: 6#{rpx};
+    margin-left: 6rpx;
     color: #FF4544;
 }
 
 .diy-form-button {
     .model-label {
-        font-size: 32#{rpx};
+        font-size: 32rpx;
         color: #242424;
         text-align: center;
-        padding: 40#{rpx} 0;
+        padding: 40rpx 0;
     }
 
     .yuan {
-        height: 32#{rpx};
-        width: 32#{rpx};
+        height: 32rpx;
+        width: 32rpx;
         border-radius: 50%;
-        margin-right: 20#{rpx};
+        margin-right: 20rpx;
         border: 1px solid #E5E7EC;
     }
 
     .yuan-input {
-        width: 80#{rpx};
-        height: 48#{rpx};
-        margin: 0 6#{rpx};
+        width: 80rpx;
+        height: 48rpx;
+        margin: 0 6rpx;
         background: #F7F7F7;
-        border-right: 8#{rpx};
-        font-size: 24#{rpx};
+        border-right: 8rpx;
+        font-size: 24rpx;
         color: #242424;
     }
 
     .yuan-icon {
         background-size: 100% 100%;
         background-repeat: no-repeat;
-        width: 48#{rpx};
-        height: 48#{rpx};
-        border-radius: 8#{rpx};
+        width: 48rpx;
+        height: 48rpx;
+        border-radius: 8rpx;
     }
 
     .yuan-num {
-        font-size: 24#{rpx};
+        font-size: 24rpx;
     }
 
     .yuan.active {
@@ -605,45 +592,45 @@ export default {
         border: 1px solid white;
         border-left: 0;
         border-top: 0;
-        height: 14#{rpx};
-        left: 10#{rpx};
+        height: 14rpx;
+        left: 10rpx;
         position: absolute;
-        top: 4#{rpx};
+        top: 4rpx;
         transform: rotate(45deg);
-        width: 6#{rpx};
+        width: 6rpx;
         transition: transform .15s ease-in .05s;
         transform-origin: center;
     }
 
     .model-update-cancel-btn {
-        width: 200#{rpx};
-        height: 80#{rpx};
+        width: 200rpx;
+        height: 80rpx;
         color: #FF4544;
         background: white;
-        border-radius: 40#{rpx};
+        border-radius: 40rpx;
         border: 1px solid #ff4544
     }
 
     .model-update-submit-btn {
-        width: 200#{rpx};
-        height: 80#{rpx};
+        width: 200rpx;
+        height: 80rpx;
         color: #FFFFFF;
         background: #ff4544;
-        border-radius: 40#{rpx}
+        border-radius: 40rpx
     }
 
     .model-limit-btn {
-        border-radius: 40#{rpx};
-        font-size: 30#{rpx};
+        border-radius: 40rpx;
+        font-size: 30rpx;
         color: #FFFFFF;
-        margin-top: 50#{rpx};
-        width: 400#{rpx};
-        height: 80#{rpx};
+        margin-top: 50rpx;
+        width: 400rpx;
+        height: 80rpx;
         background: #FF4544;
     }
 
     .btn-much {
-        margin-top: 38#{rpx};
+        margin-top: 38rpx;
     }
 
     .btn-much:first-child {
@@ -651,30 +638,30 @@ export default {
     }
 
     .b-box {
-        margin-top: 18#{rpx};
-        margin-bottom: 56#{rpx};
+        margin-top: 18rpx;
+        margin-bottom: 56rpx;
     }
 
     .b-price {
-        font-size: 30#{rpx};
+        font-size: 30rpx;
         font-weight: bold;
         word-break: break-all;
         color: #242424;
     }
 
     .b-label {
-        margin-right: 10#{rpx};
-        font-size: 30#{rpx};
+        margin-right: 10rpx;
+        font-size: 30rpx;
         color: #242424;
-        max-width: 400#{rpx};
+        max-width: 400rpx;
     }
 
     .update-btn {
-        height: 40#{rpx};
-        width: 40#{rpx};
+        height: 40rpx;
+        width: 40rpx;
         margin-bottom: #{18rpx};
 
-        > image {
+        >image {
             height: 100%;
             width: 100%;
             display: block;

@@ -6,7 +6,9 @@
                 <view class="goods-info">
                     <view :key="index" v-for="(item, index) in orderDetail.detail">
                         <app-jump-button :url="item.goods_info.page_url">
-                            <app-order-goods-info :goods="item.goods_info" :is-last-one="orderDetail.detail.length - 1 !== index" :plugin-data="orderDetail.plugin_data" :plugin-index="index">
+                            <app-order-goods-info :goods="item.goods_info"
+                                :is-last-one="orderDetail.detail.length - 1 !== index"
+                                :plugin-data="orderDetail.plugin_data" :plugin-index="index">
                             </app-order-goods-info>
                         </app-jump-button>
                     </view>
@@ -17,8 +19,8 @@
                             退款原因
                         </span>
                         <view class="select-box" @click="cause.visible = true">
-                            <span class="select-label" :class="{'active': form.cause, 'no-active': !form.cause}">
-                                {{form.cause ? cause.list[cause.index] : '请选择'}}
+                            <span class="select-label" :class="{ 'active': form.cause, 'no-active': !form.cause }">
+                                {{ form.cause ? cause.list[cause.index] : '请选择' }}
                             </span>
                             <image class="arrow-right" src="/static/image/icon/arrow-right.png">
                             </image>
@@ -28,20 +30,24 @@
                         <span class="label">
                             退款金额
                         </span>
-                        <input :placeholder="`最多可退款${orderDetail.refund_price_text}`" class="text price-text" disabled="" placeholder-style="color:#999999;font-size:28rpx;" v-model="orderDetail.refund_price_text">
+                        <input :placeholder="`最多可退款${orderDetail.refund_price_text}`" class="text price-text"
+                            disabled="" placeholder-style="color:#999999;font-size:28rpx;"
+                            v-model="orderDetail.refund_price_text">
                         </input>
                     </view>
                     <view class="content-item">
                         <span class="label">
                             备注信息
                         </span>
-                        <input class="text" placeholder="最多可填200个字" placeholder-style="color:#999999;font-size:28rpx;" v-model="form.remark">
+                        <input class="text" placeholder="最多可填200个字" placeholder-style="color:#999999;font-size:28rpx;"
+                            v-model="form.remark">
                     </view>
                     <view class="content-item">
                         <span class="label">
                             联系方式
                         </span>
-                        <input class="text" placeholder="请填写联系方式，便于卖家联系你 " placeholder-style="color:#999999;font-size:28rpx;" type="number" v-model="form.mobile">
+                        <input class="text" placeholder="请填写联系方式，便于卖家联系你 "
+                            placeholder-style="color:#999999;font-size:28rpx;" type="number" v-model="form.mobile">
                     </view>
                 </view>
                 <view class="upload-box">
@@ -57,7 +63,7 @@
                 <app-order-banner refund="待商家审核" title="待商家审核">
                 </app-order-banner>
                 <view class="platform">
-                    {{orderDetail.platform}}
+                    {{ orderDetail.platform }}
                 </view>
                 <view class="goods-box">
                     <view :key="index" v-for="(item, index) in orderDetail.detail">
@@ -73,7 +79,7 @@
                             退款原因:
                         </view>
                         <view class="t-small-color box-grow-1">
-                            {{orderDetail.cancel_data.cause}}
+                            {{ orderDetail.cancel_data.cause }}
                         </view>
                     </view>
                     <view class="dir-left-nowrap item cross-center">
@@ -81,7 +87,7 @@
                             退款金额:
                         </view>
                         <view class="t-small-color box-grow-1 total_pay_price">
-                            ￥{{orderDetail.total_pay_price}}
+                            ￥{{ orderDetail.total_pay_price }}
                         </view>
                     </view>
                     <view class="dir-left-nowrap item cross-center" v-if="orderDetail.cancel_data.remark">
@@ -89,7 +95,7 @@
                             备注信息:
                         </view>
                         <view class="t-small-color box-grow-1 text">
-                            {{orderDetail.cancel_data.remark}}
+                            {{ orderDetail.cancel_data.remark }}
                         </view>
                     </view>
                     <view class="dir-left-nowrap item cross-center" v-if="orderDetail.cancel_data.mobile">
@@ -97,7 +103,7 @@
                             联系方式:
                         </view>
                         <view class="t-small-color box-grow-1 text">
-                            {{orderDetail.cancel_data.mobile}}
+                            {{ orderDetail.cancel_data.mobile }}
                         </view>
                     </view>
                     <view class="dir-top-nowrap" v-if="orderDetail.cancel_data.image_list.length > 0">
@@ -105,7 +111,8 @@
                             图片凭证:
                         </view>
                         <view class="flex-wrap">
-                            <image @click="previewImage(index)" :key="index" :src="item" class="picture" mode="aspectFill" v-for="(item, index) in orderDetail.cancel_data.image_list">
+                            <image @click="previewImage(index)" :key="index" :src="item" class="picture"
+                                mode="aspectFill" v-for="(item, index) in orderDetail.cancel_data.image_list">
                             </image>
                         </view>
                     </view>
@@ -121,7 +128,8 @@
                     提交
                 </view>
             </view>
-            <app-select title="退款原因" :is-show="cause.visible" :value="cause.index" :list="cause.list" @confirm="bindPickerChange"></app-select>
+            <app-select title="退款原因" :is-show="cause.visible" :value="cause.index" :list="cause.list"
+                @confirm="bindPickerChange"></app-select>
         </view>
     </app-layout>
 </template>
@@ -195,7 +203,7 @@ export default {
             uni.showModal({
                 title: '提示',
                 content: '确认申请退款？',
-                success: function(res) {
+                success: function (res) {
                     if (res.confirm) {
                         self.$subscribe(self.orderDetail.template_message_list).then(response => {
                             self.cancelAction();
@@ -322,7 +330,8 @@ export default {
             })
         },
     },
-    onLoad(options) { this.$commonLoad.onload(options);
+    onLoad(options) {
+        this.$commonLoad.onload(options);
         this.order_id = options.id;
         this.getOrderDetail();
         this.cancelCauseList();
@@ -331,38 +340,38 @@ export default {
 </script>
 <style lang="scss" scoped="">
 .box {
-    padding: 24#{rpx};
+    padding: 24rpx;
     width: 100%;
 
     .goods-info {
         background: #ffffff;
-        border-radius: 16#{rpx};
-        padding: 28#{rpx};
+        border-radius: 16rpx;
+        padding: 28rpx;
     }
 
     .content {
-        margin-top: 24#{rpx};
-        padding: 0 28#{rpx};
+        margin-top: 24rpx;
+        padding: 0 28rpx;
         background: #ffffff;
-        border-radius: 16#{rpx};
+        border-radius: 16rpx;
         display: flex;
         flex-direction: column;
 
         .content-item {
             display: flex;
-            height: 88#{rpx};
+            height: 88rpx;
             align-items: center;
-            border-bottom: 1#{rpx} solid #e2e2e2;
+            border-bottom: 1rpx solid #e2e2e2;
 
             .label {
-                font-size: 28#{rpx};
+                font-size: 28rpx;
                 color: #353535;
-                width: 152#{rpx};
+                width: 152rpx;
             }
 
             .text {
                 color: #353535;
-                font-size: 28#{rpx};
+                font-size: 28rpx;
                 flex-grow: 1;
             }
 
@@ -388,29 +397,29 @@ export default {
             }
 
             .select-label {
-                font-size: 28#{rpx};
+                font-size: 28rpx;
             }
 
             .arrow-right {
-                width: 12#{rpx};
-                height: 22#{rpx};
-                margin-left: 16#{rpx};
+                width: 12rpx;
+                height: 22rpx;
+                margin-left: 16rpx;
             }
         }
     }
 
     .upload-box {
         background: #ffffff;
-        border-radius: 16#{rpx};
-        padding: 28#{rpx};
+        border-radius: 16rpx;
+        padding: 28rpx;
         display: flex;
         flex-direction: column;
-        margin-top: 24#{rpx};
+        margin-top: 24rpx;
 
         .label {
-            font-size: 28#{rpx};
+            font-size: 28rpx;
             color: #353535;
-            margin-bottom: 20#{rpx};
+            margin-bottom: 20rpx;
         }
     }
 }
@@ -419,17 +428,17 @@ export default {
     position: fixed;
     bottom: 0;
     width: 100%;
-    padding: 24#{rpx};
+    padding: 24rpx;
     background: #f7f7f7;
     z-index: 999;
 
     .btn {
-        border-radius: 40#{rpx};
-        height: 80#{rpx};
+        border-radius: 40rpx;
+        height: 80rpx;
         background: #ff4544;
-        padding: 24#{rpx} 0;
+        padding: 24rpx 0;
         color: #ffffff;
-        font-size: 32#{rpx};
+        font-size: 32rpx;
     }
 }
 
@@ -445,40 +454,40 @@ export default {
         bottom: 0;
         width: 100%;
         background: #ffffff;
-        border-top-left-radius: 16#{rpx};
-        border-top-right-radius: 16#{rpx};
+        border-top-left-radius: 16rpx;
+        border-top-right-radius: 16rpx;
         overflow: hidden;
 
         .title {
-            height: 100#{rpx};
+            height: 100rpx;
             width: 100%;
             display: flex;
             justify-content: center;
             align-items: center;
-            border-bottom: 1#{rpx} solid #e2e2e2;
+            border-bottom: 1rpx solid #e2e2e2;
         }
     }
 }
 
 .platform {
     background: #fff;
-    border-bottom: 1#{rpx} solid #e2e2e2;
-    padding: 20#{rpx} 20#{rpx};
-    margin-top: 20#{rpx};
+    border-bottom: 1rpx solid #e2e2e2;
+    padding: 20rpx 20rpx;
+    margin-top: 20rpx;
 }
 
 .goods-box {
     background: #fff;
-    padding: 32#{rpx} 24#{rpx};
+    padding: 32rpx 24rpx;
 }
 
 .preferential-box {
     background: #fff;
-    padding: 32#{rpx} 24#{rpx};
-    margin-top: 20#{rpx};
+    padding: 32rpx 24rpx;
+    margin-top: 20rpx;
 
     .item {
-        margin: 12#{rpx} 15#{rpx} 12#{rpx} 0;
+        margin: 12rpx 15rpx 12rpx 0;
         align-items: flex-start;
     }
 
@@ -490,11 +499,11 @@ export default {
     }
 
     .label {
-        margin-right: 15#{rpx};
+        margin-right: 15rpx;
     }
 
     .image-label {
-        margin: 12#{rpx} 0;
+        margin: 12rpx 0;
     }
 
     .text {

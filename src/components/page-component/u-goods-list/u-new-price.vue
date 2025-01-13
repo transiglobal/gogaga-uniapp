@@ -1,6 +1,6 @@
 <template>
     <view class="u-new-price">
-        <view class="free" v-if="isPriceFree" :style="{'font-size': isIntegral ? '28rpx' : '36rpx'}">
+        <view class="free" v-if="isPriceFree" :style="{ 'font-size': isIntegral ? '28rpx' : '36rpx' }">
             {{ priceContent }}
         </view>
         <view v-else class="dir-left-nowrap cross-bottom">
@@ -12,7 +12,7 @@
 </template>
 
 <script>
-import {mapState} from "vuex";
+import { mapState } from "vuex";
 
 export default {
     name: "u-new-price",
@@ -57,31 +57,36 @@ export default {
     display: inline-block;
     font-family: Alibaba;
 
-    .label, .float {
-        font-size: 28#{rpx};
+    .label,
+    .float {
+        font-size: 28rpx;
         line-height: 1;
         font-weight: 500;
-        padding-bottom: 2#{rpx};
+        padding-bottom: 2rpx;
     }
 
     .free {
-        font-size: 36#{rpx};
+        font-size: 36rpx;
         font-weight: 500;
         word-break: break-all;
     }
 
     .int {
-        font-size: 40#{rpx};
+        font-size: 40rpx;
         line-height: 1;
         font-weight: 500;
     }
 
-    .label.s-0, .label.s-3, .float.s-0, .float.s-3 {
-        font-size: 24#{rpx};
+    .label.s-0,
+    .label.s-3,
+    .float.s-0,
+    .float.s-3 {
+        font-size: 24rpx;
     }
 
-    .int.s-0, .int.s-3 {
-        font-size: 32#{rpx};
+    .int.s-0,
+    .int.s-3 {
+        font-size: 32rpx;
     }
 }
 </style>

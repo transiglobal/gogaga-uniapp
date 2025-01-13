@@ -1,21 +1,17 @@
 <template>
     <view v-if='is_add_show' class="app-view" @click="close">
-        <view class="app-wechat-share point-box"
-              :style="{'background-color':setting.add_app_bg_color,
-              'opacity':setting.add_app_bg_transparency / 100,
-              'border-radius': setting.add_app_bg_radius + `rpx`}"
-        >
+        <view class="app-wechat-share point-box" :style="{
+            'background-color': setting.add_app_bg_color,
+            'opacity': setting.add_app_bg_transparency / 100,
+            'border-radius': setting.add_app_bg_radius + `rpx`
+        }">
             <view class='triangle'
-                  :style="{'border-bottom':'16rpx solid ' + setting.add_app_bg_color,'opacity': setting.add_app_bg_transparency / 100}"
-            ></view>
+                :style="{ 'border-bottom': '16rpx solid ' + setting.add_app_bg_color, 'opacity': setting.add_app_bg_transparency / 100 }">
+            </view>
             <view class='dir-left-nowrap cross-center'>
-                <image @click='close'
-                       v-if='setting.add_app_icon_color_type == 2'
-                       class='icon-fork'
-                       src='/static/image/icon/fork_black.png'
-                ></image>
-                <view class='cross-center point-text'
-                      :style="{'color':setting.add_app_text_color}">
+                <image @click='close' v-if='setting.add_app_icon_color_type == 2' class='icon-fork'
+                    src='/static/image/icon/fork_black.png'></image>
+                <view class='cross-center point-text' :style="{ 'color': setting.add_app_text_color }">
                     {{ setting.add_app_text }}
                 </view>
             </view>
@@ -51,7 +47,7 @@ export default {
             this.$store.commit('share/status', false);
         }
     },
-    destroyed(){
+    destroyed() {
         // #ifdef H5
         this.$store.commit('share/status', false);
         // #endif
@@ -76,27 +72,27 @@ export default {
 .point-box {
     position: fixed;
     z-index: 2003;
-    top: 16#{rpx};
-    right: 24#{rpx};
-    height: 72#{rpx};
+    top: 16rpx;
+    right: 24rpx;
+    height: 72rpx;
 
     .triangle {
         width: 0;
         height: 0;
-        border-right: 16#{rpx} solid transparent;
-        border-left: 16#{rpx} solid transparent;
+        border-right: 16rpx solid transparent;
+        border-left: 16rpx solid transparent;
         position: absolute;
-        top: -15#{rpx};
-        right: 50#{rpx};
+        top: -15rpx;
+        right: 50rpx;
     }
 
     .icon-fork {
-        width: 72#{rpx};
-        height: 72#{rpx};
+        width: 72rpx;
+        height: 72rpx;
     }
 
     .point-text {
-        margin: 0 28#{rpx};
+        margin: 0 28rpx;
         font-size: $uni-font-size-general-one;
     }
 }

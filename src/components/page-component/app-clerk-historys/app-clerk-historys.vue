@@ -7,16 +7,16 @@
             </view>
             <scroll-view class="scroll-view" scroll-y="true" @scrolltolower="lower">
                 <view class="item" v-for="item in list" :key="item.id">
-                    <view class="title">已核销（{{item.use_number}}次）</view>
+                    <view class="title">已核销（{{ item.use_number }}次）</view>
                     <view class="clerk-info">
                         <view class="list-item">
-                            核销时间：{{item.clerked_at}}
+                            核销时间：{{ item.clerked_at }}
                         </view>
                         <view class="list-item">
-                            核销门店：{{item.store_name}}
+                            核销门店：{{ item.store_name }}
                         </view>
                         <view class="list-item">
-                            核销员：{{item.clerk_user}}
+                            核销员：{{ item.clerk_user }}
                         </view>
                     </view>
                 </view>
@@ -27,171 +27,172 @@
 </template>
 
 <script>
-    export default {
-        name: 'app-clerk-historys',
-        components: {},
-        props: {
-            isShow: {
-                type: Boolean,
-                default: false
-            },
-            userCardId: {
-                type: Number,
-                default: 0,
-            }
+export default {
+    name: 'app-clerk-historys',
+    components: {},
+    props: {
+        isShow: {
+            type: Boolean,
+            default: false
         },
-        watch: {
-            isShow(newVal) {
-                if (!newVal) {
-                    this.visible = false;
-                }
+        userCardId: {
+            type: Number,
+            default: 0,
+        }
+    },
+    watch: {
+        isShow(newVal) {
+            if (!newVal) {
+                this.visible = false;
+            }
 
-                if (newVal) {
-                    this.page = 1;
-                    this.list = [];
-                    this.getList();
-                }
-            }
-        },
-        data() {
-            return {
-                visible: false,
-                list: [],
-                page: 1,
-                isMore: false,
-            }
-        },
-        methods: {
-            close() {
-                this.$emit('update:isShow', false);
-            },
-            getList() {
-                let that = this;
-                that.$showLoading({
-                    text: '加载中...'
-                });
-                that.$request({
-                    url: that.$api.card.history,
-                    data: {
-                        user_card_id: that.userCardId,
-                        page: that.page,
-                    },
-                }).then(response => {
-                    that.$hideLoading();
-                    that.visible = true;
-                    if (response.code === 0) {
-                        that.list = that.list.concat(response.data.list);
-                        that.page = response.data.list.length > 0 ? that.page + 1 : that.page;
-                        if (response.data.list.length === 0) {
-                            that.isMore = true;
-                        }
-                    } else {
-                        uni.showToast({
-                            title: response.msg,
-                            icon: 'none',
-                            duration: 2000,
-                        });
-                    }
-                }).catch(() => {
-                    that.$hideLoading();
-                });
-            },
-            lower() {
+            if (newVal) {
+                this.page = 1;
+                this.list = [];
                 this.getList();
             }
         }
+    },
+    data() {
+        return {
+            visible: false,
+            list: [],
+            page: 1,
+            isMore: false,
+        }
+    },
+    methods: {
+        close() {
+            this.$emit('update:isShow', false);
+        },
+        getList() {
+            let that = this;
+            that.$showLoading({
+                text: '加载中...'
+            });
+            that.$request({
+                url: that.$api.card.history,
+                data: {
+                    user_card_id: that.userCardId,
+                    page: that.page,
+                },
+            }).then(response => {
+                that.$hideLoading();
+                that.visible = true;
+                if (response.code === 0) {
+                    that.list = that.list.concat(response.data.list);
+                    that.page = response.data.list.length > 0 ? that.page + 1 : that.page;
+                    if (response.data.list.length === 0) {
+                        that.isMore = true;
+                    }
+                } else {
+                    uni.showToast({
+                        title: response.msg,
+                        icon: 'none',
+                        duration: 2000,
+                    });
+                }
+            }).catch(() => {
+                that.$hideLoading();
+            });
+        },
+        lower() {
+            this.getList();
+        }
     }
+}
 </script>
 
 <style scoped lang="scss">
-    .app-clerk-historys {
-        width: 100%;
-        height: 100vh;
-        background: rgba(0, 0, 0, 0.5);
-        position: fixed;
-        top: 0;
+.app-clerk-historys {
+    width: 100%;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    .history-box {
+        position: absolute;
         left: 0;
+        bottom: 0;
+        width: 100%;
+        max-height: 920rpx;
+        overflow: hidden;
+        border-top-left-radius: 16rpx;
+        border-top-right-radius: 16rpx;
+        background: #f7f7f7;
 
-        .history-box {
-            position: absolute;
-            left: 0;
-            bottom: 0;
+        .top-box {
             width: 100%;
-            max-height: 920#{rpx};
-            overflow: hidden;
-            border-top-left-radius: 16#{rpx};
-            border-top-right-radius: 16#{rpx};
-            background: #f7f7f7;
+            height: 120rpx;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            background: #ffffff;
 
-            .top-box {
+            .text {
+                font-size: 38rpx;
+                color: #353535;
+            }
+
+            .close {
+                width: 35rpx;
+                height: 35rpx;
+                position: absolute;
+                right: 24rpx;
+                top: 24rpx;
+            }
+        }
+
+        .scroll-view {
+            max-height: 800rpx;
+
+            .item {
+                display: flex;
+                flex-direction: column;
+                margin-top: 18rpx;
+                background: #ffffff;
+                max-height: 800rpx;
+
+                .title {
+                    height: 80rpx;
+                    display: flex;
+                    align-items: center;
+                    font-size: 28rpx;
+                    color: #353535;
+                    border-bottom: 1rpx solid #dcdcdc;
+                    padding-left: 24rpx;
+                }
+
+                .clerk-info {
+                    display: flex;
+                    flex-direction: column;
+                    padding: 25rpx 24rpx;
+
+                    .list-item {
+                        margin-bottom: 20rpx;
+                        font-size: 28rpx;
+                        color: #353535;
+                    }
+
+                    .list-item:last-child {
+                        margin-bottom: 0;
+                    }
+                }
+            }
+
+            .not-more {
                 width: 100%;
-                height: 120#{rpx};
                 display: flex;
                 justify-content: center;
                 align-items: center;
-                position: relative;
-                background: #ffffff;
-
-                .text {
-                    font-size: 38#{rpx};
-                    color: #353535;
-                }
-
-                .close {
-                    width: 35#{rpx};
-                    height: 35#{rpx};
-                    position: absolute;
-                    right: 24#{rpx};
-                    top: 24#{rpx};
-                }
-            }
-
-            .scroll-view {
-                max-height: 800#{rpx};
-
-                .item {
-                    display: flex;
-                    flex-direction: column;
-                    margin-top: 18#{rpx};
-                    background: #ffffff;
-                    max-height: 800#{rpx};
-
-                    .title {
-                        height: 80#{rpx};
-                        display: flex;
-                        align-items: center;
-                        font-size: 28#{rpx};
-                        color: #353535;
-                        border-bottom: 1#{rpx} solid #dcdcdc;
-                        padding-left: 24#{rpx};
-                    }
-
-                    .clerk-info {
-                        display: flex;
-                        flex-direction: column;
-                        padding: 25#{rpx} 24#{rpx};
-
-                        .list-item {
-                            margin-bottom: 20#{rpx};
-                            font-size: 28#{rpx};
-                            color: #353535;
-                        }
-                        .list-item:last-child {
-                            margin-bottom: 0;
-                        }
-                    }
-                }
-
-                .not-more {
-                    width: 100%;
-                    display: flex;
-                    justify-content:center;
-                    align-items: center;
-                    color: #353535;
-                    font-size:28#{rpx};
-                    padding:20#{rpx} 0;
-                }
+                color: #353535;
+                font-size: 28rpx;
+                padding: 20rpx 0;
             }
         }
     }
+}
 </style>

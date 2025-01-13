@@ -5,7 +5,7 @@
             "style": {
                 "navigationBarTitleText": ""
                 // #ifdef MP-WEIXIN || MP-BAIDU || MP-TOUTIAO
-            ,
+                ,
                 "navigationStyle": "custom"
                 // #endif
             }
@@ -16,10 +16,10 @@
         "navigationBarTitleText": "",
         "navigationBarBackgroundColor": "#F8F8F8",
         "backgroundColor": "#F8F8F8"
-      // #ifdef H5
-      ,
+        // #ifdef H5
+        ,
         "navigationStyle": "custom"
-      // #endif
+        // #endif
     },
     "navigateToMiniProgramAppIdList": [
         "wx3efb95b9c5579418"
@@ -29,10 +29,10 @@
             "root": "pages/rules",
             "pages": [
                 {
-                  "path": "index",
-                  "style": {
-                    "navigationBarTitleText": "规则"
-                  }
+                    "path": "index",
+                    "style": {
+                        "navigationBarTitleText": "规则"
+                    }
                 }
             ]
         },
@@ -235,7 +235,7 @@
                         }
                     }
                 }
-              // #endif
+                // #endif
             ]
         },
         {
@@ -266,7 +266,8 @@
                     "style": {
                         "navigationBarTitleText": ""
                         // #ifdef MP-WEIXIN || MP-BAIDU || MP-TOUTIAO
-                       , "navigationStyle": "custom"
+                        ,
+                        "navigationStyle": "custom"
                         // #endif
                     }
                 },
@@ -911,7 +912,6 @@
                     "path": "list/list",
                     "style": {
                         "navigationBarTitleText": "好店推荐"
-
                     }
                 },
                 {
@@ -919,7 +919,8 @@
                     "style": {
                         "navigationBarTitleText": "店铺首页"
                         // #ifdef MP-WEIXIN || MP-BAIDU || MP-TOUTIAO
-                       , "navigationStyle": "custom"
+                        ,
+                        "navigationStyle": "custom"
                         // #endif
                     }
                 },
@@ -1331,8 +1332,7 @@
                     "path": "order/order",
                     "style": {
                         "navigationBarTitleText": "送礼物",
-                        "app-plus":
-                        {
+                        "app-plus": {
                             "bounce": "none"
                         }
                     }
@@ -1341,8 +1341,7 @@
                     "path": "address/address",
                     "style": {
                         "navigationBarTitleText": "填写地址",
-                        "app-plus":
-                        {
+                        "app-plus": {
                             "bounce": "none"
                         }
                     }
@@ -1351,8 +1350,7 @@
                     "path": "detail/detail",
                     "style": {
                         "navigationBarTitleText": "礼物详情",
-                        "app-plus":
-                        {
+                        "app-plus": {
                             "bounce": "none"
                         }
                     }
@@ -1361,8 +1359,7 @@
                     "path": "receive/receive",
                     "style": {
                         "navigationBarTitleText": "送礼物",
-                        "app-plus":
-                        {
+                        "app-plus": {
                             "bounce": "none"
                         }
                     }
@@ -1371,8 +1368,7 @@
                     "path": "search/search",
                     "style": {
                         "navigationBarTitleText": "搜索",
-                        "app-plus":
-                        {
+                        "app-plus": {
                             "bounce": "none"
                         }
                     }
@@ -1772,18 +1768,17 @@
             "pages": [
                 {
                     "path": "index/index",
-                    "style":
-                    {
+                    "style": {
                         "navigationBarTitleText": "商品批发"
                     }
                 },
                 {
                     "path": "goods/goods",
-                    "style":
-                    {
+                    "style": {
                         "navigationBarTitleText": "商品详情"
                     }
-                }]
+                }
+            ]
         },
         {
             "root": "pages/full_reduce",

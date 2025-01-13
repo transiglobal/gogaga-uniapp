@@ -1,34 +1,23 @@
 <template>
     <view class="diy-form-menu dir-top-nowrap" :style="[boxStyle]">
-        <view class="_diy-form-label"
-              :style="{ color: data.title_color}"
-              v-if="data.list_style != 3"
-              :class="{required: data.is_required}">
+        <view class="_diy-form-label" :style="{ color: data.title_color }" v-if="data.list_style != 3"
+            :class="{ required: data.is_required }">
             {{ data.title }}
         </view>
         <view :style="[inputStyle]" class="dir-left-nowrap">
             <view v-if="data.type === 'date'" class="menu-basic date dir-left-nowrap cross-center box-grow-1">
-                <view class="_diy-form-label box-grow-0"
-                      :style="{ color: data.title_color}"
-                      v-if="data.list_style == 3"
-                      :class="{required: data.is_required}"
-                      style="padding: 0;margin-right:16rpx;margin-bottom: 0"
-                >
+                <view class="_diy-form-label box-grow-0" :style="{ color: data.title_color }" v-if="data.list_style == 3"
+                    :class="{ required: data.is_required }" style="padding: 0;margin-right:16rpx;margin-bottom: 0">
                     {{ calcTextWidth(data.title) }}
                 </view>
-                <picker class="box-grow-1"
-                        v-if="data.type_data.date.is_alone == 1"
-                        :mode="data.type"
-                        :fields="dateConfig.fields"
-                        :start="dateConfig.start"
-                        :end="dateConfig.end"
-                        @change="changeDateAloneSelect"
-                >
+                <picker class="box-grow-1" v-if="data.type_data.date.is_alone == 1" :mode="data.type"
+                    :fields="dateConfig.fields" :start="dateConfig.start" :end="dateConfig.end"
+                    @change="changeDateAloneSelect">
                     <view class="dir-left-nowrap cross-center" style="width: 100%">
                         <view class="m-select cross-center box-grow-1"
-                              :style="{color: date.alone_at ? data.in_color : data.place_color}">
+                            :style="{ color: date.alone_at ? data.in_color : data.place_color }">
                             <view class="box-grow-0"
-                                  :style="{marginLeft: data.list_style == 3 ? 'auto': 'inherit',marginRight: data.list_style == 3 ? '12rpx': 0}">
+                                :style="{ marginLeft: data.list_style == 3 ? 'auto' : 'inherit', marginRight: data.list_style == 3 ? '12rpx' : 0 }">
                                 {{ date.alone_at || data.place_text }}
                             </view>
                         </view>
@@ -37,16 +26,12 @@
                 </picker>
                 <template v-else>
                     <view class="box-grow-1" style="width: 50%;">
-                        <picker
-                            mode="date"
-                            :fields="dateConfig.fields"
-                            :start="dateConfig.start"
+                        <picker mode="date" :fields="dateConfig.fields" :start="dateConfig.start"
                             :end="dateConfig.end ? ((date.end_at < dateConfig.end && date.end_at) ? date.end_at : dateConfig.end) : date.end_at"
-                            @change="changeDateBeginSelect"
-                        >
+                            @change="changeDateBeginSelect">
                             <view class="dir-left-nowrap cross-center">
                                 <view class="m-select cross-center"
-                                      :style="{color: date.begin_at ? data.in_color : data.place_color}">
+                                    :style="{ color: date.begin_at ? data.in_color : data.place_color }">
                                     {{ date.begin_at || data.place_text }}
                                 </view>
                                 <image class="menu-date-icon" :src="appImg.menu_date"></image>
@@ -55,16 +40,12 @@
                     </view>
                     <view class="box-grow-0" style="padding: 0 20rpx">至</view>
                     <view class="box-grow-1" style="width: 50%;">
-                        <picker
-                            mode="date"
-                            :fields="dateConfig.fields"
+                        <picker mode="date" :fields="dateConfig.fields"
                             :start="(date.begin_at > dateConfig.start && date.begin_at) ? date.begin_at : dateConfig.start"
-                            :end="dateConfig.end"
-                            @change="changeDateEndSelect"
-                        >
+                            :end="dateConfig.end" @change="changeDateEndSelect">
                             <view class="dir-left-nowrap cross-center">
                                 <view class="m-select cross-center"
-                                      :style="{color: date.end_at ? data.in_color : data.place_color}">
+                                    :style="{ color: date.end_at ? data.in_color : data.place_color }">
                                     {{ date.end_at || data.place_text }}
                                 </view>
                                 <image class="menu-date-icon" :src="appImg.menu_date"></image>
@@ -74,29 +55,25 @@
                 </template>
             </view>
             <!--#ifndef MP-ALIPAY-->
-            <picker v-else-if="basicMode" class="box-grow-1"
-                    :mode="basicMode"
-                    :range-key="setKey[data.type].key"
-                    @change="changeSelect"
-                    @columnchange="bindMultiPickerColumnChange"
-                    :value="multiIndex"
-                    :range="infoData">
+            <picker v-else-if="basicMode" class="box-grow-1" :mode="basicMode" :range-key="setKey[data.type].key"
+                @change="changeSelect" @columnchange="bindMultiPickerColumnChange" :value="multiIndex"
+                :range="infoData">
                 <view class="menu-basic dir-left-nowrap cross-center main-between box-grow-1">
                     <template v-if="data.list_style === 3">
                         <view class="_diy-form-label"
-                              :style="{ color: data.title_color,padding:0,marginBottom:0,marginRight: '24rpx'}"
-                              :class="{required: data.is_required}">
+                            :style="{ color: data.title_color, padding: 0, marginBottom: 0, marginRight: '24rpx' }"
+                            :class="{ required: data.is_required }">
                             {{ calcTextWidth(data.title) }}
                         </view>
                         <view class="dir-left-nowrap cross-center">
-                            <view class="t-omit" :style="{color: multiText ? data.in_color: data.place_color}">
+                            <view class="t-omit" :style="{ color: multiText ? data.in_color : data.place_color }">
                                 {{ multiText || data.place_text }}
                             </view>
                             <view class="f-three"></view>
                         </view>
                     </template>
                     <template v-else>
-                        <view class="t-omit" :style="{color: multiText ? data.in_color: data.place_color}">
+                        <view class="t-omit" :style="{ color: multiText ? data.in_color : data.place_color }">
                             {{ multiText || data.place_text }}
                         </view>
                         <view class="f-three"></view>
@@ -105,30 +82,26 @@
             </picker>
             <!--#endif-->
             <!--#ifdef MP-ALIPAY-->
-            <picker v-else-if="basicMode === 'selector'" class="box-grow-1"
-                    :mode="basicMode"
-                    :range-key="setKey[data.type].key"
-                    @change="changeSelect"
-                    @columnchange="bindMultiPickerColumnChange"
-                    :value="multiIndex"
-                    :range="infoData">
+            <picker v-else-if="basicMode === 'selector'" class="box-grow-1" :mode="basicMode"
+                :range-key="setKey[data.type].key" @change="changeSelect" @columnchange="bindMultiPickerColumnChange"
+                :value="multiIndex" :range="infoData">
                 <view class="menu-basic dir-left-nowrap cross-center main-between box-grow-1"
-                      @click="openMultiLevelSelect">
+                    @click="openMultiLevelSelect">
                     <template v-if="data.list_style === 3">
                         <view class="_diy-form-label box-grow-0"
-                              :style="{ color: data.title_color,padding:0,marginBottom:0,marginRight: '24rpx'}"
-                              :class="{required: data.is_required}">
+                            :style="{ color: data.title_color, padding: 0, marginBottom: 0, marginRight: '24rpx' }"
+                            :class="{ required: data.is_required }">
                             {{ calcTextWidth(data.title) }}
                         </view>
                         <view class="dir-left-nowrap cross-center">
-                            <view class="t-omit" :style="{color: multiText ? data.in_color: data.place_color}">
+                            <view class="t-omit" :style="{ color: multiText ? data.in_color : data.place_color }">
                                 {{ multiText || data.place_text }}
                             </view>
                             <view class="f-three"></view>
                         </view>
                     </template>
                     <template v-else>
-                        <view class="t-omit" :style="{color: multiText ? data.in_color: data.place_color}">
+                        <view class="t-omit" :style="{ color: multiText ? data.in_color : data.place_color }">
                             {{ multiText || data.place_text }}
                         </view>
                         <view class="f-three"></view>
@@ -139,19 +112,19 @@
                 <view class="menu-basic dir-left-nowrap cross-center main-between box-grow-1">
                     <template v-if="data.list_style === 3">
                         <view class="_diy-form-label"
-                              :style="{ color: data.title_color,padding:0,marginBottom:0,marginRight: '24rpx'}"
-                              :class="{required: data.is_required}">
+                            :style="{ color: data.title_color, padding: 0, marginBottom: 0, marginRight: '24rpx' }"
+                            :class="{ required: data.is_required }">
                             {{ calcTextWidth(data.title) }}
                         </view>
                         <view class="dir-left-nowrap cross-center">
-                            <view class="t-omit" :style="{color: multiText ? data.in_color: data.place_color}">
+                            <view class="t-omit" :style="{ color: multiText ? data.in_color : data.place_color }">
                                 {{ multiText || data.place_text }}
                             </view>
                             <view class="f-three"></view>
                         </view>
                     </template>
                     <template v-else>
-                        <view class="t-omit" :style="{color: multiText ? data.in_color: data.place_color}">
+                        <view class="t-omit" :style="{ color: multiText ? data.in_color : data.place_color }">
                             {{ multiText || data.place_text }}
                         </view>
                         <view class="f-three"></view>
@@ -164,7 +137,7 @@
 </template>
 
 <script>
-import {mapState} from "vuex";
+import { mapState } from "vuex";
 
 export default {
     name: 'diy-form-menu',
@@ -275,7 +248,7 @@ export default {
         dateConfig() {
             let start, end, fields;
             if (this.data.type === 'date' && this.data.type_data) {
-                let {type, is_now, start_at, end_at} = this.data.type_data.date;
+                let { type, is_now, start_at, end_at } = this.data.type_data.date;
 
                 let meYear = new Date().getFullYear();
                 let meMonth = new Date().getMonth() + 1;
@@ -294,13 +267,13 @@ export default {
                 }
                 end = end_at ? end_at.toString() : end_at;
             }
-            return {start, end, fields};
+            return { start, end, fields };
         },
         multiText() {
-            return this.data.type !== 'store' ? this.data.type !== 'address'  ? this.data.type !== 'time' ? this.basic.text: this.time.text : this.address.text : this.store.text;
+            return this.data.type !== 'store' ? this.data.type !== 'address' ? this.data.type !== 'time' ? this.basic.text : this.time.text : this.address.text : this.store.text;
         },
         infoData() {
-            function uptime(list, time_data = null){
+            function uptime(list, time_data = null) {
                 let s = new Set(), limit = list.limit_time;
 
                 function all_time(item_time) {
@@ -347,11 +320,11 @@ export default {
                     if (a_1 === b_1) {
                         return b_2 < a_2 ? 1 : -1;
                     } else {
-                        return b_1 < a_1 ? 1: -1
+                        return b_1 < a_1 ? 1 : -1
                     }
                 })
-                time = time.map(_=> {
-                    return {label: _};
+                time = time.map(_ => {
+                    return { label: _ };
                 });
                 return time;
             };
@@ -359,15 +332,15 @@ export default {
             if (this.basicMode === 'selector') {
                 const list = this.data.type_data[this.data.type];
                 if (this.data.type === 'time') {
-                    if(list.show_type === 'alone'){
+                    if (list.show_type === 'alone') {
                         return uptime(list);
                     } else {
                         let info = [];
-                        for(let i of list.start_list){
-                            let arr = uptime(list,i.time);
-                            while (arr.length > 1){
+                        for (let i of list.start_list) {
+                            let arr = uptime(list, i.time);
+                            while (arr.length > 1) {
                                 let i = arr.shift();
-                                info.push({label: i.label + ' - ' + arr[0].label})
+                                info.push({ label: i.label + ' - ' + arr[0].label })
                             }
                         }
                         return info;
@@ -383,10 +356,10 @@ export default {
                     let time = uptime(list);
                     let arr = [];
                     for (let index = 1; index < time.length; index++) {
-                        if(index + 1 === time.length){
+                        if (index + 1 === time.length) {
                             continue;
                         }
-                        arr.push({label: time[index].label, child: time.slice(index + 1)})
+                        arr.push({ label: time[index].label, child: time.slice(index + 1) })
                     }
                     list = arr;
                 }
@@ -406,7 +379,7 @@ export default {
     },
     created() {
         this.data = this.value;
-        let {type, type_data} = this.data;
+        let { type, type_data } = this.data;
         let n, multiIndex;
         if (type === 'basic' || type === 'address') {
             n = 0;
@@ -452,11 +425,11 @@ export default {
         openMultiLevelSelect() {
             const list = this.data.type_data[this.data.type];
             let dellist = JSON.parse(JSON.stringify(this.calcNewData(list)));
-            function d(_){
+            function d(_) {
                 _.key && delete _.key;
                 _.parent_id && delete _.parent_id;
                 _.list && delete _.list;
-                if(_.subList.length){
+                if (_.subList.length) {
                     _.subList.forEach(_ => _ = d(_))
                 }
                 return _;
@@ -465,15 +438,15 @@ export default {
                 title: this.data.title,
                 list: dellist.map(_ => d(_)),
                 success: (res) => {
-                    let {success, result} = res
+                    let { success, result } = res
                     if (success) {
                         let arr = [];
                         if (this.data.type === 'address') {
                             let name = '';
                             let address = {
-                                province: {id: '', name: ''},
-                                city: {id: '', name: ''},
-                                district: {id: '', name: ''}
+                                province: { id: '', name: '' },
+                                city: { id: '', name: '' },
+                                district: { id: '', name: '' }
                             };
                             let t = list;
                             while (result.length) {
@@ -505,21 +478,21 @@ export default {
         },
         //#endif
         //date
-        changeDateBeginSelect({detail}) {
+        changeDateBeginSelect({ detail }) {
             this.date.begin_at = detail.value;
             this.$emit('updateValue', {
                 index: this.index,
                 value: this.date,
             });
         },
-        changeDateEndSelect({detail}) {
+        changeDateEndSelect({ detail }) {
             this.date.end_at = detail.value;
             this.$emit('updateValue', {
                 index: this.index,
                 value: this.date,
             });
         },
-        changeDateAloneSelect({detail}) {
+        changeDateAloneSelect({ detail }) {
             this.date.alone_at = detail.value;
             this.$emit('updateValue', {
                 index: this.index,
@@ -529,7 +502,7 @@ export default {
         ////address
         areaEvent(data) {
             if (data) {
-                let {province, city, district} = data;
+                let { province, city, district } = data;
                 this.address.province_id = province.id;
                 this.address.city_id = city.id;
                 this.address.district_id = district.id;
@@ -542,16 +515,16 @@ export default {
         },
         //store
         //other
-        bindMultiPickerColumnChange({detail}) {
-            let {column, value} = detail;
+        bindMultiPickerColumnChange({ detail }) {
+            let { column, value } = detail;
             this.multiIndex.splice(column, 1, value);
         },
-        changeSelect({detail}) {
+        changeSelect({ detail }) {
             this.multiIndex = detail.value;
             let address = {
-                province: {id: '', name: ''},
-                city: {id: '', name: ''},
-                district: {id: '', name: ''}
+                province: { id: '', name: '' },
+                city: { id: '', name: '' },
+                district: { id: '', name: '' }
             };
 
             if (this.basicMode === 'selector') {
@@ -566,7 +539,7 @@ export default {
                 }
                 if (this.data.type === 'address') {
                     Object.assign(address, {
-                        province: {id: item.id, name: item.name}
+                        province: { id: item.id, name: item.name }
                     })
                     this.address.text = item.name;
                     this.areaEvent(address);
@@ -611,7 +584,7 @@ export default {
                         value: this.basic,
                     });
                 }
-                if(this.data.type === 'time'){
+                if (this.data.type === 'time') {
                     this.time.begin_time = arr[0];
                     this.time.end_time = arr[1];
                     this.time.text = arr[0] + '-' + arr[1]
@@ -640,13 +613,13 @@ export default {
 
 ._diy-form-label.required:after {
     content: '*';
-    margin-left: 6#{rpx};
+    margin-left: 6rpx;
     color: #FF4544;
 }
 
 .diy-form-menu {
     .menu-basic {
-        height: 84#{rpx};
+        height: 84rpx;
     }
 
     .menu-basic.date .m-select {
@@ -658,28 +631,28 @@ export default {
     }
 
     .menu-date-icon {
-        height: 30#{rpx};
-        width: 30#{rpx};
+        height: 30rpx;
+        width: 30rpx;
         margin-left: auto;
     }
 
-    .menu-basic.address > .dir-left-nowrap.cross-center {
+    .menu-basic.address>.dir-left-nowrap.cross-center {
         width: 100%;
     }
 
     .f-three {
-        height: 12#{rpx};
-        width: 20#{rpx};
-        border-top: 10#{rpx} solid #888F9A;
-        border-left: 10#{rpx} solid transparent;
-        border-right: 10#{rpx} solid transparent;
-        border-bottom: 10#{rpx} solid transparent;
-        margin-top: 8#{rpx};
-        margin-left: 24#{rpx};
+        height: 12rpx;
+        width: 20rpx;
+        border-top: 10rpx solid #888F9A;
+        border-left: 10rpx solid transparent;
+        border-right: 10rpx solid transparent;
+        border-bottom: 10rpx solid transparent;
+        margin-top: 8rpx;
+        margin-left: 24rpx;
     }
 
-    > view {
-        font-size: 30#{rpx};
+    >view {
+        font-size: 30rpx;
     }
 }
 </style>

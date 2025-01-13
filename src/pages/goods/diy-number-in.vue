@@ -1,31 +1,22 @@
 <template>
     <view class="diy-number-in dir-top-nowrap" :style="[boxStyle]">
-        <view class="_diy-form-label"
-              :style="{ color: data.title_color}"
-              v-if="data.list_style != 3"
-              :class="{required: data.is_required}">
+        <view class="_diy-form-label" :style="{ color: data.title_color }" v-if="data.list_style != 3"
+            :class="{ required: data.is_required }">
             {{ data.title }}
         </view>
         <view :style="[inputStyle]" class="dir-left-nowrap cross-center">
-            <view class="_diy-form-label left box-grow-0"
-                  :style="{ color: data.title_color}"
-                  v-if="data.list_style == 3"
-                  :class="{required: data.is_required}">
+            <view class="_diy-form-label left box-grow-0" :style="{ color: data.title_color }"
+                v-if="data.list_style == 3" :class="{ required: data.is_required }">
                 {{ data.title | calcTextWidth }}
             </view>
-            <view class="p-input box-grow-1" :class="{right: data.list_style == 3}">
-                <div class="dir-left-nowrap cross-center" :class="data.list_style == 3 ? 'main-right': 'main-between'"
-                     style="width: 100%">
-                    <app-input type="digit"
-                               v-model="form.value"
-                               :placeholder="`${data.number_type === 'int' ? data.number_min : data.number_float_min} - ${data.number_type === 'int' ? data.number_max : data.number_float_max}`"
-                               :padding-left="0"
-                               @blur="changeInput"
-                               :color="data.in_color"
-                               background-color="inherit"
-                               :placeholder-style="`color:${data.place_color};font-size: 30rpx`"
-                    ></app-input>
-                    <div :style="{color: data.in_color}" class="box-grow-0" style="margin-left: 20rpx;font-size:30rpx">
+            <view class="p-input box-grow-1" :class="{ right: data.list_style == 3 }">
+                <div class="dir-left-nowrap cross-center" :class="data.list_style == 3 ? 'main-right' : 'main-between'"
+                    style="width: 100%">
+                    <app-input type="digit" v-model="form.value"
+                        :placeholder="`${data.number_type === 'int' ? data.number_min : data.number_float_min} - ${data.number_type === 'int' ? data.number_max : data.number_float_max}`"
+                        :padding-left="0" @blur="changeInput" :color="data.in_color" background-color="inherit"
+                        :placeholder-style="`color:${data.place_color};font-size: 30rpx`"></app-input>
+                    <div :style="{ color: data.in_color }" class="box-grow-0" style="margin-left: 20rpx;font-size:30rpx">
                         {{ data.unit }}
                     </div>
                 </div>
@@ -63,13 +54,13 @@ export default {
     },
     created() {
         this.data = this.value;
-        if(this.data.default_var) this.form.value = this.data.default_var;
+        if (this.data.default_var) this.form.value = this.data.default_var;
     },
     methods: {
         changeInput() {
             let value = this.form.value;
             this.$nextTick(_ => {
-                let {number_type, number_min, number_max, number_float_min, number_float_max} = this.data;
+                let { number_type, number_min, number_max, number_float_min, number_float_max } = this.data;
                 if (value) {
                     let max = number_type === 'int' ? number_max : number_float_max,
                         min = number_type === 'int' ? number_min : number_float_min;
@@ -176,7 +167,7 @@ export default {
 
 ._diy-form-label.required:after {
     content: '*';
-    margin-left: 6#{rpx};
+    margin-left: 6rpx;
     color: #FF4544;
 }
 
@@ -184,11 +175,11 @@ export default {
     ._diy-form-label.left {
         padding: 0;
         margin: 0;
-        width: 140#{rpx};
+        width: 140rpx;
     }
 
     .p-input {
-        height: 84#{rpx};
+        height: 84rpx;
     }
 
     .p-input.right {

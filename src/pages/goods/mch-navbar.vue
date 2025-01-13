@@ -1,42 +1,32 @@
 <template>
     <view>
         <slot>
-            <view v-if="navs && navs.length > 1" :style="{height:`calc(${botNavHei}rpx + env(safe-area-inset-bottom))`, width: '100%'}"></view>
+            <view v-if="navs && navs.length > 1"
+                :style="{ height: `calc(${botNavHei}rpx + env(safe-area-inset-bottom))`, width: '100%' }"></view>
         </slot>
 
-        <view v-if="navs && navs.length > 1" :class="{'app-tab-bar-shadow': shadow}"
-              :style="{backgroundColor: bottom_background_color}" class="app-navigation-bar safe-area-inset-bottom">
+        <view v-if="navs && navs.length > 1" :class="{ 'app-tab-bar-shadow': shadow }"
+            :style="{ backgroundColor: bottom_background_color }" class="app-navigation-bar safe-area-inset-bottom">
             <view v-for="(item, index) in navs" :key="index"
-                  :style="{height: botNavHei + 'rpx',backgroundColor: bottom_background_color, width: `${100/navs.length}%`}"
-                  class="navbar-item box-grow-1">
+                :style="{ height: botNavHei + 'rpx', backgroundColor: bottom_background_color, width: `${100 / navs.length}%` }"
+                class="navbar-item box-grow-1">
                 <!-- #ifdef MP-BAIDU -->
                 <app-jump-button :backgroundColor="bottom_background_color"
-                                 :open_type="index == 0 ? 'reLaunch' : router === navs[0].url ? 'navigate' : item.open_type"
-                                 :params="item.params"
-                                 :url="item.url"
-                                 arrangement="column"
-                                 class="app-button"
-                                 form
-                >
+                    :open_type="index == 0 ? 'reLaunch' : router === navs[0].url ? 'navigate' : item.open_type"
+                    :params="item.params" :url="item.url" arrangement="column" class="app-button" form>
                     <image :src="router === item.url ? item.active_icon : item.icon" class="app-icon"></image>
                     <text class="app-nav-text"
-                          v-bind:style="{'color': router === item.url ? item.active_color : item.color}">
+                        v-bind:style="{ 'color': router === item.url ? item.active_color : item.color }">
                         {{ item.text }}
                     </text>
                 </app-jump-button>
                 <!-- #endif -->
                 <!-- #ifndef MP-BAIDU -->
-                <app-jump-button :backgroundColor="bottom_background_color"
-                                 :open_type="item.open_type"
-                                 :params="item.params"
-                                 :url="item.url"
-                                 arrangement="column"
-                                 class="app-button"
-                                 form
-                >
+                <app-jump-button :backgroundColor="bottom_background_color" :open_type="item.open_type"
+                    :params="item.params" :url="item.url" arrangement="column" class="app-button" form>
                     <image class="app-icon" :src="router === item.url ? item.active_icon : item.icon"></image>
                     <text class="app-nav-text"
-                          v-bind:style="{'color': router === item.url ? item.active_color : item.color}">
+                        v-bind:style="{ 'color': router === item.url ? item.active_color : item.color }">
                         {{ item.text }}
                     </text>
                 </app-jump-button>
@@ -47,7 +37,7 @@
 </template>
 
 <script>
-import {mapGetters} from 'vuex';
+import { mapGetters } from 'vuex';
 
 export default {
     name: 'mch-navbar',
@@ -60,7 +50,7 @@ export default {
         }
     },
     props: {
-        mchId:[String,Number],
+        mchId: [String, Number],
         pageCount: Number,
     },
 
@@ -71,8 +61,8 @@ export default {
     },
     methods: {
         flashData(info) {
-            if(info){
-                let {bottom_background_color, shadow, navs} = JSON.parse(JSON.stringify(info));
+            if (info) {
+                let { bottom_background_color, shadow, navs } = JSON.parse(JSON.stringify(info));
                 this.bottom_background_color = bottom_background_color;
                 this.shadow = shadow;
                 this.navs = navs.map(item => {
@@ -96,7 +86,7 @@ export default {
                     title: '提示',
                     showCancel: false,
                     content: info.msg,
-                    success (res) {
+                    success(res) {
                         uni.navigateBack({
                             delta: 1
                         })
@@ -132,22 +122,22 @@ export default {
                 self.flashData(res.data);
                 re();
             },
-            fail(res){
+            fail(res) {
                 re();
             }
         });
     },
     watch: {
         navs: {
-            handler: function(data){
-                this.$emit('setHeight', this.navs && this.navs.length > 1 ? `(${this.botNavHei}rpx + env(safe-area-inset-bottom))`: 0);
+            handler: function (data) {
+                this.$emit('setHeight', this.navs && this.navs.length > 1 ? `(${this.botNavHei}rpx + env(safe-area-inset-bottom))` : 0);
             },
-            deep:true,
+            deep: true,
         },
         // #ifdef H5
         '$route': {
             handler: function (data) {
-                let {query, meta} = data;
+                let { query, meta } = data;
                 let str = '?';
                 for (let key in query) {
                     str += `${key}=${query[key]}&`
@@ -174,7 +164,7 @@ export default {
     background-color: white;
     z-index: 100;
     position: fixed;
-    box-shadow: 0 2#{rpx} 0 0 #E5E5E5;
+    box-shadow: 0 2rpx 0 0 #E5E5E5;
 }
 
 .navbar-item {
@@ -196,6 +186,7 @@ export default {
     line-height: #{22rpx};
     margin-top: #{60rpx};
 }
+
 .app-tab-bar-shadow {
     border-top: 1rpx solid $uni-weak-color-one;
 }

@@ -1,7 +1,7 @@
 <template>
     <view class="bd-sign">
         <view class="bd-item dir-left-nowrap cross-center">
-            <image src="./image/phone.png"  class="bd-label box-grow-0"></image>
+            <image src="./image/phone.png" class="bd-label box-grow-0"></image>
             <input class="bd-input box-grow-1" v-model="mobile" placeholder="请输入手机号" type="text">
         </view>
         <template v-if="!isPassword">
@@ -13,18 +13,18 @@
             <view class="bd-item dir-left-nowrap cross-center">
                 <image src="./image/message.png" class="bd-label box-grow-0"></image>
                 <input class="bd-input box-grow-1" v-model="captcha" placeholder="请输入短消息验证码" type="text">
-                <view  v-if="!isSend" class="bd-btn box-grow-0" @click="getVerCode">获取验证码</view>
-                <view v-else class="bd-btn box-grow-0 bd-send" >重新发送{{ timeNum }}S</view>
+                <view v-if="!isSend" class="bd-btn box-grow-0" @click="getVerCode">获取验证码</view>
+                <view v-else class="bd-btn box-grow-0 bd-send">重新发送{{ timeNum }}S</view>
             </view>
         </template>
         <template v-else>
             <view class="bd-item dir-left-nowrap cross-center">
-                <image src="./image/password.png"  class="bd-label box-grow-0"></image>
+                <image src="./image/password.png" class="bd-label box-grow-0"></image>
                 <input class="bd-input box-grow-1" v-model="password" placeholder="请输入密码" type="text">
             </view>
         </template>
         <view class="bd-bottom" :class="agree ? 'bd-yes-agree' : 'bd-no-agree'" @click="sign">登入</view>
-        <view class="bd-agree-group dir-left-nowrap cross-center main-between" >
+        <view class="bd-agree-group dir-left-nowrap cross-center main-between">
             <text class="bd-color" v-if="!isPassword" @click="isPassword = true">密码登入</text>
             <text class="bd-color" v-else @click="isPassword = false">验证码登入</text>
             <text class="bd-color" @click="router('/pages/registered/index')">手机号快速注册</text>
@@ -51,7 +51,8 @@ export default {
             isPassword: false
         }
     },
-    onLoad() { this.$commonLoad.onload();
+    onLoad() {
+        this.$commonLoad.onload();
         this.getImageUrl();
         // #ifdef H5
         this.$storage.setStorageSync('platform', 'mobile');
@@ -59,7 +60,7 @@ export default {
         console.log(bdImage);
     },
     computed: {
-        agree: function() {
+        agree: function () {
             if ((this.mobile && this.pic_captcha) || (this.mobile && this.password)) {
                 return true;
             } else {
@@ -68,7 +69,7 @@ export default {
         }
     },
     methods: {
-        getVerCode: function() {
+        getVerCode: function () {
             this.timeNum = 60;
             this.$request({
                 url: this.$api.registered.sms,
@@ -91,7 +92,7 @@ export default {
                 }
             });
         },
-        getImageUrl: function() {
+        getImageUrl: function () {
             this.$request({
                 url: this.$api.registered.captcha,
                 data: {
@@ -111,7 +112,7 @@ export default {
                 }
             }, 1000);
         },
-        sign: function() {
+        sign: function () {
             if (!this.agree) return;
             let data = {
                 type: this.type,
@@ -171,15 +172,18 @@ export default {
     background-color: #ffffff;
     padding: 46upx 42upx;
 }
+
 .bd-item {
     height: 100upx;
     border-bottom: 2upx solid #f4f4f4;
 }
+
 .bd-label {
     width: 36upx;
     height: 36upx;
     margin: 0 25upx 0 2upx;
 }
+
 .bd-btn {
     border-left: 1upx solid #f4f4f4;
     width: 226upx;
@@ -189,14 +193,17 @@ export default {
     color: #ff4544;
     text-align: center;
 }
+
 .bd-image {
     width: 160upx;
     height: 67upx;
 
 }
+
 .bd-input {
     height: 36upx;
 }
+
 .bd-bottom {
 
     height: 88upx;
@@ -207,23 +214,29 @@ export default {
     margin-top: 68upx;
     text-align: center;
 }
+
 .bd-yes-agree {
     background: rgba(255, 69, 68, 1);
 }
+
 .bd-no-agree {
     background: rgba(255, 69, 68, 0.5);
 }
+
 .bd-agree-group {
     margin-top: 42upx;
 }
+
 .bd-color {
     font-size: 28upx;
     color: #ff4544;
 }
-/deep/ .uni-radio-input {
+
+::v-deep .uni-radio-input {
     width: 35upx;
     height: 35upx;
 }
+
 .bd-send {
     color: rgba(255, 69, 68, 0.5);
 }

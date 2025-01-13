@@ -3,13 +3,15 @@
     <view class="modal-box" v-if="isShow" @click="confirm('close')">
         <view class="modal-item" @click.stop.prevent="">
             <view class="title-box">
-                <view class="title">{{title}}</view>
+                <view class="title">{{ title }}</view>
                 <view class="confirm" @click.stop="confirm('confirm')">确定</view>
             </view>
             <view class="picker-box">
-                <picker-view indicator-class="picker-item" :indicator-style="indicatorStyle" :style="{'height': height}" @change="change">
+                <picker-view indicator-class="picker-item" :indicator-style="indicatorStyle" :style="{ 'height': height }"
+                    @change="change">
                     <picker-view-column style="text-align: center;">
-                        <view v-if="list" :class="{'line': newValue == index, 'line-2': newValue != index}" v-for="(item, index) in list" :key="index">{{item}}</view>
+                        <view v-if="list" :class="{ 'line': newValue == index, 'line-2': newValue != index }"
+                            v-for="(item, index) in list" :key="index">{{ item }}</view>
                     </picker-view-column>
                 </picker-view>
             </view>
@@ -22,7 +24,7 @@ export default {
     props: {
         list: {
             type: Array,
-            default: function() {
+            default: function () {
                 return [];
             }
         },
@@ -54,7 +56,7 @@ export default {
         return {
             newValue: 0,
             value: [0],
-            indicatorStyle: `height: ${Math.round(uni.getSystemInfoSync().windowWidth/(750/88))}px;`
+            indicatorStyle: `height: ${Math.round(uni.getSystemInfoSync().windowWidth / (750 / 88))}px;`
         }
     },
     methods: {
@@ -79,8 +81,8 @@ export default {
 
     .modal-item {
         background: #ffffff;
-        border-top-left-radius: 16#{rpx};
-        border-top-right-radius: 16#{rpx};
+        border-top-left-radius: 16rpx;
+        border-top-right-radius: 16rpx;
         overflow: hidden;
         position: absolute;
         width: 100%;
@@ -88,44 +90,44 @@ export default {
         z-index: 9999;
 
         .title-box {
-            height: 100#{rpx};
+            height: 100rpx;
             width: 100%;
             position: relative;
             display: flex;
             align-items: center;
             justify-content: center;
-            border-bottom: 1#{rpx} solid #e2e2e2;
+            border-bottom: 1rpx solid #e2e2e2;
 
             .title {
-                font-size: 32#{rpx};
+                font-size: 32rpx;
                 color: #353535;
             }
 
             .confirm {
                 position: absolute;
                 color: #ff4544;
-                font-size: 32#{rpx};
-                right: 24#{rpx}
+                font-size: 32rpx;
+                right: 24rpx
             }
         }
     }
 
     .picker-box {
-        padding: 48#{rpx} 0;
+        padding: 48rpx 0;
 
         .picker-item {
-            border: 1#{rpx} solid red;
+            border: 1rpx solid red;
         }
 
         .line {
             line-height: 88rpx;
-            font-size: 36#{rpx};
+            font-size: 36rpx;
             color: #353535;
         }
 
         .line-2 {
             line-height: 88rpx;
-            font-size: 32#{rpx};
+            font-size: 32rpx;
             color: #353535;
         }
     }

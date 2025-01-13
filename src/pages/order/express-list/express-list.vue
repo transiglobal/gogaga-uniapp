@@ -2,10 +2,11 @@
     <app-layout>
         <view v-if="is_show" class='express-list-box dir-top-nowrap'>
             <view class="top-box cross-center">
-                <view class="title">{{order.detailExpress.length}}个包裹已发出</view>
+                <view class="title">{{ order.detailExpress.length }}个包裹已发出</view>
             </view>
             <view class="express-box" v-for="deItem in order.detailExpress" :key="deItem.id">
-                <app-jump-button :url="getPageUrl(deItem, deItem.expressRelation[0].orderDetail.goods_info.goods_attr.cover_pic)">
+                <app-jump-button
+                    :url="getPageUrl(deItem, deItem.expressRelation[0].orderDetail.goods_info.goods_attr.cover_pic)">
                     <view style="width: 100%">
                         <view class="dir-left-nowrap express-item">
                             <!-- 同城配送 -->
@@ -15,7 +16,7 @@
                                     <template v-if="deItem.city_name && deItem.city_mobile">
                                         <view class="info-box dir-top-nowrap box-grow-1">
                                             <view class="info-label">配送员</view>
-                                            <view class="info">{{deItem.city_name}} {{deItem.city_mobile}}</view>
+                                            <view class="info">{{ deItem.city_name }} {{ deItem.city_mobile }}</view>
                                         </view>
                                         <view class="icon-box">
                                             <app-jump-button open_type="tel" :number="deItem.city_mobile">
@@ -24,7 +25,8 @@
                                         </view>
                                         <!-- 第三方配送才有地图信息 -->
                                         <view v-if="deItem.send_type == 1" class="icon-box">
-                                            <app-jump-button open_type="navigate" :url="'/pages/order/city-map/city-map?express_id=' + deItem.id">
+                                            <app-jump-button open_type="navigate"
+                                                :url="'/pages/order/city-map/city-map?express_id=' + deItem.id">
                                                 <image class="icon" src="/static/image/icon/see-location.png"></image>
                                             </app-jump-button>
                                         </view>
@@ -39,29 +41,31 @@
                                 <view v-if="deItem.send_type == 1" class="dir-top-nowrap box-grow-1 express-info">
                                     <view class="dir-left-nowrap item">
                                         <view class="box-grow-0">快递公司：</view>
-                                        <view class="box-grow-1">{{deItem.express}}</view>
+                                        <view class="box-grow-1">{{ deItem.express }}</view>
                                     </view>
                                     <view class="dir-left-nowrap item">
                                         <view class="box-grow-0">物流单号：</view>
-                                        <view class="box-grow-1">{{deItem.express_no}}</view>
+                                        <view class="box-grow-1">{{ deItem.express_no }}</view>
                                     </view>
                                     <view class="dir-left-nowrap item">
                                         <view class="box-grow-0">商家留言：</view>
-                                        <view class="box-grow-1">{{deItem.merchant_remark}}</view>
+                                        <view class="box-grow-1">{{ deItem.merchant_remark }}</view>
                                     </view>
                                 </view>
-                                <view class="box-grow-1 express-info" v-else>物流信息：{{deItem.express_content}}</view>
+                                <view class="box-grow-1 express-info" v-else>物流信息：{{ deItem.express_content }}</view>
                                 <view v-if="deItem.send_type == 1" class="cross-center box-grow-0">
-                                    <app-image width="12rpx" height="22rpx" imgSrc="/static/image/icon/arrow-right.png"></app-image>
+                                    <app-image width="12rpx" height="22rpx"
+                                        imgSrc="/static/image/icon/arrow-right.png"></app-image>
                                 </view>
                             </template>
                         </view>
                         <view class="dir-left-wrap">
                             <view class="image" v-for="erItem in deItem.expressRelation" :key="erItem.id">
-                                <app-image width="124rpx" height="124rpx" :imgSrc="erItem.orderDetail.goods_info.goods_attr.cover_pic"></app-image>
+                                <app-image width="124rpx" height="124rpx"
+                                    :imgSrc="erItem.orderDetail.goods_info.goods_attr.cover_pic"></app-image>
                             </view>
                         </view>
-                        <view class="goods-num">共{{deItem.goods_num}}件商品</view>
+                        <view class="goods-num">共{{ deItem.goods_num }}件商品</view>
                     </view>
                 </app-jump-button>
             </view>
@@ -110,7 +114,8 @@ export default {
             }
         },
     },
-    onLoad(options) { this.$commonLoad.onload(options);
+    onLoad(options) {
+        this.$commonLoad.onload(options);
         this.orderId = options.order_id
         this.getOrderDetail();
     }
@@ -160,12 +165,12 @@ export default {
 
 .city-service {
     width: 100%;
-    margin-bottom: 10#{rpx};
+    margin-bottom: 10rpx;
 
     .await-man {
         margin-left: #{12rpx};
         font-size: #{28rpx};
-        color:#666666;
+        color: #666666;
     }
 
     .info-box {
@@ -176,6 +181,7 @@ export default {
             color: #999999;
             font-size: #{28rpx};
         }
+
         .info {
             color: #666666;
         }

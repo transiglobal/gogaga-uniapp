@@ -4,11 +4,13 @@
         <bd-h5-back :iconStyle="2" height="88" width="100"></bd-h5-back>
         <!-- #endif -->
         <view class="search-area">
-            <view v-if="search.keyword || search.dateArr[0] || search.dateArr[1]" class="search be-search dir-left-nowrap" @click="toSearch">
+            <view v-if="search.keyword || search.dateArr[0] || search.dateArr[1]"
+                class="search be-search dir-left-nowrap" @click="toSearch">
                 <image class="icon-search" src="/static/image/icon/icon-search.png"></image>
-                <view v-if="search.dateArr[0]">{{search.dateArr[0]}}</view>
-                <view v-if="search.dateArr[1]"><text v-if="search.dateArr[0]">至</text>{{search.dateArr[1]}}</view>
-                <view v-if="search.keyword"><text v-if="search.dateArr[0] || search.dateArr[1]">,</text>{{search.keyword}}</view>
+                <view v-if="search.dateArr[0]">{{ search.dateArr[0] }}</view>
+                <view v-if="search.dateArr[1]"><text v-if="search.dateArr[0]">至</text>{{ search.dateArr[1] }}</view>
+                <view v-if="search.keyword"><text v-if="search.dateArr[0] || search.dateArr[1]">,</text>{{
+                    search.keyword }}</view>
             </view>
             <view v-else class="search main-center" @click="toSearch">
                 <image class="icon-search" src="/static/image/icon/icon-search.png"></image>
@@ -17,33 +19,37 @@
         </view>
         <view class="search-placeholder"></view>
         <view class="order-box">
-            <app-tab-nav padding="0" setTop="88" :tabList="list" :border="false" :shadow="false" :background="bgColor" :activeItem="currentIndex" @click="clickTab" :theme="getTheme"></app-tab-nav>
+            <app-tab-nav padding="0" setTop="88" :tabList="list" :border="false" :shadow="false" :background="bgColor"
+                :activeItem="currentIndex" @click="clickTab" :theme="getTheme"></app-tab-nav>
             <view v-if="is_show" class='content-box'>
                 <template v-if="orders.length">
-                    <view hover-class="u-hover-class" v-for='(item, index) in orders' :key='item.id' :style="{'margin-top': index == 0 ? '24rpx' : '0'}" class='order-item-box dir-top-wrap'>
+                    <view hover-class="u-hover-class" v-for='(item, index) in orders' :key='item.id'
+                        :style="{ 'margin-top': index == 0 ? '24rpx' : '0' }" class='order-item-box dir-top-wrap'>
                         <app-jump-button :url="getPageUrl(item.id, item.sign)">
                             <view class="dir-top-nowrap" style="width: 100%">
                                 <view class='dir-left-nowrap view-1'>
-                                    <view class='box-grow-1'>订单号：{{item.order_no}}</view>
+                                    <view class='box-grow-1'>订单号：{{ item.order_no }}</view>
                                     <template v-if='item.new_status > 1'>
                                         <text>已关闭</text>
                                     </template>
                                     <template v-else-if='item.status == 0'>
-                                        <text v-if='item.sign == "pintuan"'>{{item.is_pay == 1 ? '拼团中' : '待付款'}}</text>
+                                        <text v-if='item.sign == "pintuan"'>{{ item.is_pay == 1 ? '拼团中' : '待付款'
+                                            }}</text>
                                     </template>
                                     <template v-else>
-                                        <view>{{item.status_text}}</view>
+                                        <view>{{ item.status_text }}</view>
                                     </template>
                                 </view>
                                 <view v-for='(dItem, dIndex) in item.detail' :key='dIndex' class='view-2'>
-                                    <app-order-goods-info :goods='dItem.goods_info' :plugin="item.sign" :plugin-data="item.plugin_data" :plugin-index="dIndex"></app-order-goods-info>
+                                    <app-order-goods-info :goods='dItem.goods_info' :plugin="item.sign"
+                                        :plugin-data="item.plugin_data" :plugin-index="dIndex"></app-order-goods-info>
                                 </view>
                             </view>
                         </app-jump-button>
                         <view class='dir-top-nowrap view-3'>
                             <template v-if='currentIndex == 5'>
                                 <view v-if='item.type == 1' class='box-grow-1'>退货退款:
-                                    <text class='price-color'>￥{{item.refund_price}}</text>
+                                    <text class='price-color'>￥{{ item.refund_price }}</text>
                                 </view>
                                 <view v-else class='box-grow-1'>换货</view>
                             </template>
@@ -51,10 +57,12 @@
                                 <view class='box-grow-1 main-right cross-center price-count-box'>
                                     <text class="price-label">合计 </text>
                                     <span class='price-color'>
-                                        <text v-if="item.plugin_data.exchange_count">{{item.plugin_data.exchange_count}}{{item.plugin_data.price_name}}+</text>
-                                        <text>￥{{item.total_pay_price}}</text>
+                                        <text v-if="item.plugin_data.exchange_count">{{ item.plugin_data.exchange_count
+                                            }}{{ item.plugin_data.price_name }}+</text>
+                                        <text>￥{{ item.total_pay_price }}</text>
                                     </span>
-                                    <text v-if="item.express_price > 0" class="price-express">(含运费￥{{item.express_price}})</text>
+                                    <text v-if="item.express_price > 0" class="price-express">(含运费￥{{ item.express_price
+                                        }})</text>
                                 </view>
                             </template>
                             <view class='box-grow-0 main-right action-button-box'>
@@ -62,8 +70,8 @@
                                     <view class="main-right action-box-view">
                                         <!-- 售后订单 -->
                                         <template v-if='currentIndex == 5'>
-                                            <text :class="{'success-color': item.is_confirm == 1 ? true : false}">
-                                                {{item.status_text}}
+                                            <text :class="{ 'success-color': item.is_confirm == 1 ? true : false }">
+                                                {{ item.status_text }}
                                             </text>
                                         </template>
                                         <!-- 其它订单 -->
@@ -74,14 +82,17 @@
                                                 <template v-if='item.status == 1'>
                                                     <!-- 待收货-->
                                                     <template v-if='item.is_confirm == 0'>
-                                                        <view v-if="isShowExpressButton(item)" @click='logistics(item)' class='order-btn'>物流
+                                                        <view v-if="isShowExpressButton(item)" @click='logistics(item)'
+                                                            class='order-btn'>物流
                                                         </view>
-                                                        <view v-if="item.is_send == 1 && item.is_confirm == 0" @click='confirm(item)' class='order-btn'>确认收货
+                                                        <view v-if="item.is_send == 1 && item.is_confirm == 0"
+                                                            @click='confirm(item)' class='order-btn'>确认收货
                                                         </view>
                                                     </template>
                                                     <!-- 核销 -->
                                                     <!-- 到店自提订单 在核销前有收款操作 -->
-                                                    <template v-if='item.send_type ==1 && item.is_confirm == 0 && item.cancel_status == 0 && item.new_status < 2'>
+                                                    <template
+                                                        v-if='item.send_type == 1 && item.is_confirm == 0 && item.cancel_status == 0 && item.new_status < 2'>
                                                         <view @click='getClerkCode(item)' class='order-btn'>核销码</view>
                                                     </template>
                                                     <template v-if='item.action_status.is_show_comment == 1'>
@@ -100,15 +111,22 @@
                                                 <template v-if='item.status == 1 && item.new_status < 2'>
                                                     <!-- 核销 -->
                                                     <!-- 到店自提订单 未支付不显示核销码 | 未支付 货到付款订单显示核销码 -->
-                                                    <template v-if='item.send_type ==1 && item.is_confirm == 0 && ((item.is_pay == 0 && item.pay_type == 2) || (item.is_pay == 1 && item.pay_type != 2))'>
+                                                    <template
+                                                        v-if='item.send_type == 1 && item.is_confirm == 0 && ((item.is_pay == 0 && item.pay_type == 2) || (item.is_pay == 1 && item.pay_type != 2))'>
                                                         <view @click='getClerkCode(item)' class='order-btn'>核销码</view>
                                                     </template>
                                                     <!-- 待收货-->
-                                                    <template v-if='item.is_pay == 1 && item.is_confirm == 0 && item.sign != "community"'>
-                                                        <view v-if="isShowExpressButton(item)" @click='logistics(item)' class='order-btn'>物流
+                                                    <template
+                                                        v-if='item.is_pay == 1 && item.is_confirm == 0 && item.sign != "community"'>
+                                                        <view v-if="isShowExpressButton(item)" @click='logistics(item)'
+                                                            class='order-btn'>物流
                                                         </view>
-                                                        <view v-if="item.is_send == 1 && item.is_confirm == 0 && item.sign != 'weekly_buy'" @click='confirm(item)' class='order-btn'>确认收货</view>
-                                                        <view v-if="item.sign == 'weekly_buy' && item.plugin_data && item.plugin_data.extra && item.plugin_data.extra.weekly_buy && item.plugin_data.extra.weekly_buy.now_express && item.plugin_data.extra.weekly_buy.now_express.is_send == 1 && item.plugin_data.extra.weekly_buy.now_express.is_confirm == 0 && item.plugin_data.extra.weekly_buy.now_express.week_number == item.plugin_data.extra.weekly_buy.week_number" @click='confirm(item)' class='order-btn'>确认收货</view>
+                                                        <view
+                                                            v-if="item.is_send == 1 && item.is_confirm == 0 && item.sign != 'weekly_buy'"
+                                                            @click='confirm(item)' class='order-btn'>确认收货</view>
+                                                        <view
+                                                            v-if="item.sign == 'weekly_buy' && item.plugin_data && item.plugin_data.extra && item.plugin_data.extra.weekly_buy && item.plugin_data.extra.weekly_buy.now_express && item.plugin_data.extra.weekly_buy.now_express.is_send == 1 && item.plugin_data.extra.weekly_buy.now_express.is_confirm == 0 && item.plugin_data.extra.weekly_buy.now_express.week_number == item.plugin_data.extra.weekly_buy.week_number"
+                                                            @click='confirm(item)' class='order-btn'>确认收货</view>
                                                     </template>
                                                     <template v-if='item.action_status.is_show_comment == 1'>
                                                         <view @click='appraise(item)' class='order-btn'>评价</view>
@@ -124,9 +142,13 @@
                     </view>
                 </template>
                 <view class="no-list" v-else>
-                    <app-no-goods background="#f7f7f7" :title="search.keyword || search.dateArr[0] || search.dateArr[1] ? '暂无您搜索的订单':'暂无相关订单'" color="#999999" :is_image="1"></app-no-goods>
+                    <app-no-goods background="#f7f7f7"
+                        :title="search.keyword || search.dateArr[0] || search.dateArr[1] ? '暂无您搜索的订单' : '暂无相关订单'"
+                        color="#999999" :is_image="1"></app-no-goods>
                 </view>
-                <app-goods-recommend v-if="search.keyword || search.dateArr[0] || search.dateArr[1]" :comment-style="comment_style" :sureCart="true" :theme="getTheme" :goods-list="recommend_list"></app-goods-recommend>
+                <app-goods-recommend v-if="search.keyword || search.dateArr[0] || search.dateArr[1]"
+                    :comment-style="comment_style" :sureCart="true" :theme="getTheme"
+                    :goods-list="recommend_list"></app-goods-recommend>
                 <!-- 核销码展示 -->
                 <view v-if='is_qrcode' class='qrcode-box'>
                     <view class='dir-top-wrap main-center cross-center item'>
@@ -142,7 +164,7 @@
             <view class="tips">
                 <image class="tips-img" src="./../image/tips-head.png"></image>
                 <view class="tips-title">确认提示</view>
-                <view class="tips-content">商品共订购{{week_number}}期，是否确认收货？</view>
+                <view class="tips-content">商品共订购{{ week_number }}期，是否确认收货？</view>
                 <view class="tips-btn main-between cross-center">
                     <view @click="tipsDialog = false" class="tips-cancel">取消</view>
                     <view @click="submitConfirm" class="tips-submit">确认</view>
@@ -248,7 +270,7 @@ export default {
                 this.getList();
             }
         },
-        getPageUrl: function(id, sign) {
+        getPageUrl: function (id, sign) {
             if (sign === 'community') {
                 return `/plugins/community/order-detail/order-detail?id=${id}&is_user=1`
             } else if (this.currentIndex == 5) {
@@ -259,7 +281,7 @@ export default {
         },
         submitConfirm() {
             let self = this;
-            uni.showLoading({title: '收货中'});
+            uni.showLoading({ title: '收货中' });
             self.$request({
                 url: self.$api.weekly_buy.confirm,
                 data: {
@@ -287,15 +309,15 @@ export default {
         // 确认收货
         confirm(item) {
             let self = this;
-            if(item.sign == 'weekly_buy') {
+            if (item.sign == 'weekly_buy') {
                 this.week_number = item.plugin_data.extra.weekly_buy.now_express.week_number;
                 this.order_id = item.id;
                 this.tipsDialog = true;
-            }else {
+            } else {
                 uni.showModal({
                     title: '提示',
                     content: '是否确认收货?',
-                    success: function(res) {
+                    success: function (res) {
                         if (res.confirm) {
                             uni.showLoading({ title: '确认收货中' });
                             self.$request({
@@ -330,7 +352,7 @@ export default {
             uni.showModal({
                 title: '提示',
                 content: '是否取消订单？',
-                success: function(res) {
+                success: function (res) {
                     if (res.confirm) {
                         uni.showLoading({ title: '取消中' });
                         self.$request({
@@ -452,7 +474,7 @@ export default {
                 url: `/pages/order/search/search`
             })
         },
-        isShowExpressButton: function(order) {
+        isShowExpressButton: function (order) {
             if (order.is_send && order.sign != 'weekly_buy') {
                 if (order.detailExpress.length == 1 && order.detailExpress[0].send_type == 2 && order.send_type == 0) {
                     return false;
@@ -466,10 +488,11 @@ export default {
             return false;
         }
     },
-    onLoad(options) { this.$commonLoad.onload(options);
+    onLoad(options) {
+        this.$commonLoad.onload(options);
         this.currentIndex = options.status ? options.status : this.currentIndex;
         this.loadRecommend();
-        this.$storage.removeStorage({key: 'search'});
+        this.$storage.removeStorage({ key: 'search' });
     },
 
     onReachBottom() {
@@ -478,12 +501,12 @@ export default {
     },
     onShow() {
         let self = this;
-        setTimeout(function() {
+        setTimeout(function () {
             self.$storage.getStorage({
                 key: 'search',
                 success(res) {
                     self.search = res.data;
-                    let interval = setInterval(function() {
+                    let interval = setInterval(function () {
                         if (self.isRequest) {
                             self.page = 1;
                             self.$showLoading();
@@ -494,7 +517,7 @@ export default {
                     }, 300);
                 },
                 fail() {
-                    let interval = setInterval(function() {
+                    let interval = setInterval(function () {
                         if (self.isRequest) {
                             self.page = 1;
                             self.$showLoading();
@@ -532,7 +555,8 @@ export default {
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0,0,0,.3);
+    background-color: rgba(0, 0, 0, .3);
+
     .tips {
         width: 560rpx;
         margin-top: -15%;
@@ -540,10 +564,12 @@ export default {
         border-radius: 16rpx;
         background-color: #fff;
         padding-bottom: 40rpx;
+
         .tips-img {
             width: 560rpx;
             height: 100rpx;
         }
+
         .tips-title {
             position: absolute;
             top: 0;
@@ -555,6 +581,7 @@ export default {
             font-size: 36rpx;
             color: #fff;
         }
+
         .tips-content {
             margin: 30rpx auto 40rpx;
             width: 560rpx;
@@ -562,8 +589,10 @@ export default {
             font-size: 30rpx;
             color: #333333;
         }
+
         .tips-btn {
             padding: 0 24rpx;
+
             view {
                 width: 240rpx;
                 height: 80rpx;
@@ -573,10 +602,12 @@ export default {
                 font-size: 28rpx;
                 border: 2rpx solid #FF812D;
             }
+
             .tips-cancel {
                 color: #FF812D;
                 background-color: #fff;
             }
+
             .tips-submit {
                 color: #fff;
                 background-color: #FF812D;
@@ -584,6 +615,7 @@ export default {
         }
     }
 }
+
 .search-area {
     position: fixed;
     z-index: 3;
@@ -597,6 +629,7 @@ export default {
     padding: #{12rpx} #{24rpx};
     // #ifdef H5
     padding-left: #{100rpx};
+
     // #endif
     .search {
         height: #{64rpx};
@@ -639,10 +672,10 @@ export default {
 }
 
 .title-box {
-    height: 80#{rpx};
+    height: 80rpx;
     width: 100%;
     position: fixed;
-    border-bottom: 1#{rpx} solid $uni-weak-color-one;
+    border-bottom: 1rpx solid $uni-weak-color-one;
     top: 0;
     background: #fff;
     z-index: 1;
@@ -653,16 +686,16 @@ export default {
 }
 
 .not-order-box {
-    height: calc(100vh - 80#{rpx});
+    height: calc(100vh - 8rpx);
     color: $uni-general-color-two;
 }
 
 .order-item-box {
     background: #fff;
-    padding: 0 24#{rpx};
-    margin: 0 24#{rpx};
-    margin-bottom: 24#{rpx};
-    border-radius: 16#{rpx};
+    padding: 0 24rpx;
+    margin: 0 24rpx;
+    margin-bottom: 24rpx;
+    border-radius: 16rpx;
     font-size: $uni-font-size-general-two;
     box-shadow: 1px 1px 5px rgba(0, 0, 0, 0.06);
 }
@@ -671,8 +704,8 @@ export default {
     width: 100%;
     font-size: $uni-font-size-weak-one;
     color: $uni-important-color-black;
-    padding: 24#{rpx} 0 20rpx;
-    border-bottom: 1px solid rgba(0,0,0,0.1);
+    padding: 24rpx 0 20rpx;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
 }
 
 .order-item-box .view-2 {
@@ -684,15 +717,15 @@ export default {
 }
 
 .order-item-box .view-3 .btn {
-    margin-left: 15#{rpx};
+    margin-left: 15rpx;
 }
 
 .price-count-box {
-    margin: 28#{rpx} 0;
+    margin: 28rpx 0;
 }
 
 .price-label {
-    margin-right: 5#{rpx};
+    margin-right: 5rpx;
     font-size: $uni-font-size-weak-one;
     color: $uni-general-color-two;
 }
@@ -722,44 +755,47 @@ export default {
     left: 0;
     z-index: 100;
     background: rgba(0, 0, 0, 0.5);
+
     .item {
         position: absolute;
         top: 25%;
-        width: 562#{rpx};
-        height: 562#{rpx};
+        width: 562rpx;
+        height: 562rpx;
         background: #fff;
-        left: 94#{rpx};
+        left: 94rpx;
         z-index: 999;
-        border-radius: 15#{rpx};
+        border-radius: 15rpx;
+
         .remove {
             position: absolute;
             top: 0;
             right: 0;
-            width: 50#{rpx};
-            height: 50#{rpx};
-            margin: 15#{rpx};
+            width: 50rpx;
+            height: 50rpx;
+            margin: 15rpx;
             padding: #{7rpx}
         }
     }
+
     .img {
-        margin-top: 30#{rpx};
-        width: 375#{rpx};
-        height: 375#{rpx};
+        margin-top: 30rpx;
+        width: 375rpx;
+        height: 375rpx;
     }
 }
 
 .order-btn {
     display: inline-block;
     line-height: 2.3;
-    font-size: 26#{rpx};
-    padding: 0 30#{rpx};
-    border: 1#{rpx} solid $uni-weak-color-one;
-    border-radius: 30#{rpx};
-    margin-left: 16#{rpx};
+    font-size: 26rpx;
+    padding: 0 30rpx;
+    border: 1rpx solid $uni-weak-color-one;
+    border-radius: 30rpx;
+    margin-left: 16rpx;
 }
 
 .action-button-box {
-    margin-bottom: 24#{rpx};
+    margin-bottom: 24rpx;
 }
 
 

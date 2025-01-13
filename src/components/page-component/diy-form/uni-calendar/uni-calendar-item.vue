@@ -1,21 +1,21 @@
 <template>
     <view class="calendar-item__weeks-box main-center cross-center" :style="[selectStyle]" @click="choiceDate(weeks)">
         <view class="calendar-item__weeks-box-item dir-top-nowrap main-center cross-center">
-            <text v-if="weeks.isDay" :style="{color: (!weeks.disable && !weeks.beforeMultiple && weeks.fullDate != calendar.fullDate) ? selectColor: 'inherit'}">
+            <text v-if="weeks.isDay"
+                :style="{ color: (!weeks.disable && !weeks.beforeMultiple && weeks.fullDate != calendar.fullDate) ? selectColor : 'inherit' }">
                 今天
             </text>
             <text v-else>{{ weeks.date }}</text>
             <text v-if="weeks.beforeMultiple" class="calendar-item__s">开始</text>
             <text v-if="weeks.afterMultiple" class="calendar-item__s">结束</text>
             <!-- 悬浮框 -->
-            <view v-if="weeks.beforeMultiple && !weeks.afterTime"
-                  class="place__fixed">
+            <view v-if="weeks.beforeMultiple && !weeks.afterTime" class="place__fixed">
                 <view class="t-omit"></view>
                 <text>{{ endTitle }}</text>
             </view>
             <view v-if="weeks.afterMultiple" class="place__fixed">
                 <view class="t-omit"></view>
-                <text>共{{ hasKuatian == 1 ? weeks.dayNum - 1 : weeks.dayNum }}{{placeUnit}}</text>
+                <text>共{{ hasKuatian == 1 ? weeks.dayNum - 1 : weeks.dayNum }}{{ placeUnit }}</text>
             </view>
         </view>
     </view>
@@ -27,7 +27,7 @@ export default {
         activeColor: String,
         noactiveColor: String,
         selectColor: String,
-        hasKuatian: [String,Number],
+        hasKuatian: [String, Number],
         placeUnit: String,
         endTitle: String,
         range: {
@@ -113,42 +113,42 @@ export default {
 }
 
 .calendar-item__s {
-    font-size: 20#{rpx};
+    font-size: 20rpx;
     color: #FFFFFF;
 }
 
 .calendar-item__weeks-box-item {
     position: relative;
-    height: 84#{rpx};
+    height: 84rpx;
     width: auto;
-    font-size: 28#{rpx};
+    font-size: 28rpx;
 }
 
 .place__fixed {
     background: #242424;
     opacity: 0.6;
-    border-radius: 10#{rpx};
+    border-radius: 10rpx;
     position: absolute;
-    font-size: 20#{rpx};
+    font-size: 20rpx;
     color: #FFFFFF;
-    padding: 10#{rpx} 18#{rpx};
-    top: -70#{rpx};
+    padding: 10rpx 18rpx;
+    top: -70rpx;
     text-align: center;
 
-    > text {
+    >text {
         white-space: nowrap;
     }
 
-    > view {
+    >view {
         position: absolute;
-        bottom: -20#{rpx};
+        bottom: -20rpx;
         left: calc(50% - 6px);
-        height: 20#{rpx};
-        width: 12#{rpx};
-        border-top: 12#{rpx} solid #242424;
-        border-bottom: 10#{rpx} solid transparent;
-        border-left: 10#{rpx} solid transparent;
-        border-right: 10#{rpx} solid transparent;
+        height: 20rpx;
+        width: 12rpx;
+        border-top: 12rpx solid #242424;
+        border-bottom: 10rpx solid transparent;
+        border-left: 10rpx solid transparent;
+        border-right: 10rpx solid transparent;
     }
 }
 </style>

@@ -14,25 +14,15 @@
         <view class="calendar__box">
             <view class="calendar__weeks dir-left-nowrap">
                 <view class="calendar__weeks-day main-center cross-center"
-                      v-for="(i,key) of ['日','一','二','三','四','五','六']" :key="key"
-                >
+                    v-for="(i, key) in ['日', '一', '二', '三', '四', '五', '六']" :key="key">
                     <text class="calendar__weeks-day-text">{{ i }}</text>
                 </view>
             </view>
-            <view class="calendar__weeks dir-left-nowrap" v-for="(item,weekIndex) in weeks" :key="weekIndex">
-                <view class="calendar__weeks-item" v-for="(weeks,weeksIndex) in item" :key="weeksIndex">
-                    <calendar-item
-                        :has-kuatian="hasKuatian"
-                        :weeks="weeks"
-                        :calendar="calendar"
-                        :end-title="endTitle"
-                        :active-color="activeColor"
-                        :noactive-color="noactiveColor"
-                        :select-color="selectColor"
-                        :place-unit="placeUnit"
-                        :range="range"
-                        @change="choiceDate"
-                    ></calendar-item>
+            <view class="calendar__weeks dir-left-nowrap" v-for="(item, weekIndex) in weeks" :key="weekIndex">
+                <view class="calendar__weeks-item" v-for="(weeks, weeksIndex) in item" :key="weeksIndex">
+                    <calendar-item :has-kuatian="hasKuatian" :weeks="weeks" :calendar="calendar" :end-title="endTitle"
+                        :active-color="activeColor" :noactive-color="noactiveColor" :select-color="selectColor"
+                        :place-unit="placeUnit" :range="range" @change="choiceDate"></calendar-item>
                 </view>
             </view>
         </view>
@@ -90,7 +80,7 @@ export default {
             type: Boolean,
             default: false
         },
-        hasKuatian: [String,Number],
+        hasKuatian: [String, Number],
     },
     data() {
         return {
@@ -171,12 +161,12 @@ export default {
             if (weeks.disable) return
             try {
                 // 设置多选
-                this.cale.setMultiple(weeks.fullDate,this.isDay, this.dayMax, this.hasKuatian, this.placeUnit)
+                this.cale.setMultiple(weeks.fullDate, this.isDay, this.dayMax, this.hasKuatian, this.placeUnit)
                 this.calendar = weeks
                 this.weeks = this.cale.weeks
                 this.change();
             } catch (error) {
-                uni.showToast({title: error.message, icon: 'none'});
+                uni.showToast({ title: error.message, icon: 'none' });
             }
         },
         /**
@@ -208,31 +198,31 @@ export default {
 
 <style lang="scss" scoped>
 .calendar__header {
-    height: 100#{rpx};
-    padding-left: 32#{rpx};
+    height: 100rpx;
+    padding-left: 32rpx;
 
-    > view {
-        font-size: 32#{rpx};
+    >view {
+        font-size: 32rpx;
         font-weight: bold;
         color: #242424;
     }
 
     .jt-left {
-        height: 20#{rpx};
-        width: 12#{rpx};
-        border-right: 12#{rpx} solid #888F9A;
-        border-top: 10#{rpx} solid transparent;
-        border-left: 10#{rpx} solid transparent;
-        border-bottom: 10#{rpx} solid transparent;
+        height: 20rpx;
+        width: 12rpx;
+        border-right: 12rpx solid #888F9A;
+        border-top: 10rpx solid transparent;
+        border-left: 10rpx solid transparent;
+        border-bottom: 10rpx solid transparent;
     }
 
     .jt-right {
-        height: 20#{rpx};
-        width: 12#{rpx};
-        border-left: 12#{rpx} solid #888F9A;
-        border-top: 10#{rpx} solid transparent;
-        border-right: 10#{rpx} solid transparent;
-        border-bottom: 10#{rpx} solid transparent;
+        height: 20rpx;
+        width: 12rpx;
+        border-left: 12rpx solid #888F9A;
+        border-top: 10rpx solid transparent;
+        border-right: 10rpx solid transparent;
+        border-bottom: 10rpx solid transparent;
     }
 }
 
@@ -241,16 +231,16 @@ export default {
 
     .calendar__weeks {
         position: relative;
-        margin-bottom: 20#{rpx};
+        margin-bottom: 20rpx;
     }
 
     .calendar__weeks-day {
-        height: 84#{rpx};
+        height: 84rpx;
         flex: 1;
     }
 
     .calendar__weeks-day-text {
-        font-size: 28#{rpx};
+        font-size: 28rpx;
         color: #99A1AA;
     }
 

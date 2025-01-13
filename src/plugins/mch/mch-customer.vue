@@ -4,32 +4,21 @@
             <view class="kf-pic dir-top-nowrap">
                 <view class="box-grow-0" style="height: 58rpx"></view>
                 <view class="box-grow-1" :style="[themeStyle]" style="border-radius:16rpx 16rpx 0 0"></view>
-                <image class="kf-pic dir-top-nowrap"
-                       :src="appImg.summary_kf_head"
-                       style="position:absolute">
+                <image class="kf-pic dir-top-nowrap" :src="appImg.summary_kf_head" style="position:absolute">
                 </image>
             </view>
             <view style="background-color: white;border-radius:0 0 16rpx 16rpx;padding-bottom: 20rpx">
                 <view class="kf-remake">我们将会全心全意为您提供满意周到的咨询服务，感谢您的支持！</view>
-                <view v-if="infoData.is_customer_wechat == 1"
-                      class="kf-btn main-center cross-center"
-                      :style="[themeStyle]"
-                      @click="copyWechat"
-                >
+                <view v-if="infoData.is_customer_wechat == 1" class="kf-btn main-center cross-center"
+                    :style="[themeStyle]" @click="copyWechat">
                     {{ infoData.customer_wechat_place }}
                 </view>
-                <view v-if="infoData.is_customer_phone == 1"
-                      class="kf-btn kf-btn-b main-center cross-center"
-                      @click="callPhone"
-                      :style="{borderColor: getTheme.color,color: getTheme.color}"
-                >
+                <view v-if="infoData.is_customer_phone == 1" class="kf-btn kf-btn-b main-center cross-center"
+                    @click="callPhone" :style="{ borderColor: getTheme.color, color: getTheme.color }">
                     {{ infoData.customer_phone_place }}
                 </view>
                 <view v-if="infoData.is_web_service == 1 && mchData.is_web_service"
-                      class="kf-btn end main-center cross-center"
-                      @click="jumpKf"
-                      :style="{color:getTheme.color}"
-                >
+                    class="kf-btn end main-center cross-center" @click="jumpKf" :style="{ color: getTheme.color }">
                     {{ infoData.web_server_place }}
                 </view>
             </view>
@@ -41,7 +30,7 @@
 </template>
 
 <script>
-import {mapGetters, mapState} from "vuex";
+import { mapGetters, mapState } from "vuex";
 
 export default {
     name: "mch-customer",
@@ -92,10 +81,10 @@ export default {
             });
         },
         callPhone() {
-            uni.makePhoneCall({phoneNumber: this.mchData.service_mobile});
+            uni.makePhoneCall({ phoneNumber: this.mchData.service_mobile });
         },
         jumpKf() {
-            uni.navigateTo({url: `/pages/web/web?url=` +  encodeURIComponent(this.mchData.web_service_url)});
+            uni.navigateTo({ url: `/pages/web/web?url=` + encodeURIComponent(this.mchData.web_service_url) });
         }
     }
 }
@@ -110,35 +99,36 @@ export default {
     background: rgba(0, 0, 0, 0.5);
 
     .kf-model {
-        margin: 264#{rpx} auto 0;
-        width: 560#{rpx};
+        margin: 264rpx auto 0;
+        width: 560rpx;
+
         .kf-pic {
             position: relative;
             top: 0;
-            height: 265#{rpx};
+            height: 265rpx;
             width: 100%;
         }
 
         .kf-remake {
-            font-size: 28#{rpx};
+            font-size: 28rpx;
             color: #999999;
             overflow: hidden;
-            padding: 40#{rpx} 40#{rpx} 20#{rpx};
+            padding: 40rpx 40rpx 20rpx;
         }
 
         .kf-btn {
-            width: 480#{rpx};
-            height: 64#{rpx};
-            font-size: 28#{rpx};
+            width: 480rpx;
+            height: 64rpx;
+            font-size: 28rpx;
 
 
-            border-radius: 32#{rpx};
-            margin: 20#{rpx} auto 0;
+            border-radius: 32rpx;
+            margin: 20rpx auto 0;
             color: #FFFFFF;
         }
-        .kf-btn:last-child{
 
-        }
+        .kf-btn:last-child {}
+
         .kf-btn.kf-btn-b {
             border-width: 1px;
             border-style: solid
@@ -156,7 +146,7 @@ export default {
     .kf-close {
         height: #{64rpx};
         width: #{64rpx};
-        margin: 60#{rpx} auto 0;
+        margin: 60rpx auto 0;
 
         image {
             height: 100%;

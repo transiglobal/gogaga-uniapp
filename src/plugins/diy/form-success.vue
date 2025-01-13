@@ -2,10 +2,10 @@
     <app-layout v-if="appImg">
         <view class="form-success">
             <view v-if="type === 'reward'" class="main-center">
-                <view class="bg-image" :style="{backgroundImage: `url(${appImg.app_submit_success})`}"></view>
+                <view class="bg-image" :style="{ backgroundImage: `url(${appImg.app_submit_success})` }"></view>
                 <view class="bg-ts dir-top-nowrap cross-center">
                     <view class="dir-top-nowrap  cross-center main-center">
-                        <view class="bg-icon" :style="{backgroundImage: `url(${appImg.app_submit_ok})`}"></view>
+                        <view class="bg-icon" :style="{ backgroundImage: `url(${appImg.app_submit_ok})` }"></view>
                         <view class="dir-top-nowrap cross-center" style="height: 300rpx;color: white">
                             <view class="no-label box-grow-0">提交成功!</view>
                             <view class="no-reward box-grow-1">
@@ -19,15 +19,12 @@
                         <view class="up-color"></view>
                         <view class="y-label cross-center">获赠信息</view>
                         <view class="dir-top-nowrap" style="padding: 20rpx 0">
-                            <view v-for="(reward,index) in rewardList" :key="index"
-                                  class="r-list dir-left-nowrap main-between">
+                            <view v-for="(reward, index) in rewardList" :key="index"
+                                class="r-list dir-left-nowrap main-between">
                                 <view class="r-label box-grow-0" v-text="reward.label"></view>
                                 <view v-if="reward.type === 'coupon' || reward.type === 'card'">
-                                    <view v-for="(reward,index1) in reward.value"
-                                          :key="index1"
-                                          class="r-value t-omit c"
-                                          v-text="reward"
-                                    ></view>
+                                    <view v-for="(reward, index1) in reward.value" :key="index1" class="r-value t-omit c"
+                                        v-text="reward"></view>
                                 </view>
                                 <view v-else class="r-value t-omit" v-text="reward.value"></view>
                             </view>
@@ -37,7 +34,7 @@
                 </view>
             </view>
             <view v-else-if="type === 'success'" class="dir-top-nowrap cross-center no-r-success">
-                <view class="no-icon" :style="{backgroundImage: `url(${appImg.app_diy_success})`}"></view>
+                <view class="no-icon" :style="{ backgroundImage: `url(${appImg.app_diy_success})` }"></view>
                 <view class="no-label">提交成功</view>
                 <view style="height: 266rpx" class="dir-top-nowrap cross-center">
                     <view class="no-reward  box-grow-1">
@@ -48,7 +45,7 @@
                 <view v-if="after_jump_link" class="jump-btn main-center cross-center">正在跳转页面{{ second }}s...</view>
             </view>
             <view v-else-if="type === 'error'" class="dir-top-nowrap cross-center no-r-error">
-                <view class="no-icon" :style="{backgroundImage: `url(${appImg.app_diy_error})`}"></view>
+                <view class="no-icon" :style="{ backgroundImage: `url(${appImg.app_diy_error})` }"></view>
                 <view class="no-label">提交失败</view>
                 <view class="no-reward">出了一点小问题，请重新提交</view>
                 <view class="no-btn main-center cross-center" @click="handleBack">重新提交</view>
@@ -59,7 +56,7 @@
 </template>
 
 <script>
-import {mapState} from "vuex";
+import { mapState } from "vuex";
 
 export default {
     data() {
@@ -85,14 +82,14 @@ export default {
         this.$commonLoad.onload(options);
         if (options.is_error) {
             this.type = 'error';
-            uni.setNavigationBarTitle({title: '提交失败'});
+            uni.setNavigationBarTitle({ title: '提交失败' });
         } else {
-            uni.setNavigationBarTitle({title: '提交成功'});
+            uni.setNavigationBarTitle({ title: '提交成功' });
             this.getInfo(options);
         }
     },
     methods: {
-        getInfo({form_id,token}) {
+        getInfo({ form_id, token }) {
             this.$request({
                 url: this.$api.diy.submit_result,
                 data: {
@@ -101,7 +98,7 @@ export default {
                 },
             }).then(response => {
                 if (response.code === 0) {
-                    let {after_jump_link, send_data, place_text, pay_price, is_pay} = response.data;
+                    let { after_jump_link, send_data, place_text, pay_price, is_pay } = response.data;
                     this.type = send_data && send_data.length ? 'reward' : 'success';
                     this.place_text = place_text;
                     this.rewardList = send_data;
@@ -114,7 +111,7 @@ export default {
                         })
                     });
                 } else {
-                    uni.showToast({title: response.msg, icon: 'none'});
+                    uni.showToast({ title: response.msg, icon: 'none' });
                 }
             });
         },
@@ -144,7 +141,7 @@ export default {
 .form-success {
     .header {
         width: 100%;
-        height: 317#{rpx};
+        height: 317rpx;
         position: relative;
         background: #ff4544;
     }
@@ -156,68 +153,68 @@ export default {
         background-repeat: no-repeat;
         background-size: 100% 100%;
         width: 100%;
-        height: 558#{rpx};
+        height: 558rpx;
     }
 
     .bg-icon {
         background-repeat: no-repeat;
         background-size: 100% 100%;
-        width: 141#{rpx};
-        height: 141#{rpx};
+        width: 141rpx;
+        height: 141rpx;
     }
 
     .bg-ts {
         position: relative;
-        //top: 40#{rpx};
-        padding: 40#{rpx} 0;
+        //top: 40rpx;
+        padding: 40rpx 0;
         //height: 100vh;
         width: 100vw;
     }
 
     .yuanhu {
-        width: 680#{rpx};
-        height: 22#{rpx};
+        width: 680rpx;
+        height: 22rpx;
         background: #B60F0E;
-        border-radius: 11#{rpx};
+        border-radius: 11rpx;
     }
 
     .yuanhu-box {
-        width: 640#{rpx};
+        width: 640rpx;
         background: #FFFFFF;
-        margin-top: -8#{rpx};
-        box-shadow: 0 6#{rpx} 9#{rpx} 0 rgba(178, 178, 178, 0.25);
-        border-radius: 0 0 10#{rpx} 10#{rpx};
-        padding: 0 20#{rpx};
+        margin-top: -8rpx;
+        box-shadow: 0 6rpx 9rpx 0 rgba(178, 178, 178, 0.25);
+        border-radius: 0 0 10rpx 10rpx;
+        padding: 0 20rpx;
 
         .up-color {
-            background-image: linear-gradient(to bottom, rgba(255,255,255,0), white);
-            height: 8#{rpx};
-            margin-top: -8#{rpx};
-            margin: 0 -20#{rpx};
+            background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0), white);
+            height: 8rpx;
+            margin-top: -8rpx;
+            margin: 0 -20rpx;
             position: relative;
-            top: -8#{rpx};
+            top: -8rpx;
         }
 
         .y-label {
-            height: 110#{rpx};
-            padding: 0 10#{rpx};
-            font-size: 32#{rpx};
+            height: 110rpx;
+            padding: 0 10rpx;
+            font-size: 32rpx;
             color: #242424;
             border-bottom: 1px solid #E5E7EC;
         }
 
         .r-list {
-            padding: 20#{rpx} 10#{rpx};
-            font-size: 28#{rpx};
+            padding: 20rpx 10rpx;
+            font-size: 28rpx;
 
             .r-label {
                 color: #99A1AA;
-                margin-right: 24#{rpx};
+                margin-right: 24rpx;
             }
 
             .r-value {
                 color: #242424;
-                max-width: 320#{rpx};
+                max-width: 320rpx;
             }
 
             .r-value.c:first-child {
@@ -226,60 +223,61 @@ export default {
 
             .r-value.c {
                 text-align: right;
-                padding-top: 10#{rpx};
+                padding-top: 10rpx;
             }
         }
     }
 
     .jump-btn {
-        margin-top: 40#{rpx};
+        margin-top: 40rpx;
         border: 1px solid #FF4544;
-        border-radius: 5#{rpx};
-        font-size: 24#{rpx};
-        padding: 20#{rpx} 27#{rpx};
+        border-radius: 5rpx;
+        font-size: 24rpx;
+        padding: 20rpx 27rpx;
         color: #FF4544;
     }
 
     .no-r-error {
         .no-btn {
-            width: 460#{rpx};
-            height: 84#{rpx};
+            width: 460rpx;
+            height: 84rpx;
             background: #BEC3C7;
-            border-radius: 42#{rpx};
-            font-size: 32#{rpx};
-            margin-top: 115#{rpx};
+            border-radius: 42rpx;
+            font-size: 32rpx;
+            margin-top: 115rpx;
             color: #FFFFFF;
         }
     }
 
-    .no-r-error, .no-r-success {
+    .no-r-error,
+    .no-r-success {
         color: #242424;
     }
 
     .no-icon {
         background-repeat: no-repeat;
         background-size: 100% 100%;
-        width: 147#{rpx};
-        height: 165#{rpx};
-        margin-bottom: 80#{rpx};
-        margin-top: 100#{rpx};
+        width: 147rpx;
+        height: 165rpx;
+        margin-bottom: 80rpx;
+        margin-top: 100rpx;
     }
 
     .no-label {
-        font-size: 32#{rpx};
+        font-size: 32rpx;
         font-weight: bold;
     }
 
     .no-reward {
         text-align: center;
-        max-width: 474#{rpx};
-        margin-top: 28#{rpx};
-        font-size: 28#{rpx};
+        max-width: 474rpx;
+        margin-top: 28rpx;
+        font-size: 28rpx;
     }
 
     .no-price {
-        font-size: 40#{rpx};
-        padding-bottom: 50#{rpx};
+        font-size: 40rpx;
+        padding-bottom: 50rpx;
     }
 }
 </style>

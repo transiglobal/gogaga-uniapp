@@ -928,7 +928,7 @@ export default {
 }
 
 //#ifdef MP-ALIPAY
-.app-diy-page /deep/ .app-diy-page {
+.app-diy-page ::v-deep .app-diy-page {
     position: static !important;
     z-index: auto !important;
 }

@@ -2,18 +2,16 @@
     <app-layout>
         <view class="dir-top-nowrap recharge" v-if="pageShow">
             <view class="account">我的账户</view>
-            <view :style="{'background-image': `url(${appImg.mall.balance_recharge})`}"
-                  class="dir-left-nowrap bg cross-center">
+            <view :style="{ 'background-image': `url(${appImg.mall.balance_recharge})` }"
+                class="dir-left-nowrap bg cross-center">
                 <image class="image box-grow-0" src="./image/icon-balance.png"></image>
                 <view class="balance-text box-grow-1">{{ customPage.balance_title }}</view>
                 <view class="balance-price box-grow-0">{{ balance }}</view>
             </view>
-            <view class="input" :class="selected === -1 && getFocus ? `red`: `grey`" v-if="setting.type == 1">
+            <view class="input" :class="selected === -1 && getFocus ? `red` : `grey`" v-if="setting.type == 1">
                 <input @focus="bindFocus" placeholder-style="color:#bbbbbb" v-model="pay_price" type="digit"
-                       :focus="getFocus"
-                       @blur="bludBlur"
-                       @input="changeInput"
-                       :placeholder="`手动输入` + customPage.recharge_amount_title"/>
+                    :focus="getFocus" @blur="bludBlur" @input="changeInput"
+                    :placeholder="`手动输入` + customPage.recharge_amount_title" />
             </view>
             <view class="re" v-if="list && list.length">
                 <view class="header main-between">
@@ -24,25 +22,22 @@
                     </view>
                 </view>
                 <view class="box dir-top-nowrap cross-center"
-                      :style="{marginBottom: `calc(${emptyHeight}rpx + ${bottomHeight}  + 128rpx)`}">
-                    <view v-for="(item,index) in list" :key="index" @click="setPrice(index)"
-                          class="box-item dir-left-nowrap cross-center"
-                          :class="index === selected ? 'active':''">
+                    :style="{ marginBottom: `calc(${emptyHeight}rpx + ${bottomHeight}  + 128rpx)` }">
+                    <view v-for="(item, index) in list" :key="index" @click="setPrice(index)"
+                        class="box-item dir-left-nowrap cross-center" :class="index === selected ? 'active' : ''">
                         <view class="box-grow-0 box-left main-center cross-center"
-                              :style="{borderRightWidth: ((item.send_type == 32 && c_customPage.is_lottery_open == 1) || (item.send_type != 32 && item.send_type != 0 )) ? '1px' : '0'}">
+                            :style="{ borderRightWidth: ((item.send_type == 32 && c_customPage.is_lottery_open == 1) || (item.send_type != 32 && item.send_type != 0)) ? '1px' : '0' }">
                             {{ item.pay_price }}元
                         </view>
                         <view class="dir-top-nowrap box-right">
                             <view
-                                v-if="((item.send_type == 32 && c_customPage.is_lottery_open == 1) || (item.send_type != 32 && item.send_type != 0 ))"
-                                class="box-re dir-left-nowrap cross-center"
-                                @click="openItem(item)">
+                                v-if="((item.send_type == 32 && c_customPage.is_lottery_open == 1) || (item.send_type != 32 && item.send_type != 0))"
+                                class="box-re dir-left-nowrap cross-center" @click="openItem(item)">
                                 <text>充值奖励</text>
-                                <image class="bd-icon box-grow-0"
-                                       src="../../static/image/icon/arrow-right.png"></image>
+                                <image class="bd-icon box-grow-0" src="../../static/image/icon/arrow-right.png"></image>
                             </view>
                             <view
-                                v-if="((item.send_type == 32 && c_customPage.is_lottery_open == 1) || (item.send_type != 32 && item.send_type != 0 ))"
+                                v-if="((item.send_type == 32 && c_customPage.is_lottery_open == 1) || (item.send_type != 32 && item.send_type != 0))"
                                 class="t-omit-two box-text">
                                 <text>送</text>
                                 <text class="end" v-if="calcSendType(item.send_type, 1)">
@@ -73,7 +68,7 @@
                                     <text v-else>卡券X{{ item.cards.length }}</text>
                                 </text>
                                 <text class="end"
-                                      v-if="calcSendType(item.send_type, 32) && c_customPage.is_lottery_open == 1">
+                                    v-if="calcSendType(item.send_type, 32) && c_customPage.is_lottery_open == 1">
                                     <text>
                                         <text style="color: #ff4544">{{ item.lottery_limit }}</text>
                                         次抽奖机会
@@ -119,17 +114,15 @@
                                 </view>
                                 <view class="box-grow-0 line"></view>
                                 <view v-if="lineData.member" class="text t-omit">
-                                    <view v-for="(right,index) in lineData.member.rights" :key="index"
-                                          v-text="right.content"
-                                    ></view>
+                                    <view v-for="(right, index) in lineData.member.rights" :key="index"
+                                        v-text="right.content"></view>
                                 </view>
                             </view>
                         </view>
                         <view v-if="calcSendType(lineData.send_type, 8)">
                             <view class="account top">优惠券奖励</view>
                             <view class="display-box dir-left-nowrap cross-center"
-                                  v-for="(coupon,index) in lineData.coupons" :key="index"
-                            >
+                                v-for="(coupon, index) in lineData.coupons" :key="index">
                                 <view class="left box-grow-0 dir-top-nowrap cross-center">
                                     <view class="c-zhe" v-if="coupon.type == 1">{{ coupon.discount }}</view>
                                     <view class="c-price" v-if="coupon.type == 2">{{ coupon.sub_price }}</view>
@@ -142,7 +135,8 @@
                                 </view>
                                 <view class="box-grow-0 line"></view>
                                 <view class="text t-omit">
-                                    <view v-if="coupon.type == 1 && coupon.discount_limit">优惠上限：￥{{ coupon.discount_limit }}</view>
+                                    <view v-if="coupon.type == 1 && coupon.discount_limit">优惠上限：￥{{
+                                        coupon.discount_limit }}</view>
                                     <view v-if="coupon.expire_type == 1">有效日期：领取后{{ coupon.expire_day }}天过期</view>
                                     <view v-if="coupon.expire_type == 2">
                                         有效日期：{{ coupon.begin_time }}至{{ coupon.end_time }}
@@ -153,8 +147,8 @@
                         </view>
                         <view v-if="calcSendType(lineData.send_type, 16)">
                             <view class="account top">卡券奖励</view>
-                            <view v-for="(card,index) in lineData.cards" :key="index"
-                                  class="display-box dir-left-nowrap cross-center">
+                            <view v-for="(card, index) in lineData.cards" :key="index"
+                                class="display-box dir-left-nowrap cross-center">
                                 <view class="left box-grow-0 dir-top-nowrap cross-center">
                                     <image class="box-grow-0 c-image" :src="card.pic_url"></image>
                                     <view class="t-omit">{{ card.name }}</view>
@@ -182,29 +176,25 @@
                         </view>
                     </scroll-view>
 
-                    <view :style="{margin: '0 24rpx',height: `calc(${emptyHeight}rpx + ${bottomHeight}  + 128rpx)`}">
-                        <app-button @click="submit"
-                                    :round-size="customPage.recharge_btn_radius+ `rpx`"
-                                    :color="customPage.recharge_btn_color"
-                                    height="88"
-                                    :border-color="customPage.recharge_btn_background"
-                                    :background="customPage.recharge_btn_background">{{ customPage.recharge_btn_title }}
+                    <view :style="{ margin: '0 24rpx', height: `calc(${emptyHeight}rpx + ${bottomHeight}  + 128rpx)` }">
+                        <app-button @click="submit" :round-size="customPage.recharge_btn_radius + `rpx`"
+                            :color="customPage.recharge_btn_color" height="88"
+                            :border-color="customPage.recharge_btn_background"
+                            :background="customPage.recharge_btn_background">{{ customPage.recharge_btn_title }}
                         </app-button>
                     </view>
                 </template>
             </app-model>
             <view @click="navLimit(c_customPage.lottery_type)" class="btn-image"
-                  v-if="c_customPage.is_lottery_open == 1"
-                  :style="{bottom: `calc(${emptyHeight}rpx + ${bottomHeight} + 128rpx + 25rpx)`}">
+                v-if="c_customPage.is_lottery_open == 1"
+                :style="{ bottom: `calc(${emptyHeight}rpx + ${bottomHeight} + 128rpx + 25rpx)` }">
                 <image :src="c_customPage.lottery_icon_url"></image>
             </view>
-            <view class="btn" :style="{height: `calc(${emptyHeight}rpx + ${bottomHeight}  + 128rpx)`}">
-                <app-button @click="submit"
-                            :round-size="customPage.recharge_btn_radius+ `rpx`"
-                            :color="customPage.recharge_btn_color"
-                            height="88"
-                            :border-color="customPage.recharge_btn_background"
-                            :background="customPage.recharge_btn_background">{{ customPage.recharge_btn_title }}
+            <view class="btn" :style="{ height: `calc(${emptyHeight}rpx + ${bottomHeight}  + 128rpx)` }">
+                <app-button @click="submit" :round-size="customPage.recharge_btn_radius + `rpx`"
+                    :color="customPage.recharge_btn_color" height="88"
+                    :border-color="customPage.recharge_btn_background"
+                    :background="customPage.recharge_btn_background">{{ customPage.recharge_btn_title }}
                 </app-button>
             </view>
         </view>
@@ -212,7 +202,7 @@
 </template>
 
 <script>
-import {mapGetters, mapState} from 'vuex';
+import { mapGetters, mapState } from 'vuex';
 import appText from '../../components/basic-component/app-rich/parse.vue';
 import appModel from '../../components/basic-component/app-model/app-model.vue';
 
@@ -230,14 +220,14 @@ export default {
             userInfo: state => state.user.info,
         }),
         bottomHeight() {
-          let s = this.tabBarNavs.some(item => {
-            return item.url.indexOf('/pages/balance/recharge') !== -1
-          })
-          if (s) {
-            return uni.upx2px(this.BotHeight) + 'px';
-          } else {
-            return 0 + 'px';
-          }
+            let s = this.tabBarNavs.some(item => {
+                return item.url.indexOf('/pages/balance/recharge') !== -1
+            })
+            if (s) {
+                return uni.upx2px(this.BotHeight) + 'px';
+            } else {
+                return 0 + 'px';
+            }
         },
     },
     data() {
@@ -310,7 +300,7 @@ export default {
                 if (info.code === 0) {
                     self.pageShow = true;
                     if (info.data.setting.status === 1) {
-                        let {setting, recharge_page_custom, balance} = info.data;
+                        let { setting, recharge_page_custom, balance } = info.data;
                         self.c_customPage = recharge_page_custom;
                         self.setting = setting;
                         self.balance = '￥' + balance;
@@ -322,7 +312,7 @@ export default {
                             confirmText: '确定',
                             success(e) {
                                 if (e.confirm) {
-                                    uni.navigateBack({delta: 1})
+                                    uni.navigateBack({ delta: 1 })
                                 }
                             }
                         });
@@ -333,7 +323,7 @@ export default {
         loadData: function () {
             const self = this;
             self.getSetting();
-            self.$showLoading({title: `加载中`});
+            self.$showLoading({ title: `加载中` });
             self.$request({
                 url: self.$api.recharge.index,
             }).then(info => {
@@ -380,7 +370,7 @@ export default {
                     return;
                 }
             } else {
-                let {send_type, lottery_limit} = self.list[self.selected];
+                let { send_type, lottery_limit } = self.list[self.selected];
                 c_lottery_limit = Number(lottery_limit);
                 c_send_type = send_type;
                 para = {
@@ -389,7 +379,7 @@ export default {
                     send_price: self.list[self.selected].send_price,
                 }
             }
-            self.$showLoading({title: `加载中`});
+            self.$showLoading({ title: `加载中` });
             self.$request({
                 url: self.$api.recharge.balance_recharge,
                 data: para,
@@ -424,7 +414,7 @@ export default {
                                 confirmText: '确定',
                                 success(e) {
                                     if (e.confirm) {
-                                        uni.navigateBack({delta: 1})
+                                        uni.navigateBack({ delta: 1 })
                                     }
                                 }
                             });
@@ -433,7 +423,7 @@ export default {
                         //uni.showToast({'title': e, icon: 'none'});
                     });
                 } else {
-                    uni.showToast({'title': info.msg, icon: 'none'});
+                    uni.showToast({ 'title': info.msg, icon: 'none' });
                 }
             }).catch(info => {
                 self.$hideLoading();
@@ -448,7 +438,6 @@ page {
 }
 </style>
 <style scoped lang="scss">
-
 .recharge {
     background: #FFFFFF;
     padding: #{40rpx} #{24rpx} 0;
@@ -503,7 +492,8 @@ page {
                 width: #{72rpx};
             }
 
-            .c-zhe, .c-price {
+            .c-zhe,
+            .c-price {
                 font-size: #{40rpx};
             }
 
@@ -584,12 +574,12 @@ page {
 
     .re {
         .header {
-            > view:first-child {
+            >view:first-child {
                 margin-top: #{24rpx};
                 margin-bottom: #{32rpx};
             }
 
-            > view:last-child {
+            >view:last-child {
                 padding-top: #{12rpx};
                 padding-bottom: #{12rpx};
                 margin-top: #{12rpx};
@@ -691,7 +681,7 @@ page {
             height: #{183rpx};
             width: #{339rpx};
             margin: #{24rpx} #{12rpx} 0 #{12rpx};
-            padding: 0 24#{rpx};
+            padding: 0 24rpx;
             border: #{1px} solid #cccccc;
             border-radius: #{16rpx};
 
@@ -707,12 +697,12 @@ page {
             }
 
             .member-info {
-                border: 1#{rpx} solid #999999;
-                border-radius: 24#{rpx};
-                height: 30#{rpx};
-                width: 60#{rpx};
-                font-size: 18#{rpx};
-                margin-left: 10#{rpx};
+                border: 1rpx solid #999999;
+                border-radius: 24rpx;
+                height: 30rpx;
+                width: 60rpx;
+                font-size: 18rpx;
+                margin-left: 10rpx;
             }
         }
 

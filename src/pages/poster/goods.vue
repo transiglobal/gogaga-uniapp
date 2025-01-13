@@ -5,41 +5,38 @@
                 <view id="head" class="head box-grow-1 main-center">
                     <template v-if="selectForm.style == styleList[0].value">
                         <app-goods-poster-one :info="info" :form="selectForm"
-                                              :multiple="multiple"></app-goods-poster-one>
+                            :multiple="multiple"></app-goods-poster-one>
                     </template>
                     <template v-if="selectForm.style == styleList[1].value">
                         <app-goods-poster-two :info="info" :form="selectForm"
-                                              :multiple="multiple"></app-goods-poster-two>
+                            :multiple="multiple"></app-goods-poster-two>
                     </template>
                     <template v-if="selectForm.style == styleList[2].value">
                         <app-goods-poster-three :info="info" :form="selectForm"
-                                                :multiple="multiple"></app-goods-poster-three>
+                            :multiple="multiple"></app-goods-poster-three>
                     </template>
                     <template v-if="selectForm.style == styleList[3].value">
                         <app-goods-poster-four :info="info" :form="selectForm"
-                                               :multiple="multiple"></app-goods-poster-four>
+                            :multiple="multiple"></app-goods-poster-four>
                     </template>
                 </view>
                 <view class="setting box-grow-0">
                     <view class="dir-left-nowrap line">
                         <view class="box-grow-0 main-center cross-center label">
-                            <icon :style="{'background-color': getTheme.background}" type></icon>
+                            <icon :style="{ 'background-color': getTheme.background }" type></icon>
                             <text>样式</text>
                         </view>
                         <view class="dir-left-wrap box-grow-1">
-                            <block v-for="(item,key) in styleList" :key="key">
+                            <block v-for="(item, key) in styleList" :key="key">
                                 <template v-if="config.poster_style.indexOf(item.value.toString()) !== -1">
-                                    <view  :key="key"
-                                           @click="changeStyle(item.value)"
-                                           :style="{'border-color': item.value == selectForm.style ? getTheme.border : ''}"
-                                           :class="item.value == selectForm.style ? 'active' : ''"
-                                           class="style-input main-center cross-center"
-                                    >
-                                        <text>{{item.label}}</text>
-                                        <icon
-                                            v-if="item.value == selectForm.style"
-                                            :style="{'background-color': getTheme.background}"
-                                            class="icon-active" type></icon>
+                                    <view :key="key" @click="changeStyle(item.value)"
+                                        :style="{ 'border-color': item.value == selectForm.style ? getTheme.border : '' }"
+                                        :class="item.value == selectForm.style ? 'active' : ''"
+                                        class="style-input main-center cross-center">
+                                        <text>{{ item.label }}</text>
+                                        <icon v-if="item.value == selectForm.style"
+                                            :style="{ 'background-color': getTheme.background }" class="icon-active" type>
+                                        </icon>
                                     </view>
                                 </template>
                             </block>
@@ -48,24 +45,22 @@
 
                     <view class="dir-left-nowrap line">
                         <view class="box-grow-0 main-center cross-center label">
-                            <icon :style="{'background-color': getTheme.background}" type></icon>
+                            <icon :style="{ 'background-color': getTheme.background }" type></icon>
                             <text>排版</text>
                         </view>
                         <view class="dir-left-wrap box-grow-1">
-                            <block v-for="(item,key) in typesettingList" :key="key">
+                            <block v-for="(item, key) in typesettingList" :key="key">
                                 <template v-if="config.image_style.indexOf(item.value.toString()) !== -1">
-                                    <view  :key="key"
-                                           @click="changeTypeSetting(item.value)"
-                                           :style="{'border-color': item.value == selectForm.typesetting ? getTheme.border : ''}"
-                                           :class="item.value == selectForm.typesetting ? 'active' : ''"
-                                           class="line-input dir-left-nowrap main-center cross-center"
-                                    >
+                                    <view :key="key" @click="changeTypeSetting(item.value)"
+                                        :style="{ 'border-color': item.value == selectForm.typesetting ? getTheme.border : '' }"
+                                        :class="item.value == selectForm.typesetting ? 'active' : ''"
+                                        class="line-input dir-left-nowrap main-center cross-center">
                                         <img :src="item.pic_url" class="icon-square"
-                                             :style="{'background-image': `url(${appImg.poster[item.pic_name]})`}"/>
-                                        <text>{{item.label}}</text>
+                                            :style="{ 'background-image': `url(${appImg.poster[item.pic_name]})` }" />
+                                        <text>{{ item.label }}</text>
                                         <icon v-if="item.value == selectForm.typesetting"
-                                              :style="{'background-color': getTheme.background}"
-                                              class="icon-active" type></icon>
+                                            :style="{ 'background-color': getTheme.background }" class="icon-active" type>
+                                        </icon>
                                     </view>
                                 </template>
                             </block>
@@ -74,45 +69,41 @@
 
                     <view class="dir-left-nowrap line" style="margin-bottom:5rpx">
                         <view class="box-grow-0 main-center cross-center label">
-                            <icon :style="{'background-color': getTheme.background}" type></icon>
+                            <icon :style="{ 'background-color': getTheme.background }" type></icon>
                             <text>类型</text>
                         </view>
                         <view class="dir-left-wrap box-grow-1" :class="getTheme">
-                            <view v-for="(item,key) in typeList" :key="key"
-                                  @click="changeType(item.value)"
-                                  :style="{'border-color': item.value == selectForm.type ? getTheme.border : ''}"
-                                  :class="item.value == selectForm.type ? 'active' : ''"
-                                  class="style-input dir-left-nowrap main-center cross-center"
-                            >
+                            <view v-for="(item, key) in typeList" :key="key" @click="changeType(item.value)"
+                                :style="{ 'border-color': item.value == selectForm.type ? getTheme.border : '' }"
+                                :class="item.value == selectForm.type ? 'active' : ''"
+                                class="style-input dir-left-nowrap main-center cross-center">
                                 <view v-if="item.value === 1" class="type-pure"></view>
                                 <view v-if="item.value === 2" class="type-gradient"></view>
-                                <text>{{item.label}}</text>
+                                <text>{{ item.label }}</text>
                                 <icon v-if="item.value == selectForm.type"
-                                      :style="{'background-color': getTheme.background}"
-                                      class="icon-active" type></icon>
+                                    :style="{ 'background-color': getTheme.background }" class="icon-active" type></icon>
                             </view>
                         </view>
                     </view>
 
                     <view class="dir-left-nowrap line">
                         <view class="box-grow-0 main-center cross-center label" style="margin-top: 19rpx">
-                            <icon :style="{'background-color': getTheme.background}" type></icon>
+                            <icon :style="{ 'background-color': getTheme.background }" type></icon>
                             <text>颜色</text>
                         </view>
                         <view class="dir-left-wrap box-grow-1">
                             <scroll-view scroll-x class="app-scroll" enable-flex="true">
-                                <view v-for="(color,key) in config.color" :key="key"
-                                      @click="changeColor(color)"
-                                      class="color-bg"
-                                      :style="{'background': `${color}`}">
+                                <view v-for="(color, key) in config.color" :key="key" @click="changeColor(color)"
+                                    class="color-bg" :style="{ 'background': `${color}` }">
                                     <icon v-if="color == selectForm.color"
-                                          :style="{'background-color': getTheme.background}"
-                                          class="icon-active" type></icon>
+                                        :style="{ 'background-color': getTheme.background }" class="icon-active" type>
+                                    </icon>
                                 </view>
                             </scroll-view>
                         </view>
                     </view>
-                    <view @click="submitSave" :style="{'background-color': getTheme.background}" class="button main-center cross-center">保存图片
+                    <view @click="submitSave" :style="{ 'background-color': getTheme.background }"
+                        class="button main-center cross-center">保存图片
                     </view>
                 </view>
             </view>
@@ -125,11 +116,11 @@ import AppGoodsPosterOne from './components/app-goods-poster-one.vue';
 import AppGoodsPosterTwo from './components/app-goods-poster-two.vue';
 import AppGoodsPosterThree from './components/app-goods-poster-three.vue';
 import AppGoodsPosterFour from './components/app-goods-poster-four.vue';
-import {mapGetters, mapState} from "vuex";
+import { mapGetters, mapState } from "vuex";
 
 export default {
     name: "goods",
-    components: {AppGoodsPosterOne, AppGoodsPosterTwo, AppGoodsPosterThree, AppGoodsPosterFour},
+    components: { AppGoodsPosterOne, AppGoodsPosterTwo, AppGoodsPosterThree, AppGoodsPosterFour },
     computed: {
         ...mapGetters('mallConfig', {
             getTheme: 'getTheme'
@@ -191,7 +182,7 @@ export default {
     },
     onLoad(options) {
         this.$commonLoad.onload(options);
-        let {poster_config, poster_generate} = options;
+        let { poster_config, poster_generate } = options;
         if (poster_config && poster_generate) {
             // #ifdef MP
             this.posterConfig = unescape(poster_config);
@@ -237,11 +228,11 @@ export default {
             }).then(info => {
                 this.$hideLoading();
                 this.loadShow = true;
-                let { code, data, msg }  = info;
+                let { code, data, msg } = info;
                 if (code === 0) {
                     this.config = data.config;
                     this.info = data.info;
-                    this.typeList = [{label: '纯色', value: 1}, {label: '渐变', value: 2}];
+                    this.typeList = [{ label: '纯色', value: 1 }, { label: '渐变', value: 2 }];
                     this.selectForm = {
                         color: this.config['color'][0],
                         style: this.config['poster_style'][0],
@@ -252,7 +243,7 @@ export default {
                         this.calcMultiple();
                     });
                 } else {
-                    uni.showToast({title: msg,icon: 'none'});
+                    uni.showToast({ title: msg, icon: 'none' });
                 }
             })
         },
@@ -269,7 +260,7 @@ export default {
             this.selectForm.color = value;
         },
         submitSave() {
-            this.$showLoading({text: '生成中'});
+            this.$showLoading({ text: '生成中' });
 
             this.$request({
                 url: this.posterGenerate,
@@ -281,10 +272,10 @@ export default {
                     const pic_url = data.pic_url;
 
                     // #ifndef H5
-                    if(false){
+                    if (false) {
                         let reg = /(api\/qrcode\/goods-new)+/;
-                        if(reg.test(this.posterGenerate)){
-                            let url =  this.$api.index.test + '&url=' + btoa(pic_url);
+                        if (reg.test(this.posterGenerate)) {
+                            let url = this.$api.index.test + '&url=' + btoa(pic_url);
                             this.$utils.batchSave(url);
                             return;
                         }
@@ -292,10 +283,10 @@ export default {
                     // #endif
 
                     this.$utils.batchSave(pic_url, 'image').then(() => {
-                        uni.showToast({title: '保存成功'});
+                        uni.showToast({ title: '保存成功' });
                     });
                 } else {
-                    uni.showToast({title: msg, icon: 'none'});
+                    uni.showToast({ title: msg, icon: 'none' });
                 }
             }).catch(() => {
                 this.$hideLoading();
@@ -307,7 +298,8 @@ export default {
 
 <style scoped lang="scss">
 $box: #f7f7f7;
-.app-layout /deep/ .app-layout {
+
+.app-layout ::v-deep .app-layout {
     overflow-y: auto;
 }
 

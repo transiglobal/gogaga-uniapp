@@ -12,44 +12,36 @@
                 <block v-for="(temp, index) in detail.detail" :key="index">
                     <template v-if="temp.id === 'mch-goods'">
                         <view :style="[
-                             {'background-color':`${temp.data.backgroundColor}`,
-                            'padding': `${temp.data.c_padding_top}rpx ${temp.data.c_padding_lr}rpx ${temp.data.c_padding_bottom}rpx`,
-                            'background-image': temp.data.backgroundPicUrl ? `url(${temp.data.backgroundPicUrl})` : `none`,
-                            'background-size':`${temp.data.backgroundWidth + '% ' + temp.data.backgroundHeight + '%'}`,
-                            'background-position':`${transLabelBackgroundPosition(temp.data.position)}`,
-                            'background-repeat':`${transLabelBackgroundRepeat(temp.data.mode)}`}]"
-                        >
+                            {
+                                'background-color': `${temp.data.backgroundColor}`,
+                                'padding': `${temp.data.c_padding_top}rpx ${temp.data.c_padding_lr}rpx ${temp.data.c_padding_bottom}rpx`,
+                                'background-image': temp.data.backgroundPicUrl ? `url(${temp.data.backgroundPicUrl})` : `none`,
+                                'background-size': `${temp.data.backgroundWidth + '% ' + temp.data.backgroundHeight + '%'}`,
+                                'background-position': `${transLabelBackgroundPosition(temp.data.position)}`,
+                                'background-repeat': `${transLabelBackgroundRepeat(temp.data.mode)}`
+                            }]">
                             <app-diy-list :temp="temp" :theme="getTheme"></app-diy-list>
                         </view>
                     </template>
                     <template v-else-if="temp.id === 'rubik'">
                         <view style="position: relative">
-                            <app-image-ad
-                                v-bind:image-style="temp.data.style"
-                                v-bind:list="temp.data.list"
-                                v-bind:height="temp.data.height"
-                            ></app-image-ad>
+                            <app-image-ad v-bind:image-style="temp.data.style" v-bind:list="temp.data.list"
+                                v-bind:height="temp.data.height"></app-image-ad>
                             <block v-for="(hotspot, hotspot_index) in temp.data.hotspot" v-bind:key="hotspot_index">
                                 <app-hotspot v-bind:hotspot="rubikHotspot(hotspot)"></app-hotspot>
                             </block>
                         </view>
                     </template>
                     <template v-else-if="temp.id === 'video'">
-                        <app-video
-                            v-bind:pic-url="temp.data.pic_url"
-                            v-bind:url="temp.data.url"
-                            v-bind:has-auto="temp.data.hasAuto"
-                            v-bind:has-cycle="temp.data.hasCycle"
-                            v-bind:bg-padding="temp.data.bg_padding"
-                            v-bind:c-border-bottom="temp.data.c_border_bottom"
-                            v-bind:c-border-top="temp.data.c_border_top"
-                            v-bind:c-padding-top="temp.data.c_padding_top"
+                        <app-video v-bind:pic-url="temp.data.pic_url" v-bind:url="temp.data.url"
+                            v-bind:has-auto="temp.data.hasAuto" v-bind:has-cycle="temp.data.hasCycle"
+                            v-bind:bg-padding="temp.data.bg_padding" v-bind:c-border-bottom="temp.data.c_border_bottom"
+                            v-bind:c-border-top="temp.data.c_border_top" v-bind:c-padding-top="temp.data.c_padding_top"
                             v-bind:c-padding-lr="temp.data.c_padding_lr"
-                            v-bind:c-padding-bottom="temp.data.c_padding_bottom"
-                        ></app-video>
+                            v-bind:c-padding-bottom="temp.data.c_padding_bottom"></app-video>
                     </template>
                     <template v-else-if="temp.id === 'image-text'">
-                        <view style="padding: 1rpx 24rpx" :style="{backgroundColor: temp.data.bg || 'inherit'}">
+                        <view style="padding: 1rpx 24rpx" :style="{ backgroundColor: temp.data.bg || 'inherit' }">
                             <app-rich :image-prop="imageProp" v-bind:content='temp.data.content'></app-rich>
                         </view>
                     </template>
@@ -58,15 +50,16 @@
             <view style="height: 111rpx"></view>
             <view class="detail-navbar dir-left-nowrap cross-center">
                 <view v-if="detail.is_favorite == 1" class="box-grow-1 dir-left-nowrap cross-center main-center"
-                      @click="handleLove('no_love',detail)">
+                    @click="handleLove('no_love', detail)">
                     <view>
-                        <image :style="{'background-color': getTheme.background}" src="./image/weitao-love-a.png"></image>
+                        <image :style="{ 'background-color': getTheme.background }" src="./image/weitao-love-a.png">
+                        </image>
                         <view class="hide"></view>
                     </view>
                     <view>已收藏</view>
                 </view>
                 <view v-else class="box-grow-1 dir-left-nowrap cross-center main-center"
-                      @click="handleLove('love',detail)">
+                    @click="handleLove('love', detail)">
                     <image src="./image/weitao-love.png"></image>
                     <view>收藏</view>
                 </view>
@@ -84,7 +77,7 @@
 <script>
 import mchShare from "./mch-share";
 import appDiyGoodsList from "./components/app-diy-goods-list.vue";
-import {mapGetters, mapState} from "vuex";
+import { mapGetters, mapState } from "vuex";
 import appRich from "../../components/basic-component/app-rich/parse";
 import appVideo from "../../components/page-component/app-video/app-video";
 import appImageAd from "../../components/page-component/app-image-ad/app-image-ad";
@@ -149,7 +142,7 @@ export default {
     },
     // #endif
     methods: {
-        handleLove(value,detail) {
+        handleLove(value, detail) {
             this.$request({
                 url: this.$api.topic.favorite,
                 method: 'POST',
@@ -158,10 +151,10 @@ export default {
                     is_favorite: value
                 },
             }).then(info => {
-                if(info.code === 0){
+                if (info.code === 0) {
                     this.detail.is_favorite = value === 'love' ? 1 : 0;
                 }
-                uni.showToast({title: info.msg, icon: 'none'});
+                uni.showToast({ title: info.msg, icon: 'none' });
             })
         },
         transLabelBackgroundPosition(val) {
@@ -213,7 +206,7 @@ export default {
         },
 
         hShareAppMessage(s = false) {
-            let {share_title, share_pic_url, title, pic_url, abstract} = this.detail;
+            let { share_title, share_pic_url, title, pic_url, abstract } = this.detail;
             return this.$shareAppMessage({
                 title: share_title || title,
                 imageUrl: !share_pic_url ? pic_url.length ? pic_url[0].pic_url : '' : share_pic_url,
@@ -223,7 +216,7 @@ export default {
             }, s);
         },
         loadData() {
-            this.$showLoading({title: '加载中'});
+            this.$showLoading({ title: '加载中' });
             this.start = false;
             this.$request({
                 url: this.$api.topic.detail,
@@ -235,16 +228,16 @@ export default {
                 if (info.code === 0) {
                     this.detail = info.data.detail;
                     this.start = true;
-					this.shareTimelineData = {
-						title: this.detail.share_title ? this.detail.share_title : this.detail.title,
-						imageUrl: !this.detail.share_pic_url ? this.detail.pic_url.length ? this.detail.pic_url[0].pic_url : '' : this.detail.share_pic_url,
-						query: this.params
-					}
+                    this.shareTimelineData = {
+                        title: this.detail.share_title ? this.detail.share_title : this.detail.title,
+                        imageUrl: !this.detail.share_pic_url ? this.detail.pic_url.length ? this.detail.pic_url[0].pic_url : '' : this.detail.share_pic_url,
+                        query: this.params
+                    }
                     // #ifdef H5
                     this.hShareAppMessage();
                     // #endif
                 } else {
-                    uni.showToast({title: info.msg, icon: 'none'});
+                    uni.showToast({ title: info.msg, icon: 'none' });
                 }
             }).catch(info => {
                 this.$hideLoading();
@@ -258,18 +251,19 @@ export default {
 .topic {
     background: white;
     min-height: 100vh;
+
     .detail-head {
-        padding: 24#{rpx} 24#{rpx} 0;
+        padding: 24rpx 24rpx 0;
 
         .detail-head-label {
-            font-size: 40#{rpx};
+            font-size: 40rpx;
             font-weight: bold;
             color: #333333;
-            padding-bottom: 20#{rpx};
+            padding-bottom: 20rpx;
         }
 
         .detail-head-show-title {
-            font-size: 28#{rpx};
+            font-size: 28rpx;
             color: #999999;
             padding-bottom: #{20rpx};
         }
@@ -277,15 +271,15 @@ export default {
         .detail-head_share {
             margin-left: auto;
 
-            > image {
-                height: 40#{rpx};
-                width: 40#{rpx};
+            >image {
+                height: 40rpx;
+                width: 40rpx;
                 display: block;
             }
 
-            > view {
-                margin-left: 6#{rpx};
-                font-size: 28#{rpx};
+            >view {
+                margin-left: 6rpx;
+                font-size: 28rpx;
                 color: #333333;
             }
         }
@@ -296,36 +290,36 @@ export default {
         bottom: 0;
         z-index: 1001;
         width: 100%;
-        height: 111#{rpx};
+        height: 111rpx;
         background: white;
 
-        > view {
+        >view {
             height: 100%;
-            font-size: 28#{rpx};
+            font-size: 28rpx;
             color: #333333;
         }
 
         .line {
-            height: 40#{rpx};
+            height: 40rpx;
             width: 1px;
             background: #cccccc;
         }
 
         .hide {
-            height: 60#{rpx};
-            width: 60#{rpx};
-            border: 10#{rpx} solid #FFFFFF;
+            height: 60rpx;
+            width: 60rpx;
+            border: 10rpx solid #FFFFFF;
             position: absolute;
             z-index: 10;
-            margin-left: -10#{rpx};
-            top: 22#{rpx};
+            margin-left: -10rpx;
+            top: 22rpx;
         }
 
         image {
-            height: 40#{rpx};
-            width: 40#{rpx};
+            height: 40rpx;
+            width: 40rpx;
             display: block;
-            margin-right: 20#{rpx};
+            margin-right: 20rpx;
         }
     }
 }

@@ -1,64 +1,49 @@
 <template>
-    <view class="diy-form-calendar" :style="{backgroundColor: data.bg_color}">
-        <view :style="{padding: `20rpx ${data.input_padding}rpx`,border: `1px solid ${data.input_radius}`}">
-            <view class="_diy-form-label"
-                  :style="{ color: data.title_color}"
-                  v-if="data.list_style != 3"
-                  :class="{required: data.is_required}">
+    <view class="diy-form-calendar" :style="{ backgroundColor: data.bg_color }">
+        <view :style="{ padding: `20rpx ${data.input_padding}rpx`, border: `1px solid ${data.input_radius}` }">
+            <view class="_diy-form-label" :style="{ color: data.title_color }" v-if="data.list_style != 3"
+                :class="{ required: data.is_required }">
                 {{ data.title }}
             </view>
             <view :style="[inputStyle]" class="calendar-basic dir-left-nowrap cross-center">
-                <view class="_diy-form-label box-grow-0"
-                      :style="{ color: data.title_color}"
-                      v-if="data.list_style == 3"
-                      :class="{required: data.is_required}"
-                      style="padding: 0;margin: 0 16rpx 0 0;"
-                >
+                <view class="_diy-form-label box-grow-0" :style="{ color: data.title_color }" v-if="data.list_style == 3"
+                    :class="{ required: data.is_required }" style="padding: 0;margin: 0 16rpx 0 0;">
                     {{ calcTextWidth(data.title) }}
                 </view>
                 <view v-if="data.is_alone == 1" class="dir-left-nowrap cross-center"
-                      :style="{marginLeft: data.list_style == 3 ? 'auto': '0'}">
+                    :style="{ marginLeft: data.list_style == 3 ? 'auto' : '0' }">
                     <view class="c-select cross-center"
-                          :style="{color: date.fulldate ? data.in_color : data.place_color}">
+                        :style="{ color: date.fulldate ? data.in_color : data.place_color }">
                         {{ date.fulldate || data.place_text }}
                     </view>
                 </view>
                 <template v-else>
                     <view class="box-grow-1 dir-left-nowrap cross-center" style="width: 50%">
                         <view class="c-select cross-center"
-                              :style="{color: date.before ? data.in_color : data.place_color}">
+                            :style="{ color: date.before ? data.in_color : data.place_color }">
                             {{ date.before || data.place_text }}
                         </view>
                     </view>
                     <view class="box-grow-0" style="color:#343434;padding: 0 20rpx">至</view>
                     <view class="box-grow-1 dir-left-nowrap cross-center" style="width: 50%">
-                        <view class="c-select cross-center" :style="{color: date.after ? data.in_color : data.place_color}">
+                        <view class="c-select cross-center"
+                            :style="{ color: date.after ? data.in_color : data.place_color }">
                             {{ date.after || data.place_text }}
                         </view>
                     </view>
                     <view v-if="date.data.length" class="box-grow-0" style="color: #242424">
-                        共{{ data.has_kuatian == 1 ? date.data.length - 1 : date.data.length }}{{data.place_unit}}
+                        共{{ data.has_kuatian == 1 ? date.data.length - 1 : date.data.length }}{{ data.place_unit }}
                     </view>
                 </template>
             </view>
         </view>
-        <view :style="{margin: `0 ${data.box_padding}rpx`,background: data.padding_color,border: `1px solid ${data.border_color || data.padding_color}`,borderRadius: `${data.box_radius}rpx`}">
-            <uni-calendar
-                v-if="data.list_style"
-                :start-date="cTime"
-                :date="cTime"
-                :end-date="data.end_at"
-                :range="data.is_alone == 0"
-                @change="change"
-                :end-title="data.end_title"
-                :is-day="data.is_day"
-                :day-max="data.day_max"
-                :active-color="data.active_color"
-                :noactive-color="data.noactive_color"
-                :select-color="data.select_color"
-                :place-unit="data.place_unit"
-                :has-kuatian="data.has_kuatian"
-            ></uni-calendar>
+        <view
+            :style="{ margin: `0 ${data.box_padding}rpx`, background: data.padding_color, border: `1px solid ${data.border_color || data.padding_color}`, borderRadius: `${data.box_radius}rpx` }">
+            <uni-calendar v-if="data.list_style" :start-date="cTime" :date="cTime" :end-date="data.end_at"
+                :range="data.is_alone == 0" @change="change" :end-title="data.end_title" :is-day="data.is_day"
+                :day-max="data.day_max" :active-color="data.active_color" :noactive-color="data.noactive_color"
+                :select-color="data.select_color" :place-unit="data.place_unit"
+                :has-kuatian="data.has_kuatian"></uni-calendar>
         </view>
     </view>
 </template>
@@ -92,9 +77,9 @@ export default {
         }
     },
     computed: {
-        cTime(){
-            if(this.data.is_now == 1){
-                if(this.data.is_today === 'today'){
+        cTime() {
+            if (this.data.is_now == 1) {
+                if (this.data.is_today === 'today') {
                     return this.myDate;
                 } else {
                     let dateTime = new Date(this.myDate.replace(/-/g, '/'));
@@ -158,9 +143,9 @@ export default {
     methods: {
         change(e) {
             if (this.data.is_alone == 1) {
-                let {year, month, date} = e;
+                let { year, month, date } = e;
                 let fulldate = year + '-' + month + '-' + date;
-                Object.assign(this.date, {fulldate})
+                Object.assign(this.date, { fulldate })
             } else {
                 Object.assign(this.date, e.range)
             }
@@ -189,21 +174,24 @@ export default {
 
 ._diy-form-label.required:after {
     content: '*';
-    margin-left: 6#{rpx};
+    margin-left: 6rpx;
     color: #FF4544;
 }
 
 .diy-form-calendar {
-    padding-bottom: 20#{rpx};
+    padding-bottom: 20rpx;
+
     .calendar-basic {
-        height: 84#{rpx};
+        height: 84rpx;
     }
-    > .c-select {
-        font-size: 30#{rpx};
-        height: 84#{rpx};
+
+    >.c-select {
+        font-size: 30rpx;
+        height: 84rpx;
     }
+
     >view {
-        font-size: 30#{rpx};
+        font-size: 30rpx;
     }
 }
 </style>
