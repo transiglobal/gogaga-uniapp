@@ -2,7 +2,7 @@
     <view class="app-nav-bar">
         <view v-if="hasHeight" class="hidden-height" :style="[hiddenHeight()]"></view>
         <view
-            :class="{ 'app-navbar--fixed': fixed, 'app-navbar--shadow': shadow,'app-navbar--border': border, 'app-navbar--content':true}">
+            :class="{ 'app-navbar--fixed': fixed, 'app-navbar--shadow': shadow, 'app-navbar--border': border, 'app-navbar--content': true }">
             <view :style="[ordinaryStyle()]" class="app-navbar__bar cross-center">
                 <view class="dir-left-nowrap app-navbar__box">
                     <view class="app-navbar__back cross-center box-grow-0" @click="onClickBack" v-if="pagesLength > 1">
@@ -11,28 +11,24 @@
                         <!-- #endif -->
                     </view>
                     <view
-                        :class="{'main-center app-navbar__right-center': position === 'center' && xStyle== 1, 'right__back': pagesLength > 1}"
+                        :class="{ 'main-center app-navbar__right-center': position === 'center' && xStyle == 1, 'right__back': pagesLength > 1 }"
                         class="box-grow-1 dir-left-nowrap app-navbar__right">
                         <view v-if="showLeftIcon">
-                            <app-jump-button form :open_type="link.openType"
-                                             :url="link.url"
-                                             :params="link.params">
+                            <app-jump-button form :open_type="link.openType" :url="link.url" :params="link.params">
                                 <view class="cross-center box-grow-0 left-icon">
                                     <image :style="[hw_style]" :src="leftIcon"></image>
                                 </view>
                             </app-jump-button>
                         </view>
                         <view v-if="showTitle" class="cross-center box-grow-0 title">
-                            <app-jump-button v-if="hasJump" form :open_type="link.openType"
-                                             :url="link.url"
-                                             :params="link.params">
+                            <app-jump-button v-if="hasJump" form :open_type="link.openType" :url="link.url"
+                                :params="link.params">
                                 <view class="t-omit" :style="[maxWidth()]">{{ title }}</view>
                             </app-jump-button>
                             <view v-else class="t-omit" :style="[maxWidth()]">{{ title }}</view>
                         </view>
                         <view v-if="showLink" class="cross-center box-grow-0 link">
-                            <view class="link-search" @click="navGoodsSearch"
-                                  :style="{color: placeholderColor}">
+                            <view class="link-search" @click="navGoodsSearch" :style="{ color: placeholderColor }">
                                 <view class="link-box cross-center main-between">
                                     <view class="search-placeholder t-omit">{{ placeholder }}</view>
                                     <view class="search-icon"></view>
@@ -48,7 +44,7 @@
 
 <script>
 
-import {mapState} from "vuex";
+import { mapState } from "vuex";
 
 export default {
     name: 'app-nav-bar',
@@ -89,7 +85,7 @@ export default {
             default: ""
         },
         link: {
-            type: [Object,Array]
+            type: [Object, Array]
         },
         title: {
             type: String,
@@ -229,7 +225,7 @@ export default {
             uni.getImageInfo({
                 src: self.leftIcon,
                 success: function (res) {
-                    let {height, width} = res;
+                    let { height, width } = res;
                     if (height <= maxHeight && width <= maxWidth) {
                         // height = height;
                         // width = width;
@@ -282,6 +278,7 @@ $bar-height: 20px;
 /* #endif */
 $app-height: 44px + $bar-height;
 $app-bg-color: #FFFFFF;
+
 .app-nav-bar {
     .hidden-height {
         height: $app-height;
@@ -298,7 +295,7 @@ $app-bg-color: #FFFFFF;
     }
 
     .app-navbar--border {
-        border-bottom-width: #{1rpx};
+        border-bottom-width: 1rpx;
         border-bottom-style: solid;
         border-bottom-color: $app-bg-color;
     }
@@ -320,16 +317,17 @@ $app-bg-color: #FFFFFF;
         height: 100%;
 
         .app-navbar__back {
-            padding: 0 #{52rpx} 0 #{26rpx};
+            padding: 0 52rpx 0 26rpx;
             flex-shrink: 0;
 
             .icon-back {
                 background-repeat: no-repeat;
                 background-size: 100% 100%;
-                height: #{48rpx};
-                width: #{24rpx};
+                height: 48rpx;
+                width: 24rpx;
                 display: block;
             }
+
             .icon-back.black {
                 background-image: url("../../../static/image/icon/h5-back-3-b.png");
             }
@@ -340,54 +338,55 @@ $app-bg-color: #FFFFFF;
         }
 
         .app-navbar__right {
-            > view {
-                padding-left: #{26rpx};
+            >view {
+                padding-left: 26rpx;
             }
 
             .left-icon image {
-                max-height: #{54rpx};
-                max-width: #{100rpx};
+                max-height: 54rpx;
+                max-width: 100rpx;
                 height: 0;
                 width: 0;
                 display: block;
             }
 
             .title {
-                font-size: #{32rpx};
+                font-size: 32rpx;
                 font-weight: bold;
 
-                > view {
+                >view {
                     max-width: 50vw;
                 }
             }
 
             .link-search {
-                width: #{298rpx};
-                height: #{55rpx};
+                width: 298rpx;
+                height: 55rpx;
                 background-color: #FFFFFF;
-                border-radius: #{40rpx};
+                border-radius: 40rpx;
                 position: relative;
 
                 .link-box {
                     position: absolute;
                     top: 0;
                     left: 0;
-                    font-size: #{22rpx};
-                    height: #{55rpx};
-                    padding: 0 #{24rpx};
+                    font-size: 22rpx;
+                    height: 55rpx;
+                    padding: 0 24rpx;
                     width: 100%;
                     border: 1upx solid #e2e2e2;
-                    border-radius: #{40rpx};
+                    border-radius: 40rpx;
+
                     .search-placeholder {
-                        max-width: #{218rpx};
+                        max-width: 218rpx;
                     }
 
                     .search-icon {
                         background-image: url("../../../static/image/icon/icon-search.png");
                         background-repeat: no-repeat;
                         background-size: 100% 100%;
-                        height: #{26rpx};
-                        width: #{26rpx};
+                        height: 26rpx;
+                        width: 26rpx;
                     }
                 }
             }
@@ -402,7 +401,7 @@ $app-bg-color: #FFFFFF;
         }
 
         .app-navbar__right-center.right__back {
-            margin-right: calc(#{26rpx} + #{16rpx} + #{56rpx});
+            margin-right: calc(26rpx + 16rpx + 56rpx);
         }
     }
 }

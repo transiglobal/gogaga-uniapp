@@ -26,7 +26,8 @@
         </view>
         <view class="bd-block dir-left-nowrap cross-center" v-if="coupon && coupon.list.length > 0"
             @click="change('coupon', '优惠券')">
-            <view class="box-grow-0">{{ !(balance && balance.title && card && card.list.length > 0) ? '促销' : '' }}</view>
+            <view class="box-grow-0">{{ !(balance && balance.title && card && card.list.length > 0) ? '促销' : '' }}
+            </view>
             <view class="bd-give box-grow-0 main-center cross-center" :style="{ 'color': theme.color }">
                 赠优惠券
             </view>
@@ -180,20 +181,20 @@ export default {
 
     .card {
         width: 100%;
-        height: #{160rpx};
+        height: 160rpx;
         background-image: url('../../../static/image/icon/goods-card.png');
         background-position: center;
         background-repeat: no-repeat;
         background-size: contain;
-        padding: 0 #{32rpx} 0 #{36rpx};
-        margin-bottom: #{20rpx};
+        padding: 0 32rpx 0 36rpx;
+        margin-bottom: 20rpx;
 
         image {
-            width: #{88rpx};
-            height: #{88rpx};
+            width: 88rpx;
+            height: 88rpx;
             display: block;
-            margin-right: #{68rpx};
-            border-radius: #{88rpx};
+            margin-right: 68rpx;
+            border-radius: 88rpx;
         }
 
         .name {
@@ -218,12 +219,12 @@ export default {
 
     .coupon {
         width: 100%;
-        height: #{160rpx};
+        height: 160rpx;
         background-image: url('../../../static/image/icon/goods-card.png');
         background-position: center;
         background-repeat: no-repeat;
         background-size: contain;
-        margin-bottom: #{20rpx};
+        margin-bottom: 20rpx;
 
         .dis {
             >text:first-child {
@@ -259,11 +260,11 @@ export default {
         }
 
         image {
-            width: #{88rpx};
-            height: #{88rpx};
+            width: 88rpx;
+            height: 88rpx;
             display: block;
-            margin-right: #{68rpx};
-            border-radius: #{88rpx};
+            margin-right: 68rpx;
+            border-radius: 88rpx;
         }
 
         .name {

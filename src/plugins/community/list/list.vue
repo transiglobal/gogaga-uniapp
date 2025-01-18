@@ -19,10 +19,10 @@
                     </view>
                     <view class="sec-title-text t-omit" v-if="item.condition > 0">
                         <text v-if="item.num - item.condition_count > 0">还差{{ item.num -
-                            item.condition_count}}{{ item.condition == 1 ? '人' : '件商品' }}成团</text>
+                            item.condition_count }}{{ item.condition == 1 ? '人' : '件商品' }}成团</text>
                         <text v-else>已成团</text>
                         ，已<text v-if="item.condition == 1">参</text>团{{ item.condition_count ? item.condition_count :
-                        '0'}}{{ item.condition == 1 ? '人' : '件' }}
+                            '0' }}{{ item.condition == 1 ? '人' : '件' }}
                     </view>
                 </view>
                 <view class="status-text" :style="{ 'color': getTheme.color }">
@@ -44,7 +44,8 @@
         </view>
         <view v-else class="empty-box">
             <image v-if="!loading" src="/static/image/no-goods.png"></image>
-            <span v-if="!loading">暂无{{ activeTab == 0 ? '未开始' : activeTab == 1 ? '进行中' : activeTab == 2 ? '已结束' : '' }}活动</span>
+            <span v-if="!loading">暂无{{ activeTab == 0 ? '未开始' : activeTab == 1 ? '进行中' : activeTab == 2 ? '已结束' : ''
+                }}活动</span>
         </view>
     </app-layout>
 </template>
@@ -412,23 +413,23 @@ export default {
 
 <style scoped lang="scss">
 .list {
-    margin: #{24rpx};
-    width: #{702rpx};
+    margin: 24rpx;
+    width: 702rpx;
 
     .title {
-        height: #{115rpx};
-        font-size: #{22rpx};
+        height: 115rpx;
+        font-size: 22rpx;
         color: #fff;
-        border-top-left-radius: #{16rpx};
-        border-top-right-radius: #{16rpx};
+        border-top-left-radius: 16rpx;
+        border-top-right-radius: 16rpx;
         padding-left: 63rpx;
 
         .title-text {
-            font-size: #{30rpx};
+            font-size: 30rpx;
             font-weight: 600;
-            height: #{35rpx};
-            line-height: #{35rpx};
-            max-width: #{600rpx};
+            height: 35rpx;
+            line-height: 35rpx;
+            max-width: 600rpx;
             position: relative;
             overflow: inherit;
 
@@ -436,13 +437,13 @@ export default {
                 position: absolute;
                 top: 0;
                 left: #{-49rpx};
-                width: #{35rpx};
-                height: #{35rpx};
+                width: 35rpx;
+                height: 35rpx;
             }
         }
 
         .sec-title-text {
-            width: #{600rpx};
+            width: 600rpx;
         }
     }
 
@@ -450,9 +451,9 @@ export default {
         text-align: center;
         position: relative;
         width: 100%;
-        height: #{48rpx};
-        line-height: #{48rpx};
-        font-size: #{26rpx};
+        height: 48rpx;
+        line-height: 48rpx;
+        font-size: 26rpx;
 
         .status-bg {
             position: absolute;
@@ -467,20 +468,20 @@ export default {
 
     .goods-list {
         position: relative;
-        height: #{160rpx};
+        height: 160rpx;
         background-color: #fff;
-        padding: 0 #{24rpx} #{24rpx};
+        padding: 0 24rpx 24rpx;
 
         .goods {
-            height: #{160rpx};
-            padding-top: #{22rpx};
-            padding-bottom: #{22rpx};
+            height: 160rpx;
+            padding-top: 22rpx;
+            padding-bottom: 22rpx;
 
             image {
-                margin-right: #{38rpx};
-                height: #{120rpx};
-                width: #{120rpx};
-                border-radius: #{16rpx};
+                margin-right: 38rpx;
+                height: 120rpx;
+                width: 120rpx;
+                border-radius: 16rpx;
             }
         }
 
@@ -488,30 +489,30 @@ export default {
             position: absolute;
             top: 50%;
             margin-top: #{-12rpx};
-            right: #{30rpx};
-            width: #{12rpx};
-            height: #{24rpx};
+            right: 30rpx;
+            width: 12rpx;
+            height: 24rpx;
         }
     }
 
     .other {
-        padding: 0 #{24rpx} #{24rpx};
-        font-size: #{24rpx};
+        padding: 0 24rpx 24rpx;
+        font-size: 24rpx;
         color: #999;
-        height: #{60rpx};
+        height: 60rpx;
         background-color: #fff;
-        border-bottom-left-radius: #{16rpx};
-        border-bottom-right-radius: #{16rpx};
+        border-bottom-left-radius: 16rpx;
+        border-bottom-right-radius: 16rpx;
 
         .other-button {
-            line-height: #{58rpx};
-            height: #{58rpx};
-            padding: 0 #{35rpx};
-            border-radius: #{30rpx};
-            border: #{2rpx} solid #e2e2e2;
+            line-height: 58rpx;
+            height: 58rpx;
+            padding: 0 35rpx;
+            border-radius: 30rpx;
+            border: 2rpx solid #e2e2e2;
             display: inline-block;
-            font-size: #{24rpx};
-            margin-left: #{25rpx};
+            font-size: 24rpx;
+            margin-left: 25rpx;
 
             &.active {
                 border-color: #ff4544;
@@ -526,29 +527,29 @@ export default {
     top: 0;
     left: 0;
     z-index: 10;
-    height: #{280rpx};
-    width: #{750rpx};
+    height: 280rpx;
+    width: 750rpx;
     background-color: #f7f7f7;
 }
 
 .nav-area {
     background-color: #f7f7f7;
     position: fixed;
-    top: #{280rpx};
+    top: 280rpx;
     left: 0;
     z-index: 10;
 
     .nav {
-        height: #{54rpx};
-        width: #{702rpx};
-        margin: #{35rpx} #{24rpx};
+        height: 54rpx;
+        width: 702rpx;
+        margin: 35rpx 24rpx;
         border-radius: 27rpx;
         box-shadow: rgba(186, 186, 186, 0.35) 0 4rpx 4rpx;
 
         .active {
             position: absolute;
             top: 28rpx;
-            left: #{24rpx};
+            left: 24rpx;
             width: 182rpx;
             height: 68rpx;
             line-height: 68rpx;
@@ -561,18 +562,18 @@ export default {
 
         .nav-item {
             width: 25%;
-            height: #{54rpx};
+            height: 54rpx;
             color: #ffffff;
-            font-size: #{28rpx};
+            font-size: 28rpx;
             text-align: center;
-            line-height: #{54rpx};
+            line-height: 54rpx;
             position: relative;
         }
     }
 }
 
 .placeholder {
-    height: #{380rpx};
+    height: 380rpx;
 }
 
 .empty-box {

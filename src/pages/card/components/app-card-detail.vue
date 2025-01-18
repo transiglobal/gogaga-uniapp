@@ -155,9 +155,9 @@ export default {
 
 <style scoped lang="scss">
 .store-title {
-    font-size: #{28rpx};
+    font-size: 28rpx;
     color: #333333;
-    padding-left: #{24rpx};
+    padding-left: 24rpx;
 
     image {
         width: 29rpx;
@@ -174,13 +174,13 @@ export default {
 
 .view {
     background-color: #ff7b33;
-    padding: #{72rpx} #{24rpx};
+    padding: 72rpx 24rpx;
     position: relative;
 
     .explain {
         background-color: #fff;
-        padding: #{20rpx} #{40rpx};
-        font-size: #{28rpx};
+        padding: 20rpx 40rpx;
+        font-size: 28rpx;
         color: #353535;
     }
 
@@ -189,8 +189,8 @@ export default {
         margin-top: #{-52rpx};
 
         .explain {
-            border-radius: #{16rpx};
-            padding: #{30rpx} #{18rpx};
+            border-radius: 16rpx;
+            padding: 30rpx 18rpx;
             padding-bottom: 0;
         }
     }
@@ -198,9 +198,9 @@ export default {
 
 .card {
     background-color: #fff;
-    border-top-left-radius: #{16rpx};
-    border-top-right-radius: #{16rpx};
-    padding: #{90rpx} #{40rpx} #{24rpx};
+    border-top-left-radius: 16rpx;
+    border-top-right-radius: 16rpx;
+    padding: 90rpx 40rpx 24rpx;
 }
 
 .card-info {
@@ -209,35 +209,35 @@ export default {
 
 .card-img {
     position: absolute;
-    top: #{32rpx};
+    top: 32rpx;
     left: 50%;
     margin-left: #{-44rpx};
-    height: #{88rpx};
-    width: #{88rpx};
+    height: 88rpx;
+    width: 88rpx;
     border-radius: 50%;
 }
 
 .card-name {
     text-align: center;
-    font-size: #{50rpx};
-    margin-bottom: #{31rpx};
+    font-size: 50rpx;
+    margin-bottom: 31rpx;
     color: #353535;
 }
 
 .over {
-    width: #{240rpx};
-    height: #{64rpx};
+    width: 240rpx;
+    height: 64rpx;
     text-align: center;
     color: #999;
-    font-size: #{30rpx};
-    line-height: #{64rpx};
-    border-radius: #{32rpx};
+    font-size: 30rpx;
+    line-height: 64rpx;
+    border-radius: 32rpx;
     background-color: #f7f7f7;
     margin: 0 auto;
 }
 
 .line {
-    height: #{48rpx};
+    height: 48rpx;
     width: 100%;
 }
 
@@ -247,23 +247,23 @@ export default {
 }
 
 .explain.use-time {
-    padding-bottom: #{20rpx};
+    padding-bottom: 20rpx;
 }
 
 .explain-title {
-    font-size: #{26rpx};
+    font-size: 26rpx;
     color: #999;
-    margin-bottom: #{15rpx};
+    margin-bottom: 15rpx;
 }
 
 .qr {
-    width: #{400rpx};
+    width: 400rpx;
     display: block;
     margin: 0 auto;
 }
 
 .qr image {
-    height: #{400rpx};
+    height: 400rpx;
     width: 100%
 }
 
@@ -278,8 +278,8 @@ export default {
 
 .card-info-2 {
     background-color: #fff;
-    border-bottom-left-radius: #{16rpx};
-    border-bottom-right-radius: #{16rpx};
+    border-bottom-left-radius: 16rpx;
+    border-bottom-right-radius: 16rpx;
     padding-bottom: 60rpx;
 }
 
@@ -292,7 +292,7 @@ export default {
         height: 48rpx;
         border-radius: 30rpx;
         margin-left: 10rpx;
-        font-size: #{22rpx};
+        font-size: 22rpx;
         color: #ac450d;
         background: #ffeda9;
         display: flex;
@@ -310,17 +310,17 @@ export default {
 }
 
 .over .icon_ok {
-    width: #{32rpx};
-    height: #{32rpx};
-    margin-right: #{15rpx};
-    margin-top: #{15rpx};
+    width: 32rpx;
+    height: 32rpx;
+    margin-right: 15rpx;
+    margin-top: 15rpx;
 }
 
 .give-btn {
-    width: #{240rpx};
-    height: #{64rpx};
-    line-height: #{64rpx};
-    border-radius: #{32rpx};
+    width: 240rpx;
+    height: 64rpx;
+    line-height: 64rpx;
+    border-radius: 32rpx;
     border: #{1rpx solid};
     text-align: center;
     transform: rotateZ(360deg);
@@ -329,10 +329,10 @@ export default {
 
 .img_seal {
     position: absolute;
-    bottom: #{132rpx};
-    right: #{84rpx};
-    width: #{150rpx};
-    height: #{117rpx};
+    bottom: 132rpx;
+    right: 84rpx;
+    width: 150rpx;
+    height: 117rpx;
     display: block;
 }
 </style>

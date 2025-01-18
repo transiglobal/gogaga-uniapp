@@ -38,14 +38,15 @@
                                 <view></view>
                             </view>
                         </view>
-                        <view style="margin-left:auto;color: #ff4544">￥{{ calcPrice(detail.goods_price, detail.number) }}
+                        <view style="margin-left:auto;color: #ff4544">￥{{ calcPrice(detail.goods_price, detail.number)
+                            }}
                         </view>
                     </view>
                 </view>
                 <view v-if="showInfo" style="border-radius: 10rpx;margin:20rpx 10rpx 0 10rpx;background: #F7F7F7">
                     <view style="border-bottom: 1px solid rgba(0,0,0,0.1);padding:10rpx 0">
-                        <view class="dir-left-nowrap cross-center main-between" v-for="(attr, index) in detail.attr_list"
-                            :key="index" style="padding: 10rpx 24rpx;">
+                        <view class="dir-left-nowrap cross-center main-between"
+                            v-for="(attr, index) in detail.attr_list" :key="index" style="padding: 10rpx 24rpx;">
                             <view class="label">{{ attr.attr_group_name }}</view>
                             <view>{{ attr.attr_name }}</view>
                         </view>
@@ -79,7 +80,7 @@
                     v-for="(item, index) in detail.form_data" :key="index"
                     v-show="!(item.key == 'button' && item.value.is_pay == 0)">
                     <view class="label" :class="{ 'full': item.key == 'text' }">{{ item.key == 'button' ? '支付信息' :
-                        item.label}}</view>
+                        item.label }}</view>
                     <view v-if="item.key == 'agreement'" class="dir-left-nowrap">
                         <view>{{ item.value && item.value.is_check ? '已同意' : '未同意' }}</view>
                         <view @click="checkAgreement(item)" class="look">查看</view>
@@ -160,7 +161,8 @@
                     class="main-between cross-top content-item">
                     <view class="label">赠送优惠券</view>
                     <view>
-                        <view v-for="(coupon, idx) in detail.extra_attributes.new_send_data.send_coupon_list" :key="idx">
+                        <view v-for="(coupon, idx) in detail.extra_attributes.new_send_data.send_coupon_list"
+                            :key="idx">
                             {{ coupon.send_num }}张{{ coupon.name }}</view>
                     </view>
                 </view>
@@ -403,19 +405,19 @@ export default {
 
 .no-tip {
     position: fixed;
-    top: #{400rpx};
+    top: 400rpx;
     left: 0;
     right: 0;
     margin: 0 auto;
     color: #666666;
-    font-size: #{24rpx};
-    width: #{240rpx};
+    font-size: 24rpx;
+    width: 240rpx;
     text-align: center;
 
     image {
-        height: #{240rpx};
-        width: #{240rpx};
-        margin-bottom: #{20rpx};
+        height: 240rpx;
+        width: 240rpx;
+        margin-bottom: 20rpx;
     }
 }
 

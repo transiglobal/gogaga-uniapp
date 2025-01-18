@@ -10,7 +10,8 @@
                                 <view class='dir-left-nowrap view-1'>
                                     <view class='box-grow-1'>订单号：{{ item.order_no }}</view>
                                     <template v-if='item.status == 0'>
-                                        <text v-if='item.sign == "pintuan"'>{{ item.is_pay == 1 ? '拼团中' : '待付款' }}</text>
+                                        <text v-if='item.sign == "pintuan"'>{{ item.is_pay == 1 ? '拼团中' : '待付款'
+                                            }}</text>
                                     </template>
                                     <template v-else>
                                         <view>{{ item.status_text }}</view>
@@ -167,7 +168,7 @@ export default {
 }
 
 .status-text {
-    margin: #{28rpx} 0;
+    margin: 28rpx 0;
     font-size: $uni-font-size-general-two;
 }
 

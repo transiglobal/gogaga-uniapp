@@ -8,30 +8,18 @@
                     </app-jump-button>
                 </view>
                 <view class="app-line"></view>
-                <app-head-nav-list
-                    v-bind:catList="catList"
-                    @click="changeStatus"
-                    v-bind:cat_id="cat_id"
-                    :theme="getTheme"
-                ></app-head-nav-list>
+                <app-head-nav-list v-bind:catList="catList" @click="changeStatus" v-bind:cat_id="cat_id"
+                    :theme="getTheme"></app-head-nav-list>
             </view>
 
-            <view class="page-width goods-list main-between" :class="is_show_cat === 1 ? 'product-list' : ''" v-if="goods_list.length > 0">
-<!--                 <app-product-list :theme="getTheme" v-bind:goodsList="goods_list"
+            <view class="page-width goods-list main-between" :class="is_show_cat === 1 ? 'product-list' : ''"
+                v-if="goods_list.length > 0">
+                <!--                 <app-product-list :theme="getTheme" v-bind:goodsList="goods_list"
                                   @route_go="route_go"></app-product-list> -->
                 <!-- <view v-for="(item,index) in goods_list" :key="index" class="dir-left-wrap"> -->
-                    <app-goods
-                      v-for="(goods,idx) in goods_list" :key="goods.goods_id"
-                      :showTag="false"
-                      :listStyle="2"
-                      :index="idx"
-                      :theme="getTheme"
-                      :goods="goods"
-                      buyBtnText="预约"
-                      :c_border_top="16"
-                      :c_border_bottom="16"
-                      :padding="24"
-                    ></app-goods>
+                <app-goods v-for="(goods, idx) in goods_list" :key="goods.goods_id" :showTag="false" :listStyle="2"
+                    :index="idx" :theme="getTheme" :goods="goods" buyBtnText="预约" :c_border_top="16"
+                    :c_border_bottom="16" :padding="24"></app-goods>
                 <!-- </view> -->
             </view>
             <view class="page-width no-goods" v-else-if="is_load">
@@ -46,7 +34,7 @@ import appHeadNavList from '../components/app-head-nav-list.vue';
 import appProductList from '../components/app-product-list.vue';
 import appNoGoods from '../../../components/page-component/app-no-goods/app-no-goods.vue';
 import appGoods from '../../../components/basic-component/app-goods/app-goods.vue';
-import {mapGetters, mapState} from "vuex";
+import { mapGetters, mapState } from "vuex";
 
 export default {
     name: "index",
@@ -63,7 +51,8 @@ export default {
             text: '123123123'
         }
     },
-    onLoad(option) { this.$commonLoad.onload(option);
+    onLoad(option) {
+        this.$commonLoad.onload(option);
         // #ifdef H5
         if (!this.$jwx.isWechat()) {
             uni.getLocation({
@@ -125,7 +114,7 @@ export default {
         },
 
         dataProcessing(data) {
-            for (let i = 0; i < data.list.length; i ++) {
+            for (let i = 0; i < data.list.length; i++) {
                 this.goods_list.push(data.list[i]);
             }
             this.page_count = data.pagination.page_count;
@@ -144,12 +133,12 @@ export default {
                 // #ifdef H5
                 if (this.$jwx.isWechat()) {
                     this.$jwx.getLocation({
-                        success: function() {
+                        success: function () {
                             uni.navigateTo({
                                 url: `/plugins/book/goods/goods?goods_id=${data.goods_id}`,
                             });
                         },
-                        fail: function() {
+                        fail: function () {
                             uni.showToast({
                                 title: '请开启位置权限',
                                 icon: 'none',
@@ -208,12 +197,12 @@ export default {
                 // #ifdef H5
                 if (this.$jwx.isWechat()) {
                     this.$jwx.getLocation({
-                        success: function() {
+                        success: function () {
                             uni.navigateTo({
                                 url: `/plugins/book/goods/goods?goods_id=${data.goods_id}`,
                             });
                         },
-                        fail: function() {
+                        fail: function () {
                             uni.showToast({
                                 title: '请开启位置权限',
                                 icon: 'none',
@@ -294,7 +283,7 @@ export default {
             getTheme: 'getTheme',
         }),
         ...mapState({
-            platform: function(state) {
+            platform: function (state) {
                 return state.gConfig.systemInfo.platform;
             }
         })
@@ -326,41 +315,45 @@ export default {
 </script>
 
 <style scoped lang="scss">
-
 .head-nav-list {
     position: fixed;
     top: 0;
     left: 0;
     background-color: #fff;
     z-index: 1500;
+
     .app-search {
-        width: #{108rpx};
-        height: #{92rpx};
+        width: 108rpx;
+        height: 92rpx;
         flex-shrink: 0;
+
         .app-icon {
-            width: #{60rpx};
-            height: #{60rpx};
+            width: 60rpx;
+            height: 60rpx;
             background-image: url("../image/big-sarch.png");
             background-size: 100% 100%;
             background-repeat: no-repeat;
         }
     }
+
     .app-line {
-        width: #{1rpx};
-        height: #{40rpx};
+        width: 1rpx;
+        height: 40rpx;
         background-color: #e2e2e2;
         flex-shrink: 0;
     }
 }
+
 .goods-list {
     flex-wrap: wrap;
-    padding: 0 #{24rpx};
+    padding: 0 24rpx;
 }
+
 .product-list {
-    margin-top: #{100rpx};
+    margin-top: 100rpx;
 }
 
 .no-goods {
-    margin-top: #{150rpx};
+    margin-top: 150rpx;
 }
 </style>

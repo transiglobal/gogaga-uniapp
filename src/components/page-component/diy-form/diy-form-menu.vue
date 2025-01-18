@@ -6,8 +6,9 @@
         </view>
         <view :style="[inputStyle]" class="dir-left-nowrap">
             <view v-if="data.type === 'date'" class="menu-basic date dir-left-nowrap cross-center box-grow-1">
-                <view class="_diy-form-label box-grow-0" :style="{ color: data.title_color }" v-if="data.list_style == 3"
-                    :class="{ required: data.is_required }" style="padding: 0;margin-right:16rpx;margin-bottom: 0">
+                <view class="_diy-form-label box-grow-0" :style="{ color: data.title_color }"
+                    v-if="data.list_style == 3" :class="{ required: data.is_required }"
+                    style="padding: 0;margin-right:16rpx;margin-bottom: 0">
                     {{ calcTextWidth(data.title) }}
                 </view>
                 <picker class="box-grow-1" v-if="data.type_data.date.is_alone == 1" :mode="data.type"
@@ -605,10 +606,10 @@ export default {
 
 <style scoped lang="scss">
 ._diy-form-label {
-    padding-left: #{20rpx};
-    font-size: #{30rpx};
+    padding-left: 20rpx;
+    font-size: 30rpx;
     white-space: nowrap;
-    margin-bottom: #{18rpx};
+    margin-bottom: 18rpx;
 }
 
 ._diy-form-label.required:after {
@@ -623,7 +624,7 @@ export default {
     }
 
     .menu-basic.date .m-select {
-        height: #{84rpx};
+        height: 84rpx;
     }
 
     .menu-basic.date {

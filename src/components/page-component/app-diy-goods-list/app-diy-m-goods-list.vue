@@ -1,53 +1,45 @@
 <template>
-    <view class="app-diy-m-goods-list" :style="{backgroundColor: backgroundColor, padding: `${cPaddingTop}rpx 0`}">
-        <view class="m-diy-list__box dir-top-nowrap" :style="{padding: `0 ${cPaddingLr}rpx`}">
+    <view class="app-diy-m-goods-list" :style="{ backgroundColor: backgroundColor, padding: `${cPaddingTop}rpx 0` }">
+        <view class="m-diy-list__box dir-top-nowrap" :style="{ padding: `0 ${cPaddingLr}rpx` }">
             <view class="m-label box-grow-0 dir-left-nowrap cross-center main-between"
-                  :style="{borderRadius: `${cBorderTop}px ${cBorderTop}px 0 0`,background: 'linear-gradient(to right, ' + mBgColor +', '+ ( mBgType === 'gradient' ?  mBgGradientColor:  mBgColor) + ')'}">
+                :style="{ borderRadius: `${cBorderTop}px ${cBorderTop}px 0 0`, background: 'linear-gradient(to right, ' + mBgColor + ', ' + (mBgType === 'gradient' ? mBgGradientColor : mBgColor) + ')' }">
                 <view class="box-grow-0 dir-left-nowrap cross-center">
-                    <view class="title" :style="{color: mColor}">{{ mTitle }}</view>
+                    <view class="title" :style="{ color: mColor }">{{ mTitle }}</view>
                     <template v-if="tempData.open_date || after_title">
                         <view class="desc">{{ timer_text }}</view>
-                        <view :style="{color: mTitleSecondColor}" v-if="after_title" class="desc">{{ after_title }}</view>
+                        <view :style="{ color: mTitleSecondColor }" v-if="after_title" class="desc">{{ after_title }}
+                        </view>
                         <view v-if="timer" class="time dir-left-nowrap cross-center">
                             <view class="box main-center cross-center"
-                                  :style="{color: mTimeColor,backgroundColor:mTimeBgColor}">{{ timer.hour }}
+                                :style="{ color: mTimeColor, backgroundColor: mTimeBgColor }">{{ timer.hour }}
                             </view>
-                            <view :style="{color: mTitleSecondColor}" class="colon main-center cross-center">:</view>
+                            <view :style="{ color: mTitleSecondColor }" class="colon main-center cross-center">:</view>
                             <view class="box main-center cross-center"
-                                  :style="{color: mTimeColor,backgroundColor:mTimeBgColor}">{{ timer.min }}
+                                :style="{ color: mTimeColor, backgroundColor: mTimeBgColor }">{{ timer.min }}
                             </view>
-                            <view :style="{color: mTitleSecondColor}" class="colon main-center cross-center">:</view>
+                            <view :style="{ color: mTitleSecondColor }" class="colon main-center cross-center">:</view>
                             <view class="box main-center cross-center"
-                                  :style="{color: mTimeColor,backgroundColor:mTimeBgColor}">{{ timer.sec }}
+                                :style="{ color: mTimeColor, backgroundColor: mTimeBgColor }">{{ timer.sec }}
                             </view>
                         </view>
                     </template>
                 </view>
-                <view :style="{color: mTitleSecondColor}" class="m-label-right box-grow-0 dir-left-nowrap cross-center" @click="jumpMore">
+                <view :style="{ color: mTitleSecondColor }" class="m-label-right box-grow-0 dir-left-nowrap cross-center"
+                    @click="jumpMore">
                     <view>更多</view>
                     <i class="iconfont icon-right">&#xe7eb;</i>
                 </view>
             </view>
-            <view class="m-goods" :style="{backgroundColor:mGoodsBgColor,borderRadius: `0 0 ${cBorderBottom}px ${cBorderBottom}px`,}">
+            <view class="m-goods"
+                :style="{ backgroundColor: mGoodsBgColor, borderRadius: `0 0 ${cBorderBottom}px ${cBorderBottom}px`, }">
                 <scroll-view v-if="tempData.list && tempData.list.length" scroll-x>
-                    <view class="dir-left-nowrap" id="swipe-left-right">    
-                        <app-goods
-                          v-for="(goods,idx) in tempData.list" :key="goods.id"
-                          :theme="theme"
-                          :index="idx"
-                          :no_extra="true"
-                          :goods="goods"
-                          :listStyle="0"
-                          :showGoodsName="showGoodsName"
-                          :showGoodsTag="showGoodsTag"
-                          :goodsTagPicUrl="goodsTagPicUrl"
-                          :showProgressBar="showProgressBar"
-                          :isUnderLinePrice="isUnderLinePrice"
-                          :showGoodsPrice="showGoodsPrice"
-                          :scrollWidth="304"
-                          :c_border_top="16"
-                          :c_border_bottom="16"
-                        ></app-goods>
+                    <view class="dir-left-nowrap" id="swipe-left-right">
+                        <app-goods v-for="(goods, idx) in tempData.list" :key="goods.id" :theme="theme" :index="idx"
+                            :no_extra="true" :goods="goods" :listStyle="0" :showGoodsName="showGoodsName"
+                            :showGoodsTag="showGoodsTag" :goodsTagPicUrl="goodsTagPicUrl"
+                            :showProgressBar="showProgressBar" :isUnderLinePrice="isUnderLinePrice"
+                            :showGoodsPrice="showGoodsPrice" :scrollWidth="304" :c_border_top="16"
+                            :c_border_bottom="16"></app-goods>
                     </view>
                 </scroll-view>
                 <view v-else class="empty cross-center dir-left-wrap">
@@ -60,7 +52,7 @@
 </template>
 
 <script>
-import {mapGetters, mapState} from "vuex";
+import { mapGetters, mapState } from "vuex";
 import appPrice from "../../page-component/goods/app-price.vue";
 import appGoods from "../../basic-component/app-goods/app-goods.vue";
 import appGoodsTimer from "./app-goods-timer.vue";
@@ -75,11 +67,11 @@ export default {
         appGoods
     },
     props: {
-        cBorderBottom: [Number,String],
-        cBorderTop: [Number,String],
-        cPaddingLr: [Number,String],
-        cPaddingTop: [Number,String],
-        cPaddingBottom: [Number,String],
+        cBorderBottom: [Number, String],
+        cBorderTop: [Number, String],
+        cPaddingLr: [Number, String],
+        cPaddingTop: [Number, String],
+        cPaddingBottom: [Number, String],
         list: {
             type: Array,
             default() {
@@ -333,46 +325,48 @@ export default {
     padding: 20px 0;
 
     .m-diy-list__box {
-        padding: 0 #{20rpx};
+        padding: 0 20rpx;
 
     }
 
     .m-label {
         width: 100%;
-        height: #{80rpx};
-        padding: 0 #{24rpx};
-        border-radius: #{16rpx} #{16rpx} 0 0;
+        height: 80rpx;
+        padding: 0 24rpx;
+        border-radius: 16rpx 16rpx 0 0;
 
         .title {
-            font-size: #{28rpx};
+            font-size: 28rpx;
         }
 
         .desc {
             color: #ffffff;
-            font-size: #{24rpx};
-            margin-left: #{20rpx};
+            font-size: 24rpx;
+            margin-left: 20rpx;
         }
 
         .time {
-            margin-left: #{12rpx};
+            margin-left: 12rpx;
             height: 40rpx;
+
             .colon {
                 color: #ffffff;
-                width: #{22rpx};
+                width: 22rpx;
             }
 
             .box {
                 font-size: 28rpx;
-                height: #{40rpx};
-                padding: 0 #{4rpx};
-                border-radius: #{4rpx};
+                height: 40rpx;
+                padding: 0 4rpx;
+                border-radius: 4rpx;
                 background: #FFFFFF;
             }
         }
 
         .m-label-right {
-            font-size: #{26rpx};
+            font-size: 26rpx;
             color: #FFFFFF;
+
             .icon-right {
                 font-size: 20rpx;
                 margin-left: 10rpx;
@@ -381,10 +375,10 @@ export default {
     }
 
     .m-goods {
-        padding: #{20rpx} #{24rpx};
+        padding: 20rpx 24rpx;
         width: 100%;
         overflow-x: hidden;
-        border-radius: 0 0 #{16rpx} #{16rpx};
+        border-radius: 0 0 16rpx 16rpx;
 
         scroll-view {
             white-space: nowrap;
@@ -392,46 +386,51 @@ export default {
 
         .empty {
             background: #FFFFFF;
-            padding: 0 #{56rpx};
-            border-radius: #{16rpx};
-            height: #{180rpx};
-            margin-right: #{20rpx};
+            padding: 0 56rpx;
+            border-radius: 16rpx;
+            height: 180rpx;
+            margin-right: 20rpx;
 
             .empty-bg {
                 background-image: url("../../../static/image/icon/empty.png");
                 background-repeat: no-repeat;
                 background-size: 100% 100%;
-                height: #{100rpx};
-                width: #{100rpx}
+                height: 100rpx;
+                width: 100rpx
             }
 
             .empty-text {
-                margin-left: #{54rpx};
-                font-size: #{28rpx};
+                margin-left: 54rpx;
+                font-size: 28rpx;
                 color: #353535;
             }
         }
     }
 }
+
 // #ifdef MP-BAIDU
 #swipe-left-right {
     width: 750upx;
-    height :100%;
+    height: 100%;
 }
+
 // #endif
 //#ifdef MP-BAIDU || MP-TOUTIAO
 @font-face {
-  font-family: 'iconfont';  /* Project id 1819490 */
-  src: url('https://at.alicdn.com/t/font_1819490_uvhnc7hoy3.woff2?t=1628318185237') format('woff2'),
-       url('https://at.alicdn.com/t/font_1819490_uvhnc7hoy3.woff?t=1628318185237') format('woff'),
-       url('https://at.alicdn.com/t/font_1819490_uvhnc7hoy3.ttf?t=1628318185237') format('truetype');
+    font-family: 'iconfont';
+    /* Project id 1819490 */
+    src: url('https://at.alicdn.com/t/font_1819490_uvhnc7hoy3.woff2?t=1628318185237') format('woff2'),
+        url('https://at.alicdn.com/t/font_1819490_uvhnc7hoy3.woff?t=1628318185237') format('woff'),
+        url('https://at.alicdn.com/t/font_1819490_uvhnc7hoy3.ttf?t=1628318185237') format('truetype');
 }
-.iconfont{
-    font-family:"iconfont" !important;
-    font-size:12px;font-style:normal;
+
+.iconfont {
+    font-family: "iconfont" !important;
+    font-size: 12px;
+    font-style: normal;
     -webkit-font-smoothing: antialiased;
     -webkit-text-stroke-width: 0.2px;
     -moz-osx-font-smoothing: grayscale;
 }
-// #endif
-</style>
+
+// #endif</style>

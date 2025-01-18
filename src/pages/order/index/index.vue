@@ -622,22 +622,22 @@ export default {
     top: 0;
     left: 0;
     right: 0;
-    height: #{88rpx};
-    line-height: #{88rpx};
+    height: 88rpx;
+    line-height: 88rpx;
     width: 100%;
     background-color: #efeff4;
-    padding: #{12rpx} #{24rpx};
+    padding: 12rpx 24rpx;
     // #ifdef H5
-    padding-left: #{100rpx};
+    padding-left: 100rpx;
 
     // #endif
     .search {
-        height: #{64rpx};
-        line-height: #{64rpx};
-        border-radius: #{32rpx};
+        height: 64rpx;
+        line-height: 64rpx;
+        border-radius: 32rpx;
         background-color: #fff;
         color: #b2b2b2;
-        font-size:#{26rpx};
+        font-size: 26rpx;
 
         &.be-search {
             color: #353535;
@@ -649,13 +649,13 @@ export default {
         }
 
         .icon-search {
-            height: #{24rpx};
-            width: #{24rpx};
-            margin-top: #{20rpx};
+            height: 24rpx;
+            width: 24rpx;
+            margin-top: 20rpx;
 
             &+text {
                 color: #b2b2b2;
-                margin:0 #{8rpx};
+                margin: 0 8rpx;
             }
         }
     }
@@ -663,7 +663,7 @@ export default {
 
 .search-placeholder {
     width: 100%;
-    height: #{88rpx};
+    height: 88rpx;
 }
 
 .order-box {
@@ -773,7 +773,7 @@ export default {
             width: 50rpx;
             height: 50rpx;
             margin: 15rpx;
-            padding: #{7rpx}
+            padding: 7rpx
         }
     }
 

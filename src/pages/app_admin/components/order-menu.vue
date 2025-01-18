@@ -50,10 +50,12 @@
             <view v-if="status == 1 && !hiddenRemark && !otherButton" @click.stop="makeRemark(item)" class="handle-btn">
                 备注</view>
             <view @click.stop="toSend(item)" v-if="sendButton" class="handle-btn other"><text class="weekly-info"
-                    v-if="item.sign == 'weekly_buy' && item.plugin_data && item.plugin_data.extra && item.plugin_data.extra.weekly_buy">第{{ item.plugin_data.extra.weekly_buy.now_express.week_number }}期</text>发货
+                    v-if="item.sign == 'weekly_buy' && item.plugin_data && item.plugin_data.extra && item.plugin_data.extra.weekly_buy">第{{
+                        item.plugin_data.extra.weekly_buy.now_express.week_number }}期</text>发货
             </view>
             <view @click.stop="toClerk(item)" v-if="clerkButton" class="handle-btn other"><text class="weekly-info"
-                    v-if="item.sign == 'weekly_buy' && item.plugin_data && item.plugin_data.extra && item.plugin_data.extra.weekly_buy">第{{ item.plugin_data.extra.weekly_buy.now_express.week_number }}期</text>核销
+                    v-if="item.sign == 'weekly_buy' && item.plugin_data && item.plugin_data.extra && item.plugin_data.extra.weekly_buy">第{{
+                        item.plugin_data.extra.weekly_buy.now_express.week_number }}期</text>核销
             </view>
             <view v-if="item.customization_status == 1" class="handle-btn" @click="jumpForm">
                 {{ item.btn_name }}
@@ -244,7 +246,7 @@
                         v-if="(status == 2 && detail.refund_data.cause) || (status == 1 && detail.cancel_data.cause)">
                         <view class="reason-title">{{ detail.type == 2 && status == 2 ? '换货原因' : '退款原因' }}</view>
                         <view class="reason-content">{{ status == 1 ? detail.cancel_data.cause :
-                            detail.refund_data.cause}}</view>
+                            detail.refund_data.cause }}</view>
                     </template>
                     <template v-if="detail.type != 2">
                         <view class="reason-title">退款金额</view>
@@ -254,7 +256,7 @@
                     <template v-if="(status == 2 && detail.remark) || detail.cancel_data.remark">
                         <view class="reason-title">备注信息</view>
                         <view class="reason-content" :class="{ 'two-line': !showRemark }">{{ status == 1 ?
-                            detail.cancel_data.remark : detail.remark}}</view>
+                            detail.cancel_data.remark : detail.remark }}</view>
                         <view
                             v-if="(status == 2 && detail.remark && detail.remark.length > 40) || (detail.cancel_data && detail.cancel_data.remark && detail.cancel_data.remark.length > 40)"
                             class="main-center cross-center show-remark">
@@ -265,7 +267,8 @@
                     </template>
                     <template v-if="(status == 2 && detail.mobile) || detail.cancel_data.mobile">
                         <view class="reason-title">联系方式</view>
-                        <view class="reason-content">{{ status == 1 ? detail.cancel_data.mobile : detail.mobile }}</view>
+                        <view class="reason-content">{{ status == 1 ? detail.cancel_data.mobile : detail.mobile }}
+                        </view>
                     </template>
                     <view v-if="detail.pic_list && detail.pic_list.length > 0" class="reason-title">图片</view>
                     <view class="dir-left-wrap reason-img" v-if="detail.pic_list && detail.pic_list.length > 0">
@@ -1166,14 +1169,14 @@ export default {
             }
 
             .arrow {
-                border-bottom: #{24rpx} solid #fff;
+                border-bottom: 24rpx solid #fff;
                 margin-left: 0;
                 top: #{-22rpx};
                 position: absolute;
                 width: 0;
                 height: 0;
-                border-left: #{18rpx} solid transparent;
-                border-right: #{18rpx} solid transparent;
+                border-left: 18rpx solid transparent;
+                border-right: 18rpx solid transparent;
                 filter: drop-shadow(0 -4rpx 4rpx rgba(0, 0, 0, .2));
             }
 
@@ -1192,19 +1195,19 @@ export default {
 }
 
 .handle-btn {
-    height: #{48rpx};
+    height: 48rpx;
     display: flex;
     align-items: center;
-    padding: 0 #{16rpx};
-    border-radius: #{24rpx};
-    border: #{2rpx} solid #bbb;
+    padding: 0 16rpx;
+    border-radius: 24rpx;
+    border: 2rpx solid #bbb;
     color: #353535;
-    font-size: #{24rpx};
-    margin-left: #{16rpx};
+    font-size: 24rpx;
+    margin-left: 16rpx;
     white-space: nowrap;
 
     &.other {
-        border: #{2rpx} solid #446dfd;
+        border: 2rpx solid #446dfd;
         color: #446dfd;
     }
 }
@@ -1219,8 +1222,8 @@ export default {
     z-index: 100;
 
     .dialog {
-        width: #{620rpx};
-        border-radius: #{16rpx};
+        width: 620rpx;
+        border-radius: 16rpx;
         margin: 0 auto;
         background-color: #fff;
         z-index: 20;
@@ -1230,172 +1233,172 @@ export default {
         }
 
         .dialog-title {
-            font-size: #{32rpx};
+            font-size: 32rpx;
             color: #353535;
-            width: #{620rpx};
-            margin: #{32rpx} auto #{40rpx};
+            width: 620rpx;
+            margin: 32rpx auto 40rpx;
             text-align: center;
         }
 
         .cancel-tip {
-            font-size: #{32rpx};
+            font-size: 32rpx;
             color: #353535;
-            margin: #{74rpx} auto #{60rpx};
+            margin: 74rpx auto 60rpx;
 
             &.dialog-refund-tip {
-                padding: 0 #{60rpx};
+                padding: 0 60rpx;
                 text-align: center;
             }
         }
 
         .refund-pay {
-            font-size: #{36rpx};
+            font-size: 36rpx;
             color: #353535;
             font-weight: bold;
         }
 
         .refund-tip {
-            font-size: #{32rpx};
+            font-size: 32rpx;
             color: #353535;
-            margin: #{4rpx} 0 #{45rpx};
+            margin: 4rpx 0 45rpx;
         }
 
         .total-money {
-            margin-left: #{56rpx};
+            margin-left: 56rpx;
         }
 
         .textarea {
-            height: #{252rpx};
-            width: #{492rpx};
-            padding: #{24rpx} #{32rpx};
-            font-size: #{28rpx};
-            border-radius: #{16rpx};
-            border: #{2rpx} solid #e2e2e2;
+            height: 252rpx;
+            width: 492rpx;
+            padding: 24rpx 32rpx;
+            font-size: 28rpx;
+            border-radius: 16rpx;
+            border: 2rpx solid #e2e2e2;
             text-align: left;
-            margin: #{32rpx} auto;
+            margin: 32rpx auto;
         }
 
         .remark-input {
-            padding: 0 #{32rpx};
-            height: #{80rpx};
-            margin-bottom: #{32rpx};
+            padding: 0 32rpx;
+            height: 80rpx;
+            margin-bottom: 32rpx;
             color: #353535;
 
             input {
-                border-radius: #{16rpx};
+                border-radius: 16rpx;
                 background-color: #F7F7F7;
-                height: #{80rpx};
-                line-height: #{80rpx};
-                padding: 0 #{24rpx};
+                height: 80rpx;
+                line-height: 80rpx;
+                padding: 0 24rpx;
             }
         }
 
         .change-price-item {
             position: relative;
-            height: #{64rpx};
-            line-height: #{64rpx};
+            height: 64rpx;
+            line-height: 64rpx;
             color: #353535;
-            font-size: #{28rpx};
-            margin-bottom: #{26rpx};
+            font-size: 28rpx;
+            margin-bottom: 26rpx;
 
             &:first-of-type {
-                margin-bottom: #{32rpx};
+                margin-bottom: 32rpx;
             }
 
             &:last-of-type {
-                margin: #{24rpx} 0 #{34rpx};
+                margin: 24rpx 0 34rpx;
             }
         }
 
         .label {
-            height: #{64rpx};
-            line-height: #{64rpx};
+            height: 64rpx;
+            line-height: 64rpx;
             text-align: right;
-            width: #{178rpx};
+            width: 178rpx;
         }
 
         .price-input {
-            width: #{298rpx};
-            height: #{64rpx};
-            margin-left: #{24rpx};
-            border-radius: #{32rpx};
-            padding-left: #{62rpx};
+            width: 298rpx;
+            height: 64rpx;
+            margin-left: 24rpx;
+            border-radius: 32rpx;
+            padding-left: 62rpx;
             background-color: #f7f7f7;
         }
 
         .money {
             position: absolute;
-            left: #{234rpx};
+            left: 234rpx;
         }
 
         .reason {
-            padding-left: #{32rpx};
+            padding-left: 32rpx;
             max-height: 600rpx;
             overflow: scroll;
             margin-bottom: 40rpx;
 
             &+textarea {
-                height: #{186rpx};
-                width: #{556rpx};
+                height: 186rpx;
+                width: 556rpx;
             }
         }
 
         .reason-title {
-            font-size: #{28rpx};
+            font-size: 28rpx;
             color: #999;
-            margin-bottom: #{14rpx};
+            margin-bottom: 14rpx;
         }
 
         .reason-content {
-            font-size: #{28rpx};
+            font-size: 28rpx;
             color: #353535;
-            width: #{556rpx};
-            margin-bottom: #{20rpx};
+            width: 556rpx;
+            margin-bottom: 20rpx;
             word-break: break-all;
 
             &.two-line {
                 overflow: hidden;
                 //#ifdef MP-ALIPAY
-                height: #{64rpx};
+                height: 64rpx;
                 //#endif
                 // #ifndef MP-ALIPAY
-                height: #{76rpx};
+                height: 76rpx;
                 // #endif
-                margin-bottom: #{10rpx};
+                margin-bottom: 10rpx;
             }
         }
 
         .reason-img {
-            margin-bottom: #{14rpx};
+            margin-bottom: 14rpx;
 
             image {
-                height: #{180rpx};
-                width: #{180rpx};
-                margin: 0 #{8rpx} #{8rpx} 0;
+                height: 180rpx;
+                width: 180rpx;
+                margin: 0 8rpx 8rpx 0;
             }
         }
 
         .add-list {
-            margin-top: #{50rpx};
-            max-height: #{388rpx};
+            margin-top: 50rpx;
+            max-height: 388rpx;
             overflow: auto;
-            padding: 0 #{36rpx};
+            padding: 0 36rpx;
         }
 
         .add-item {
-            padding: #{32rpx} 0;
-            margin-left: #{64rpx};
+            padding: 32rpx 0;
+            margin-left: 64rpx;
             position: relative;
-            font-size: #{28rpx};
+            font-size: 28rpx;
             color: #353535;
-            border-bottom: #{1rpx} solid #e2e2e2;
+            border-bottom: 1rpx solid #e2e2e2;
 
             &.delivery-item {
-                padding-left: #{64rpx};
+                padding-left: 64rpx;
                 margin-left: 0;
 
                 .add-name {
-                    width: #{400rpx};
+                    width: 400rpx;
                 }
             }
 
@@ -1404,8 +1407,8 @@ export default {
             }
 
             image {
-                height: #{36rpx};
-                width: #{36rpx};
+                height: 36rpx;
+                width: 36rpx;
                 position: absolute;
                 left: #{-66rpx};
                 top: 50%;
@@ -1420,7 +1423,7 @@ export default {
             }
 
             .add-name {
-                width: #{220rpx};
+                width: 220rpx;
                 overflow: hidden;
                 text-overflow: ellipsis;
                 white-space: nowrap;
@@ -1438,51 +1441,51 @@ export default {
 
         .show-remark {
             color: #999;
-            margin-bottom: #{12rpx};
-            font-size: #{24rpx};
+            margin-bottom: 12rpx;
+            font-size: 24rpx;
 
             image {
-                width: #{22rpx};
-                height: #{12rpx};
-                margin-left: #{16rpx};
+                width: 22rpx;
+                height: 12rpx;
+                margin-left: 16rpx;
                 display: block;
             }
         }
 
         .refund-price {
-            width: #{160rpx};
-            border: #{2rpx} solid #e2e2e2;
-            border-radius: #{5rpx};
-            font-size: #{32rpx};
-            padding: 0 #{5rpx};
+            width: 160rpx;
+            border: 2rpx solid #e2e2e2;
+            border-radius: 5rpx;
+            font-size: 32rpx;
+            padding: 0 5rpx;
         }
 
         .btn-area {
-            height: #{88rpx};
+            height: 88rpx;
             position: relative;
-            border-top: #{2rpx} solid #e2e2e2;
+            border-top: 2rpx solid #e2e2e2;
 
             &.other-btn-area {
-                margin-top: #{10rpx};
+                margin-top: 10rpx;
             }
 
             .line {
-                height: #{32rpx};
-                width: #{1rpx};
+                height: 32rpx;
+                width: 1rpx;
                 background-color: #e2e2e2;
                 position: absolute;
-                top: #{28rpx};
+                top: 28rpx;
                 left: 0;
                 right: 0;
                 margin: 0 auto;
             }
 
             .submit-btn {
-                height: #{88rpx};
-                line-height: #{88rpx};
-                font-size: #{32rpx};
+                height: 88rpx;
+                line-height: 88rpx;
+                font-size: 32rpx;
                 color: #666;
-                width: #{310rpx};
+                width: 310rpx;
                 text-align: center;
 
                 &.be-submit {

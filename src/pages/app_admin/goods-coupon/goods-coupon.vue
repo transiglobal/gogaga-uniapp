@@ -1,19 +1,19 @@
 <template>
     <view style="position: absolute;width: 100%;height: 100%;top: 0;left: 0;background-color: #fff">
         <app-layout>
-            <view class="title">{{list.length > 0 ? '已添加优惠券' : '未添加优惠券'}}</view>
+            <view class="title">{{ list.length > 0 ? '已添加优惠券' : '未添加优惠券' }}</view>
             <view class="coupon-list">
-                <view class='main-between coupon-item' v-for="(item,index) in list" :key="item.id">
+                <view class='main-between coupon-item' v-for="(item, index) in list" :key="item.id">
                     <view class='coupon-info dir-left-nowrap' style="width: 80%">
                         <view @click="close(index)" class="coupon-img">
                             <image src='./../image/low.png'></image>
                         </view>
-                        <view @click="add(index,item)" class="t-omit">{{item.name}}</view>
+                        <view @click="add(index, item)" class="t-omit">{{ item.name }}</view>
                     </view>
-                    <view>{{item.num}}</view>
+                    <view>{{ item.num }}</view>
                 </view>
             </view>
-            <view :class="['add main-between', `${iphone_x? 'iphone_x':''}`]">
+            <view :class="['add main-between', `${iphone_x ? 'iphone_x' : ''}`]">
                 <view class="add-btn" @click="add">添加优惠券</view>
                 <view class="save-btn" @click="save">保存</view>
             </view>
@@ -24,7 +24,7 @@
                         <view class='label'>选择优惠券</view>
                         <view @click='showDialog' class='cat-info dir-right-nowrap cross-center'>
                             <image class="to-more" src='/static/image/icon/arrow-right.png'></image>
-                            <text class="t-omit" v-if="beCoupon && beCoupon.id > 0">{{beCoupon.name}}</text>
+                            <text class="t-omit" v-if="beCoupon && beCoupon.id > 0">{{ beCoupon.name }}</text>
                             <text v-else>未选择</text>
                         </view>
                     </view>
@@ -39,7 +39,7 @@
                     </view>
                 </view>
             </view>
-            <view :class="['dialog', `${iphone_x?'iphone_x':''}`]" v-if="dialog">
+            <view :class="['dialog', `${iphone_x ? 'iphone_x' : ''}`]" v-if="dialog">
                 <view class="picker-list">
                     <view class="main-between picker-header">
                         <view @click="toggle">取消</view>
@@ -47,14 +47,12 @@
                     </view>
                     <picker-view class="picker" :value="[newIndex]" @change="bindChange">
                         <picker-view-column>
-                            <view
-                                v-for="(item,idx) in coupon" :key="item.id"
-                                :class="[`picker-item`,{
-                                    'sure-color': newIndex == idx,
-                                    'couponinal-color': newIndex == idx + 1 || newIndex == idx - 1,
-                                    'even-color': newIndex == idx + 2 || newIndex == idx - 2,
-                                }]">
-                                {{item.name}}
+                            <view v-for="(item, idx) in coupon" :key="item.id" :class="[`picker-item`, {
+                                'sure-color': newIndex == idx,
+                                'couponinal-color': newIndex == idx + 1 || newIndex == idx - 1,
+                                'even-color': newIndex == idx + 2 || newIndex == idx - 2,
+                            }]">
+                                {{ item.name }}
                             </view>
                         </picker-view-column>
                     </picker-view>
@@ -65,377 +63,383 @@
 </template>
 
 <script>
-    import { mapState } from "vuex";
+import { mapState } from "vuex";
 
-    export default {
-        data() {
-            return {
-                iphone_x: false,
-                coupon: [],
-                list: [],
-                modal: false,
-                page_loading: true,
-                to_add: false,
-                num: 1,
-                beCoupon: null,
-                index: -1,
-                dialog: false,
-                newIndex: 0,
+export default {
+    data() {
+        return {
+            iphone_x: false,
+            coupon: [],
+            list: [],
+            modal: false,
+            page_loading: true,
+            to_add: false,
+            num: 1,
+            beCoupon: null,
+            index: -1,
+            dialog: false,
+            newIndex: 0,
+        }
+    },
+    computed: {
+        ...mapState({
+            userInfo: state => state.user.info,
+            adminImg: state => state.mallConfig.__wxapp_img.app_admin
+        })
+    },
+    methods: {
+        showDialog() {
+            this.dialog = !this.dialog;
+        },
+        getCoupon() {
+            let that = this;
+            that.$request({
+                url: that.$api.app_admin.coupon,
+            }).then(response => {
+                that.$hideLoading();
+                if (response.code === 0) {
+                    that.cat = response.data.list;
+                } else {
+                    uni.showToast({
+                        title: response.msg,
+                        icon: 'none',
+                        duration: 1000
+                    });
+                }
+            }).catch(() => {
+                that.$hideLoading();
+            });
+        },
+        bindChange(e) {
+            this.newIndex = e.detail.value[0];
+        },
+        toggle(status) {
+            this.dialog = false;
+            if (status == 1) {
+                this.beCoupon = this.coupon[this.newIndex];
+                this.newIndex = 0;
             }
         },
-        computed: {
-            ...mapState({
-                userInfo: state => state.user.info,
-                adminImg: state => state.mallConfig.__wxapp_img.app_admin
-            })
+        close(index) {
+            this.list.splice(index, 1);
         },
-        methods: {
-            showDialog() {
-                this.dialog = !this.dialog;
-            },
-            getCoupon() {
-                let that = this;
-                that.$request({
-                    url: that.$api.app_admin.coupon,
-                }).then(response=>{
-                    that.$hideLoading();
-                    if(response.code === 0) {
-                        that.cat = response.data.list;
-                    }else {
-                        uni.showToast({
-                            title: response.msg,
-                            icon: 'none',
-                            duration: 1000
-                        });
-                    }
-                }).catch(() => {
-                    that.$hideLoading();
+        submit() {
+            if (+this.beCoupon.count > -1 && +this.num > +this.beCoupon.count) {
+                uni.showToast({
+                    title: '优惠券库存小于发放张数',
+                    icon: 'none',
+                    duration: 1000
                 });
-            },
-            bindChange(e) {
-                this.newIndex = e.detail.value[0];
-            },
-            toggle(status) {
-                this.dialog = false;
-                if (status == 1) {
-                    this.beCoupon = this.coupon[this.newIndex];
-                    this.newIndex = 0;
+                this.beCoupon.num = this.beCoupon.count
+            } else if (this.beCoupon != null) {
+                this.beCoupon.num = this.num;
+                if (this.index > -1) {
+                    this.list[this.index] = this.beCoupon;
+                } else {
+                    this.list.push(this.beCoupon);
                 }
-            },
-            close(index) {
-                this.list.splice(index, 1);
-            },
-            submit() {
-                if (+this.beCoupon.count > -1 && +this.num > +this.beCoupon.count) {
-                    uni.showToast({
-                        title: '优惠券库存小于发放张数',
-                        icon: 'none',
-                        duration: 1000
-                    });
-                    this.beCoupon.num = this.beCoupon.count
-                }else if (this.beCoupon != null) {
-                    this.beCoupon.num = this.num;
-                    if(this.index > -1) {
-                        this.list[this.index] = this.beCoupon;
-                    }else {
-                        this.list.push(this.beCoupon);
-                    }
-                    this.num = null;
-                    this.to_add = false;
-                }else {
-                    uni.showToast({
-                        title: '请选择优惠券',
-                        icon: 'none',
-                        duration: 1000
-                    });
-                }
-            },
-            save() {
-                this.$storage.setStorageSync('goods_coupon', this.list);
-                setTimeout(function() {
-                    uni.navigateBack();
-                }, 500);
-            },
-            cancel() {
+                this.num = null;
                 this.to_add = false;
-                this.beCoupon = null;
-            },
-            add(index,item) {
-                this.$request({
-                    url: this.$api.app_admin.coupon,
-                }).then(response => {
-                    this.$hideLoading();
-                    if(response.code === 0) {
-                        let coupon = response.data.list;
-                        this.num = 1;
-                        if (coupon.length > 0) {
-                            this.to_add = true;
-                            if(index > -1) {
-                                this.beCoupon = this.list[index];
-                                this.num = item.num;
-                                this.index = index;
-                                for(let i in coupon) {
-                                    if(coupon[i].id == this.beCoupon.id) {
-                                        this.newIndex = i;
-                                    }
+            } else {
+                uni.showToast({
+                    title: '请选择优惠券',
+                    icon: 'none',
+                    duration: 1000
+                });
+            }
+        },
+        save() {
+            this.$storage.setStorageSync('goods_coupon', this.list);
+            setTimeout(function () {
+                uni.navigateBack();
+            }, 500);
+        },
+        cancel() {
+            this.to_add = false;
+            this.beCoupon = null;
+        },
+        add(index, item) {
+            this.$request({
+                url: this.$api.app_admin.coupon,
+            }).then(response => {
+                this.$hideLoading();
+                if (response.code === 0) {
+                    let coupon = response.data.list;
+                    this.num = 1;
+                    if (coupon.length > 0) {
+                        this.to_add = true;
+                        if (index > -1) {
+                            this.beCoupon = this.list[index];
+                            this.num = item.num;
+                            this.index = index;
+                            for (let i in coupon) {
+                                if (coupon[i].id == this.beCoupon.id) {
+                                    this.newIndex = i;
                                 }
-                            }else {
-                                this.index = -1;
-                                this.newIndex = 0;
-                                this.beCoupon = null;
                             }
                         } else {
-                            uni.showToast({
-                                title: '暂无可添加优惠券',
-                                icon: 'none',
-                                duration: 1000
-                            });
+                            this.index = -1;
+                            this.newIndex = 0;
+                            this.beCoupon = null;
                         }
-                        this.coupon = coupon;
-                    }else {
+                    } else {
                         uni.showToast({
-                            title: response.msg,
+                            title: '暂无可添加优惠券',
                             icon: 'none',
                             duration: 1000
                         });
                     }
-                }).catch(() => {
-                    this.$hideLoading();
-                });
-            },
-        },
-
-        onLoad() { this.$commonLoad.onload();
-            let that = this;
-            that.$showLoading({
-                type: 'global',
-                text: '加载中...'
+                    this.coupon = coupon;
+                } else {
+                    uni.showToast({
+                        title: response.msg,
+                        icon: 'none',
+                        duration: 1000
+                    });
+                }
+            }).catch(() => {
+                this.$hideLoading();
             });
-            this.list = this.$storage.getStorageSync('goods_coupon') ? this.$storage.getStorageSync('goods_coupon') : [];
-            that.iphone_x = this.$utils.checkIphone();
-            that.getCoupon();
-        }
+        },
+    },
+
+    onLoad() {
+        this.$commonLoad.onload();
+        let that = this;
+        that.$showLoading({
+            type: 'global',
+            text: '加载中...'
+        });
+        this.list = this.$storage.getStorageSync('goods_coupon') ? this.$storage.getStorageSync('goods_coupon') : [];
+        that.iphone_x = this.$utils.checkIphone();
+        that.getCoupon();
     }
+}
 </script>
 
 <style scoped lang="scss">
-    .title {
-        font-size: #{32rpx};
-        color: #999999;
-        padding-top: #{36rpx};
-        background-color: #fff;
-        text-align: center;
-    }
+.title {
+    font-size: 32rpx;
+    color: #999999;
+    padding-top: 36rpx;
+    background-color: #fff;
+    text-align: center;
+}
 
-    .add.iphone_x {
-        height: #{170rpx};
-        padding-bottom: #{50rpx};
-    }
+.add.iphone_x {
+    height: 170rpx;
+    padding-bottom: 50rpx;
+}
 
-    .add {
-        height: #{120rpx};
-        padding: 0 #{24rpx};
-        margin: 0 auto;
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        border-top: #{2rpx} solid #e2e2e2;
+.add {
+    height: 120rpx;
+    padding: 0 24rpx;
+    margin: 0 auto;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    border-top: 2rpx solid #e2e2e2;
+    background-color: #fff;
+
+    .add-btn {
         background-color: #fff;
-        .add-btn {
-            background-color: #fff;
-            color: #446dfd;
-            border: #{2rpx} solid #446dfd;
+        color: #446dfd;
+        border: 2rpx solid #446dfd;
+    }
+}
+
+.add>view {
+    height: 80rpx;
+    width: 300rpx;
+    margin-top: 20rpx;
+    border-radius: 40rpx;
+    background-color: #446dfd;
+    color: #fff;
+    font-size: 28rpx;
+    text-align: center;
+    line-height: 80rpx;
+}
+
+.coupon-item {
+    height: 64rpx;
+    line-height: 40rpx;
+    padding-bottom: 24rpx;
+    font-size: 32rpx;
+    background-color: #fff;
+}
+
+.coupon-list {
+    background-color: #fff;
+    padding: 40rpx;
+    padding-bottom: 120rpx;
+    overflow: auto;
+}
+
+.coupon-info {
+    color: #353535;
+}
+
+.coupon-img {
+    height: 40rpx;
+    width: 40rpx;
+    margin-right: 20rpx;
+}
+
+.coupon-img image {
+    height: 40rpx;
+    width: 40rpx;
+}
+
+.cat-info {
+    width: 300rpx;
+    color: #666;
+    font-size: 28rpx;
+    padding-right: 8rpx;
+}
+
+.to-more {
+    height: 24rpx;
+    width: 12rpx;
+    margin-left: 10rpx;
+}
+
+.label {
+    width: 240rpx;
+    font-size: 28rpx;
+    color: #353535;
+    text-align: left;
+    padding-left: 8rpx;
+}
+
+.dialog {
+    position: fixed;
+    height: 100%;
+    width: 100%;
+    bottom: 0;
+    left: 0;
+    z-index: 9999;
+    background-color: rgba(0, 0, 0, .3);
+}
+
+.dialog.iphone_x .picker-list {
+    padding-bottom: 50rpx;
+}
+
+.picker {
+    width: 100%;
+    height: 440rpx;
+    color: #999999;
+}
+
+
+.dialog.iphone_x .picker {
+    height: 490rpx;
+}
+
+.picker-list {
+    background-color: #fff;
+    padding-top: 20rpx;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 9999;
+}
+
+.picker-header {
+    padding: 0 24rpx;
+    color: #446dfd;
+    font-size: 32rpx;
+}
+
+.dialog-title {
+    font-size: 32rpx;
+    color: #353535;
+    margin: 0 auto 30rpx;
+    text-align: center;
+}
+
+
+.dialog-content {
+    margin: 40% auto;
+    padding-top: 35rpx;
+    width: 620rpx;
+    border-radius: 16rpx;
+    background-color: #fff;
+
+    .choose-item {
+        margin: 0 40rpx;
+        height: 90rpx;
+        line-height: 90rpx;
+        border-bottom: 2rpx solid #e2e2e2;
+
+        input {
+            height: 90rpx;
+            line-height: 90rpx;
+            font-size: 28rpx;
+            color: #666;
         }
     }
+}
 
-    .add>view {
-        height: #{80rpx};
-        width: #{300rpx};
-        margin-top: #{20rpx};
-        border-radius: #{40rpx};
-        background-color: #446dfd;
-        color: #fff;
-        font-size: #{28rpx};
-        text-align: center;
-        line-height: #{80rpx};
-    }
+.submit-btn {
+    height: 88rpx;
+    line-height: 88rpx;
+    font-size: 32rpx;
+    color: #666;
+    width: 310rpx;
+    text-align: center;
+}
 
-    .coupon-item {
-        height: #{64rpx};
-        line-height: #{40rpx};
-        padding-bottom: #{24rpx};
-        font-size: #{32rpx};
-        background-color: #fff;
-    }
+.submit-btn.be-submit {
+    color: #446dfd;
+}
 
-    .coupon-list {
-        background-color: #fff;
-        padding: #{40rpx};
-        padding-bottom: #{120rpx};
-        overflow: auto;
-    }
+.btn-area {
+    height: 88rpx;
+    position: relative;
+    border-top: 2rpx solid #e2e2e2;
+    width: 100%;
+    margin-top: 30rpx;
+}
 
-    .coupon-info {
-        color: #353535;
-    }
+.btn-area .line {
+    height: 32rpx;
+    width: 1rpx;
+    background-color: #e2e2e2;
+    position: absolute;
+    top: 28rpx;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+}
 
-    .coupon-img {
-        height: #{40rpx};
-        width: #{40rpx};
-        margin-right: #{20rpx};
-    }
+.dialog {
+    position: fixed;
+    height: 100%;
+    width: 100%;
+    bottom: 0;
+    left: 0;
+    z-index: 9999;
+    background-color: rgba(0, 0, 0, .3);
+}
 
-    .coupon-img image {
-        height: #{40rpx};
-        width: #{40rpx};
-    }
+.picker-item {
+    line-height: 88rpx;
+    font-size: 32rpx;
+    padding-left: 24rpx;
+}
 
-    .cat-info {
-        width: #{300rpx};
-        color: #666;
-        font-size: #{28rpx};
-        padding-right: #{8rpx};
-    }
+.picker-item.sure-color {
+    color: #446dfd;
+}
 
-    .to-more {
-        height: #{24rpx};
-        width: #{12rpx};
-        margin-left: #{10rpx};
-    }
+.picker-item.couponinal-color {
+    color: #999999;
+}
 
-    .label {
-        width: #{240rpx};
-        font-size: #{28rpx};
-        color: #353535;
-        text-align: left;
-        padding-left: #{8rpx};
-    }
-
-    .dialog {
-        position: fixed;
-        height: 100%;
-        width: 100%;
-        bottom: 0;
-        left: 0;
-        z-index: 9999;
-        background-color: rgba(0, 0, 0, .3);
-    }
-
-    .dialog.iphone_x .picker-list{
-        padding-bottom: #{50rpx};
-    }
-
-    .picker {
-        width: 100%;
-        height: #{440rpx};
-        color:#999999;
-    }
-
-
-    .dialog.iphone_x .picker{
-        height:#{490rpx};
-    }
-
-    .picker-list {
-        background-color: #fff;
-        padding-top: #{20rpx};
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        width: 100%;
-        z-index: 9999;
-    }
-
-    .picker-header {
-        padding: 0 #{24rpx};
-        color: #446dfd;
-        font-size: #{32rpx};
-    }
-
-    .dialog-title {
-        font-size: #{32rpx};
-        color: #353535;
-        margin: 0 auto #{30rpx};
-        text-align: center;
-    }
-
-
-    .dialog-content {
-        margin: 40% auto;
-        padding-top: #{35rpx};
-        width: #{620rpx};
-        border-radius: #{16rpx};
-        background-color: #fff;
-        .choose-item {
-            margin: 0 #{40rpx};
-            height: #{90rpx};
-            line-height: #{90rpx};
-            border-bottom: #{2rpx} solid #e2e2e2;
-            input {
-                height: #{90rpx};
-                line-height: #{90rpx};
-                font-size: #{28rpx};
-                color: #666;
-            }
-        }
-    }
-
-    .submit-btn {
-        height: #{88rpx};
-        line-height: #{88rpx};
-        font-size: #{32rpx};
-        color: #666;
-        width: #{310rpx};
-        text-align: center;
-    }
-
-    .submit-btn.be-submit {
-        color: #446dfd;
-    }
-
-    .btn-area {
-        height: #{88rpx};
-        position: relative;
-        border-top: #{2rpx} solid #e2e2e2;
-        width: 100%;
-        margin-top: #{30rpx};
-    }
-
-    .btn-area .line {
-        height: #{32rpx};
-        width: #{1rpx};
-        background-color: #e2e2e2;
-        position: absolute;
-        top: #{28rpx};
-        left: 0;
-        right: 0;
-        margin: 0 auto;
-    }
-
-    .dialog {
-        position: fixed;
-        height: 100%;
-        width: 100%;
-        bottom: 0;
-        left: 0;
-        z-index: 9999;
-        background-color: rgba(0, 0, 0, .3);
-    }
-
-    .picker-item {
-        line-height: #{88rpx};
-        font-size: #{32rpx};
-        padding-left: #{24rpx};
-    }
-
-    .picker-item.sure-color {
-        color: #446dfd;
-    }
-    .picker-item.couponinal-color {
-        color: #999999;
-    }
-    .picker-item.even-color {
-        color: #cdcdcd;
-    }
+.picker-item.even-color {
+    color: #cdcdcd;
+}
 </style>

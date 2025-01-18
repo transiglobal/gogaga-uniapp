@@ -370,8 +370,8 @@ export default {
 }
 
 .scratch-canvas {
-    width: #{600rpx};
-    height: #{320rpx};
+    width: 600rpx;
+    height: 320rpx;
     position: absolute;
     left: 0;
     z-index: 1;
@@ -379,7 +379,7 @@ export default {
 
 .scratch {
     text-align: center;
-    padding-bottom: #{1rpx};
+    padding-bottom: 1rpx;
 
     .bg {
         position: absolute;
@@ -399,33 +399,33 @@ export default {
             background: #000000;
             text-align: center;
             background-color: rgba(0, 0, 0, 0.3);
-            line-height: #{48rpx};
-            width: #{92rpx};
-            border-radius: #{24rpx} 0 0 #{24rpx};
+            line-height: 48rpx;
+            width: 92rpx;
+            border-radius: 24rpx 0 0 24rpx;
             position: absolute;
             right: 0;
             z-index: 1;
-            top: #{40rpx};
+            top: 40rpx;
         }
 
         .s-h:nth-child(2) {
-            top: #{112rpx}
+            top: 112rpx
         }
     }
 
     .scratch-oppty {
-        line-height: #{56rpx};
-        font-size: #{28rpx};
-        padding-top: #{380rpx};
+        line-height: 56rpx;
+        font-size: 28rpx;
+        padding-top: 380rpx;
         position: relative;
 
         view {
             color: #ffffff;
-            padding: 0 #{30rpx};
+            padding: 0 30rpx;
             display: inline-block;
             background: rgba(0, 0, 0, 0.3);
             ;
-            border-radius: #{28rpx};
+            border-radius: 28rpx;
         }
 
         text {
@@ -435,21 +435,21 @@ export default {
 
     .container {
         position: relative;
-        margin-top: #{40rpx};
-        margin-bottom: #{48rpx};
-        height: #{360rpx};
+        margin-top: 40rpx;
+        margin-bottom: 48rpx;
+        height: 360rpx;
         width: 100%;
 
         .image-bg-a {
-            height: #{360rpx};
-            width: #{654rpx};
+            height: 360rpx;
+            width: 654rpx;
         }
 
         .image-bg-b {
-            height: #{320rpx};
-            width: #{600rpx};
+            height: 320rpx;
+            width: 600rpx;
             position: absolute;
-            top: #{20rpx};
+            top: 20rpx;
             left: 50%;
             -webkit-transform: translate(-50%, -50%);
             transform: translate(-50%, 0);
@@ -457,14 +457,14 @@ export default {
 
         .image-bg-c {
             position: absolute;
-            top: #{150rpx};
+            top: 150rpx;
             left: 50%;
             -webkit-transform: translate(-50%, -50%);
             transform: translate(-50%, 0);
-            line-height: #{80rpx};
+            line-height: 80rpx;
             background: #f05525;
-            border-radius: #{40rpx};
-            padding: 0 #{48rpx};
+            border-radius: 40rpx;
+            padding: 0 48rpx;
             color: #ffffff;
         }
     }
@@ -473,64 +473,64 @@ export default {
     .end {
         position: relative;
         color: #FFFFFF;
-        font-size: #{28rpx};
+        font-size: 28rpx;
 
         .left {
-            margin-right: #{160rpx};
+            margin-right: 160rpx;
         }
 
         .end-icon {
             background-repeat: no-repeat;
             background-size: 100% 100%;
-            margin: 0 #{16rpx};
+            margin: 0 16rpx;
         }
 
         .end-icon.home {
-            height: #{30rpx};
-            width: #{30rpx};
+            height: 30rpx;
+            width: 30rpx;
             background-image: url('../../../static/image/icon/icon-home-white.png');
         }
 
         .end-icon.price {
-            height: #{22rpx};
-            width: #{12rpx};
+            height: 22rpx;
+            width: 12rpx;
             background-image: url('../../../static/image/icon/arrow-right-white.png');
         }
     }
 
     .prize {
         position: relative;
-        height: #{186rpx};
-        width: #{654rpx};
+        height: 186rpx;
+        width: 654rpx;
         background: #420080;
         display: inline-block;
-        border-radius: #{16rpx};
+        border-radius: 16rpx;
         text-align: left;
-        padding-top: #{26rpx};
-        margin-top: #{48rpx};
+        padding-top: 26rpx;
+        margin-top: 48rpx;
 
         .line {
             height: #{1px};
-            width: #{120rpx};
+            width: 120rpx;
             background: #FFFFFF;
         }
 
         .text {
-            padding: 0 #{40rpx};
+            padding: 0 40rpx;
             color: #FFFFFF;
-            font-size: #{28rpx};
-            padding-bottom: #{12rpx};
+            font-size: 28rpx;
+            padding-bottom: 12rpx;
         }
 
         .scratch-swiper {
-            height: #{110rpx};
-            font-size: #{24rpx};
+            height: 110rpx;
+            font-size: 24rpx;
             color: #ffffff;
         }
 
         .scratch-item {
-            line-height: #{40rpx};
-            padding: 0 #{50rpx};
+            line-height: 40rpx;
+            padding: 0 50rpx;
             display: inline-block;
             white-space: nowrap;
             width: 100%;
@@ -541,12 +541,12 @@ export default {
 
     .integral-show {
         position: absolute;
-        top: #{20rpx};
+        top: 20rpx;
         left: 50%;
         -webkit-transform: translate(-50%, -50%);
         transform: translate(-50%, 0);
-        width: #{600rpx};
-        height: #{320rpx};
+        width: 600rpx;
+        height: 320rpx;
 
         .scratch-award {
             width: 100%;
@@ -556,11 +556,11 @@ export default {
 
             .award-name {
                 text {
-                    width: #{410rpx};
+                    width: 410rpx;
                     color: #f05525;
-                    font-size: #{36rpx};
-                    margin-bottom: #{40rpx};
-                    margin-top: #{88rpx};
+                    font-size: 36rpx;
+                    margin-bottom: 40rpx;
+                    margin-top: 88rpx;
                     overflow: hidden;
                     text-overflow: ellipsis;
                     display: -webkit-box;
@@ -577,11 +577,11 @@ export default {
 
 
         view {
-            width: #{400rpx};
-            line-height: #{80rpx};
+            width: 400rpx;
+            line-height: 80rpx;
             color: #ffffff;
-            margin-top: #{40rpx};
-            border-radius: #{40rpx};
+            margin-top: 40rpx;
+            border-radius: 40rpx;
         }
 
         .next {
@@ -637,7 +637,7 @@ export default {
         left: 0;
 
         .image-bg {
-            height: #{733rpx};
+            height: 733rpx;
             width: 100%;
             background-repeat: no-repeat;
             background-size: 100% 100%;
@@ -645,8 +645,8 @@ export default {
 
         .name {
             position: absolute;
-            top: #{540rpx};
-            font-size: #{32rpx};
+            top: 540rpx;
+            font-size: 32rpx;
             color: #f05525;
             left: 50%;
             right: 0;
@@ -655,7 +655,7 @@ export default {
             transform: translate(-50%, 0);
 
             view {
-                padding-bottom: #{10rpx};
+                padding-bottom: 10rpx;
             }
 
             text {
@@ -666,21 +666,21 @@ export default {
 
     .act-modal-end {
         position: absolute;
-        top: #{730rpx};
-        border-bottom: #{10rpx} solid #ffb947;
-        border-radius: 0 0 #{24rpx} #{24rpx};
-        border-left: #{10rpx} solid #ffb947;
-        border-right: #{10rpx} solid #ffb947;
-        width: #{490rpx};
+        top: 730rpx;
+        border-bottom: 10rpx solid #ffb947;
+        border-radius: 0 0 24rpx 24rpx;
+        border-left: 10rpx solid #ffb947;
+        border-right: 10rpx solid #ffb947;
+        width: 490rpx;
         background: #ffffff;
-        height: #{160rpx};
+        height: 160rpx;
         left: 0;
         right: 0;
         margin: 0 auto;
 
         .act-zh {
-            margin-top: #{24rpx};
-            font-size: #{24rpx};
+            margin-top: 24rpx;
+            font-size: 24rpx;
             color: #999999;
         }
     }

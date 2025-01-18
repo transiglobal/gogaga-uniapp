@@ -210,92 +210,92 @@ export default {
 
 .card-info {
     margin: 0 24rpx;
-    border-radius: #{15rpx};
+    border-radius: 15rpx;
     background-color: #fff;
     position: relative;
-    margin-top: #{70rpx};
+    margin-top: 70rpx;
     text-align: center;
-    padding: #{80rpx} #{24rpx} #{36rpx};
-    margin-bottom: #{20rpx};
+    padding: 80rpx 24rpx 36rpx;
+    margin-bottom: 20rpx;
 }
 
 .card-img {
-    height: #{88rpx};
-    width: #{88rpx};
+    height: 88rpx;
+    width: 88rpx;
     position: absolute;
     left: 0;
     right: 0;
     margin: 0 auto;
     top: #{-44rpx};
-    border-radius: #{44rpx};
+    border-radius: 44rpx;
 }
 
 .card-name {
-    font-size: #{46rpx};
+    font-size: 46rpx;
     max-width: 70%;
     color: #353535;
-    margin: 0 auto #{38rpx};
+    margin: 0 auto 38rpx;
 }
 
 .card-status {
-    width: #{160rpx};
-    height: #{60rpx};
+    width: 160rpx;
+    height: 60rpx;
     position: absolute;
-    bottom: #{30rpx};
+    bottom: 30rpx;
     left: 0;
     right: 0;
     margin: 0 auto;
-    line-height: #{60rpx};
+    line-height: 60rpx;
     font-size: 15px;
-    border-radius: #{30rpx};
+    border-radius: 30rpx;
     background-color: #FEEEEE;
     color: #FF4544;
 }
 
 .card-about {
-    padding: #{40rpx};
+    padding: 40rpx;
     width: 90%;
-    margin: 0 auto #{50rpx};
-    border-radius: #{15rpx};
+    margin: 0 auto 50rpx;
+    border-radius: 15rpx;
     background-color: #fff;
     font-size: 15px;
 }
 
 .about-title {
     color: #999999;
-    margin-bottom: #{40rpx};
+    margin-bottom: 40rpx;
 }
 
 .submit-btn {
-    width: #{702rpx};
-    height: #{88rpx};
+    width: 702rpx;
+    height: 88rpx;
     margin: 0 auto;
     padding: 0;
     text-align: center;
-    line-height: #{88rpx};
-    border-radius: #{44rpx};
+    line-height: 88rpx;
+    border-radius: 44rpx;
     background-color: #ff4544;
     color: #fff;
-    font-size: #{32rpx};
+    font-size: 32rpx;
 }
 
 .bottom {
     position: fixed;
     bottom: 0;
-    height: #{140rpx};
+    height: 140rpx;
     width: 100%;
-    padding: 0 #{24rpx};
-    border-top: #{1rpx} solid #e2e2e2;
+    padding: 0 24rpx;
+    border-top: 1rpx solid #e2e2e2;
     background: #ffffff;
 }
 
 .order-info {
-    width: #{702rpx};
-    margin: #{24rpx};
+    width: 702rpx;
+    margin: 24rpx;
     background-color: #fff;
-    border-radius: #{16rpx};
-    padding: #{28rpx} #{24rpx};
-    font-size: #{28rpx};
+    border-radius: 16rpx;
+    padding: 28rpx 24rpx;
+    font-size: 28rpx;
     color: #353535;
 }
 
@@ -309,14 +309,14 @@ export default {
 
 .card-other {
     text-align: left;
-    font-size: #{28rpx};
+    font-size: 28rpx;
     color: #353535;
-    border-top: #{1rpx} solid #e2e2e2;
+    border-top: 1rpx solid #e2e2e2;
 }
 
 .other-label {
     color: #999999;
-    margin: #{30rpx} 0 #{22rpx};
+    margin: 30rpx 0 22rpx;
 }
 
 .bg {
@@ -330,11 +330,11 @@ export default {
 }
 
 .dialog {
-    width: #{630rpx};
+    width: 630rpx;
     background-color: #fff;
-    padding-top: #{40rpx};
-    border-radius: #{16rpx};
-    font-size: #{32rpx};
+    padding-top: 40rpx;
+    border-radius: 16rpx;
+    font-size: 32rpx;
     color: #353535;
     text-align: center;
 
@@ -346,7 +346,7 @@ export default {
 }
 
 .dialog-content {
-    margin: #{40rpx};
+    margin: 40rpx;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -363,14 +363,14 @@ export default {
 
 .dialog-btn {
     color: #ff4544;
-    height: #{88rpx};
-    line-height: #{88rpx};
-    border-top: #{1rpx} solid #e2e2e2;
+    height: 88rpx;
+    line-height: 88rpx;
+    border-top: 1rpx solid #e2e2e2;
 }
 
 .line {
-    height: #{45rpx};
-    width:#{1rpx};
+    height: 45rpx;
+    width: 1rpx;
     background-color: #e2e2e2;
 }
 

@@ -22,7 +22,7 @@
                             class="price">{{ pluginData.exchange_list[pluginIndex].value }}{{ pluginData.price_name }}+
                         </view>
                         <view class='main-right price'>￥{{ pluginData.price_list ?
-                            pluginData.price_list[pluginIndex].value : goods.total_price}}</view>
+                            pluginData.price_list[pluginIndex].value : goods.total_price }}</view>
                     </view>
                 </view>
                 <view class="main-center cross-center form-g" @click.stop="toForm(goods)"
@@ -132,13 +132,13 @@ export default {
 
     .composition-price {
         text-align: right;
-        font-size: #{22rpx};
+        font-size: 22rpx;
         color: #999999;
 
         text {
-            font-size: #{28rpx};
+            font-size: 28rpx;
             color: #353535;
-            margin-left: #{8rpx};
+            margin-left: 8rpx;
         }
     }
 

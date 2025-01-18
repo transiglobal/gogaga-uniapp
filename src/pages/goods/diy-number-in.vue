@@ -16,7 +16,8 @@
                         :placeholder="`${data.number_type === 'int' ? data.number_min : data.number_float_min} - ${data.number_type === 'int' ? data.number_max : data.number_float_max}`"
                         :padding-left="0" @blur="changeInput" :color="data.in_color" background-color="inherit"
                         :placeholder-style="`color:${data.place_color};font-size: 30rpx`"></app-input>
-                    <div :style="{ color: data.in_color }" class="box-grow-0" style="margin-left: 20rpx;font-size:30rpx">
+                    <div :style="{ color: data.in_color }" class="box-grow-0"
+                        style="margin-left: 20rpx;font-size:30rpx">
                         {{ data.unit }}
                     </div>
                 </div>
@@ -159,10 +160,10 @@ export default {
 
 <style scoped lang="scss">
 ._diy-form-label {
-    padding-left: #{20rpx};
-    font-size: #{30rpx};
+    padding-left: 20rpx;
+    font-size: 30rpx;
     white-space: nowrap;
-    margin-bottom: #{18rpx};
+    margin-bottom: 18rpx;
 }
 
 ._diy-form-label.required:after {

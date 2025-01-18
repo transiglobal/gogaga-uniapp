@@ -83,27 +83,27 @@ export default {
 .permissions .permissions-pic {
     position: fixed;
     left: 0;
-    top: #{188rpx};
+    top: 188rpx;
     width: 100%;
     height: 100%;
     z-index: 1;
 }
 
 .permissions .permissions-close image {
-    width: #{50rpx};
-    height: #{50rpx};
-    margin-top: #{50rpx};
+    width: 50rpx;
+    height: 50rpx;
+    margin-top: 50rpx;
 }
 
 .permissions .info-model {
-    height: #{360rpx};
-    width: #{620rpx};
+    height: 360rpx;
+    width: 620rpx;
     background: #fff;
-    border-radius: #{16rpx};
+    border-radius: 16rpx;
 }
 
 .permissions .order-title {
-    margin: #{48rpx} 0
+    margin: 48rpx 0
 }
 
 .permissions .place {
@@ -111,27 +111,27 @@ export default {
 }
 
 .permissions .info-box {
-    height: #{88rpx};
-    margin-bottom: #{48rpx};
+    height: 88rpx;
+    margin-bottom: 48rpx;
     padding: 0 60rpx;
 }
 
 .permissions .info-input {
-    font-size: #{32rpx};
+    font-size: 32rpx;
     color: #353535;
 }
 
 .permissions .info-line {
-    height: #{32rpx} !important;
+    height: 32rpx !important;
     width: 1px !important;
     background: #e2e2e2;
 }
 
 .permissions .info-end {
     color: #666666;
-    height: #{88rpx};
-    font-size: #{32rpx};
-    border-top: #{1rpx} solid #e2e2e2;
+    height: 88rpx;
+    font-size: 32rpx;
+    border-top: 1rpx solid #e2e2e2;
     width: 100%;
 }
 

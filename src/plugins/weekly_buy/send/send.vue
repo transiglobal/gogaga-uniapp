@@ -13,8 +13,10 @@
             <view class="order-item">
                 <view class="main-between cross-center order-info">
                     <view>订单号：{{ order_no }}</view>
-                    <view :style="{ 'color': getTheme.color }" class="order-status">{{ detail.order && detail.order.is_sale
-                        == 1 ? '已完成' : detail.order && detail.order.new_status > 1 ? '已关闭' : detail.is_send == 0 ? '待发货' :
+                    <view :style="{ 'color': getTheme.color }" class="order-status">{{ detail.order &&
+                        detail.order.is_sale
+                        == 1 ? '已完成' : detail.order && detail.order.new_status > 1 ? '已关闭' : detail.is_send == 0 ? '待发货'
+                            :
                         detail.is_confirm == 1 ? '已收货' : '待收货'}}</view>
                 </view>
                 <view class="order-goods dir-left-nowrap cross-center">
@@ -48,7 +50,8 @@
                     <view class="order-weekly" v-else>已顺延</view>
                     <view class="btn dir-right-nowrap cross-center">
                         <view v-if="detail.send_type == 1" @click='getClerkCode(item)'
-                            :style="{ 'background': getTheme.background_gradient_btn }" class="delay-btn clerk">核销码</view>
+                            :style="{ 'background': getTheme.background_gradient_btn }" class="delay-btn clerk">核销码
+                        </view>
                         <view @click="submitDelay(detail.is_delay)"
                             :style="{ 'border-color': getTheme.border, 'color': getTheme.color, 'opacity': detail.is_delay > 1 ? '0.5' : '1' }"
                             class="delay-btn">{{ detail.is_delay == 0 ? '顺延' : '取消顺延' }}</view>
@@ -526,8 +529,8 @@ export default {
     color: #999999;
 
     .to-more {
-        height: #{24rpx};
-        width: #{12rpx};
+        height: 24rpx;
+        width: 12rpx;
         display: block;
     }
 
@@ -567,9 +570,9 @@ export default {
     width: 702rpx;
     margin: 0 24rpx;
     border-radius: 16rpx;
-    padding: 0 #{25rpx} #{24rpx};
+    padding: 0 25rpx 24rpx;
     background-color: #fff;
-    margin-top: #{25rpx};
+    margin-top: 25rpx;
     font-size: 28rpx;
     color: #333333;
 
@@ -587,7 +590,7 @@ export default {
 
         .detail-btn {
             border: 1rpx solid #bbbbbb;
-            border-radius: #{27rpx};
+            border-radius: 27rpx;
             padding: 0 30rpx;
             height: 54rpx;
             font-size: 24rpx;
@@ -603,35 +606,35 @@ export default {
     width: 702rpx;
     margin: 0 24rpx;
     border-radius: 16rpx;
-    padding: #{20rpx} #{25rpx};
+    padding: 20rpx 25rpx;
     background-color: #fff;
-    margin-top: #{25rpx};
+    margin-top: 25rpx;
     font-size: $uni-font-size-weak-two;
     color: $uni-general-color-two;
 }
 
 .logistics-box .item-box {
-    border-left: #{1rpx} solid $uni-weak-color-one;
-    padding-left: #{45rpx};
+    border-left: 1rpx solid $uni-weak-color-one;
+    padding-left: 45rpx;
     position: relative;
 }
 
 .logistics-box .item {
-    margin-bottom: #{25rpx};
-    padding-bottom: #{25rpx};
-    border-bottom: #{1rpx} solid $uni-weak-color-one;
+    margin-bottom: 25rpx;
+    padding-bottom: 25rpx;
+    border-bottom: 1rpx solid $uni-weak-color-one;
 }
 
 .logistics-box .item .sign {
-    width: #{16rpx};
-    height: #{16rpx};
+    width: 16rpx;
+    height: 16rpx;
     position: absolute;
     left: #{-7rpx};
 }
 
 .logistics-box .item .sign-big {
-    width: #{32rpx};
-    height: #{32rpx};
+    width: 32rpx;
+    height: 32rpx;
     position: absolute;
     left: #{-16rpx};
 }
@@ -830,7 +833,7 @@ export default {
             width: 50rpx;
             height: 50rpx;
             margin: 15rpx;
-            padding: #{7rpx}
+            padding: 7rpx
         }
     }
 
@@ -842,10 +845,10 @@ export default {
 }
 
 .city-box {
-    margin: #{24rpx};
+    margin: 24rpx;
     background-color: #ffffff;
-    padding: #{30rpx};
-    border-radius: #{16rpx};
+    padding: 30rpx;
+    border-radius: 16rpx;
 
     .express-status {
         border-bottom: 1rpx solid rgba(0, 0, 0, .1);
@@ -855,26 +858,26 @@ export default {
 
     .status-label {
         font-weight: 800;
-        font-size: #{32rpx};
+        font-size: 32rpx;
         color: #353535;
     }
 
     .time-label {
-        font-size: #{28rpx};
+        font-size: 28rpx;
         color: #353535;
-        margin-top: #{21rpx};
+        margin-top: 21rpx;
     }
 
     .corporation-box {
 
         .corporation-icon {
-            width: #{40rpx};
-            height: #{40rpx};
-            margin-right: #{14rpx};
+            width: 40rpx;
+            height: 40rpx;
+            margin-right: 14rpx;
         }
 
         .corporation-name {
-            font-size: #{28rpx};
+            font-size: 28rpx;
             color: #666666;
         }
     }
@@ -885,33 +888,33 @@ export default {
     margin-bottom: 10rpx;
 
     .await-man {
-        margin-left: #{12rpx};
-        font-size: #{28rpx};
+        margin-left: 12rpx;
+        font-size: 28rpx;
         color: #666666;
     }
 
     .info-box {
-        margin-left: #{12rpx};
+        margin-left: 12rpx;
 
         .info-man {
-            font-size: #{28rpx};
+            font-size: 28rpx;
             color: #666666;
         }
     }
 
     .head {
-        width: #{50rpx};
-        height: #{50rpx};
+        width: 50rpx;
+        height: 50rpx;
         margin-right: 20rpx;
     }
 
     .icon-box {
-        padding: 0 #{30rpx};
-        border-left: #{1rpx} solid #f7f7f7;
+        padding: 0 30rpx;
+        border-left: 1rpx solid #f7f7f7;
 
         .icon {
-            width: #{45rpx};
-            height: #{45rpx};
+            width: 45rpx;
+            height: 45rpx;
         }
     }
 }

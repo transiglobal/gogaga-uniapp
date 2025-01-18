@@ -265,7 +265,7 @@ export default {
         .detail-head-show-title {
             font-size: 28rpx;
             color: #999999;
-            padding-bottom: #{20rpx};
+            padding-bottom: 20rpx;
         }
 
         .detail-head_share {

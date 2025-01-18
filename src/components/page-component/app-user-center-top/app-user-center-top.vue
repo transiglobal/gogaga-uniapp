@@ -427,8 +427,8 @@ export default {
 
 <style scoped lang="scss">
 .app-user-center-top {
-    width: #{750rpx};
-    //height: #{300rpx};
+    width: 750rpx;
+    //height: 300rpx;
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center;
@@ -436,23 +436,23 @@ export default {
 }
 
 .avatar {
-    width: #{76rpx};
-    height: #{76rpx};
-    border-radius: #{1000rpx};
+    width: 76rpx;
+    height: 76rpx;
+    border-radius: 1000rpx;
 }
 
 .avatar.is_vip {
-    border: #{8rpx} solid #ffe993;
+    border: 8rpx solid #ffe993;
 }
 
 .login-btn {
     display: inline-block;
-    //padding: #{12rpx} #{24rpx};
+    //padding: 12rpx 24rpx;
     font-size: $uni-font-size-import-two;
 }
 
 .avatar-container {
-    padding: #{24rpx};
+    padding: 24rpx;
     position: relative;
     z-index: 997;
 }
@@ -471,33 +471,33 @@ export default {
 }
 
 .info-container {
-    padding: #{0rpx};
+    padding: 0rpx;
     position: relative;
     z-index: 997;
 }
 
 .address-container {
-    padding: #{24rpx};
+    padding: 24rpx;
 }
 
 .member-info {
     background: #3c3642;
     color: #fff;
     font-size: $uni-font-size-weak-two;
-    padding: #{6rpx} #{12rpx};
-    border-radius: #{1000rpx};
-    height: #{36rpx};
-    line-height: #{36rpx};
+    padding: 6rpx 12rpx;
+    border-radius: 1000rpx;
+    height: 36rpx;
+    line-height: 36rpx;
 
     .member-icon {
         display: block;
-        width: #{44rpx};
-        height: #{44rpx};
-        margin-top: -#{6rpx};
-        margin-bottom: -#{6rpx};
-        margin-left: -#{12rpx};
-        margin-right: #{6rpx};
-        border-radius: #{1000rpx};
+        width: 44rpx;
+        height: 44rpx;
+        margin-top: -6rpx;
+        margin-bottom: -6rpx;
+        margin-left: -12rpx;
+        margin-right: 6rpx;
+        border-radius: 1000rpx;
         overflow: hidden;
     }
 }
@@ -512,8 +512,8 @@ export default {
     font-size: $uni-font-size-weak-two;
 
     .pay-code-icon {
-        width: #{44rpx};
-        height: #{44rpx};
+        width: 44rpx;
+        height: 44rpx;
     }
 }
 
@@ -523,32 +523,32 @@ export default {
     color: #ffffff;
 
     &.pay-code {
-        margin-bottom: #{20rpx};
+        margin-bottom: 20rpx;
         font-size: $uni-font-size-weak-two;
 
         .pay-code-icon {
-            width: #{44rpx};
-            height: #{44rpx};
+            width: 44rpx;
+            height: 44rpx;
         }
     }
 
     .address-btn-icon {
-        width: #{44rpx};
-        height: #{44rpx};
+        width: 44rpx;
+        height: 44rpx;
     }
 }
 
 .address-btn-1 {
-    padding: #{16rpx} #{18rpx};
-    border-radius: #{1000rpx} 0 0 #{1000rpx};
-    margin-right: -#{48rpx};
+    padding: 16rpx 18rpx;
+    border-radius: 1000rpx 0 0 1000rpx;
+    margin-right: -48rpx;
     background: #ff4544;
     color: #ffffff;
 
     .address-btn-icon {
-        width: #{44rpx};
-        height: #{44rpx};
-        margin-right: #{12rpx};
+        width: 44rpx;
+        height: 44rpx;
+        margin-right: 12rpx;
         display: block;
     }
 }
@@ -557,13 +557,13 @@ export default {
 
     .style-3-container {
         /* background-color: #fff;
-        border-radius: #{12rpx};
-        width: #{656rpx};
-        height: #{220rpx}; */
+        border-radius: 12rpx;
+        width: 656rpx;
+        height: 220rpx; */
         background-size: 100% 100%;
 
         .nickname {
-            margin-bottom: #{12rpx};
+            margin-bottom: 12rpx;
             color: $uni-important-color-black;
         }
     }
@@ -578,7 +578,7 @@ export default {
     position: relative;
 
     .info-container {
-        margin-top: -#{50rpx};
+        margin-top: -50rpx;
     }
 
     .nickname {
@@ -586,25 +586,25 @@ export default {
     }
 
     .nickname.no-member-icon {
-        margin-top: #{30rpx};
+        margin-top: 30rpx;
     }
 
     .u-refresh.no-member-icon {
-        margin-top: #{30rpx};
+        margin-top: 30rpx;
     }
 
     .login-btn {
         color: #fff;
-        margin-top: #{40rpx};
+        margin-top: 40rpx;
     }
 }
 
 .style-1 {
-    padding: 0 #{24rpx};
+    padding: 0 24rpx;
 
     .nickname {
         color: #fff;
-        margin-bottom: #{12rpx};
+        margin-bottom: 12rpx;
     }
 
     .u-refresh.member-margin {
@@ -612,15 +612,15 @@ export default {
     }
 
     .pay-code {
-        margin-bottom: #{20rpx};
+        margin-bottom: 20rpx;
         color: #fff;
         text-align: center;
         font-size: $uni-font-size-weak-two;
-        margin-left: #{96rpx};
+        margin-left: 96rpx;
 
         .pay-code-icon {
-            width: #{44rpx};
-            height: #{44rpx};
+            width: 44rpx;
+            height: 44rpx;
         }
     }
 }

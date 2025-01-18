@@ -2,42 +2,35 @@
     <u-index-plugins url="/plugins/flash_sale/index/index">
         <template v-slot:u-top-name>
             <view class="cross-center u-plugin-top">
-                <view class="u-plugin-icon" :style="{'background-color': theme.background,'background-image': 'url('+appImg.icon_home_flash_sales+')'}"></view>
+                <view class="u-plugin-icon"
+                    :style="{ 'background-color': theme.background, 'background-image': 'url(' + appImg.icon_home_flash_sales + ')' }">
+                </view>
                 <template v-if="newData.activity || newData.next_activity">
                     <view class="dir-left-nowrap time-box">
-                        <view class="main-center cross-center time">{{time_str.hou}}</view>
+                        <view class="main-center cross-center time">{{ time_str.hou }}</view>
                         <view class="main-center cross-center maohao">:</view>
-                        <view class="main-center cross-center time">{{time_str.min}}</view>
+                        <view class="main-center cross-center time">{{ time_str.min }}</view>
                         <view class="main-center cross-center maohao">:</view>
-                        <view class="main-center cross-center time">{{time_str.sec}}</view>
+                        <view class="main-center cross-center time">{{ time_str.sec }}</view>
                     </view>
-                    <view :class="time_str ? 'box-grow-0' : 'box-grow-1'" style="color: #353535;margin-left: 10rpx;font-size: 22rpx;">{{newData.str}}</view>
+                    <view :class="time_str ? 'box-grow-0' : 'box-grow-1'"
+                        style="color: #353535;margin-left: 10rpx;font-size: 22rpx;">{{ newData.str }}</view>
                 </template>
             </view>
         </template>
         <template v-slot:u-body>
-            <view class="scroll-list" :class="style === '2' ? 'main-between two-list':'dir-left-nowrap'">
-                <app-goods
-                  v-for="(goods,idx) in goodsList" :key="goods.id"
-                  :index="idx"
-                  :showTag="false"
-                  :theme="theme"
-                  :goods="goods"
-                  :isUnderLinePrice="true"
-                  :c_border_top="16"
-                  :scrollWidth="304"
-                  :isIndex="true"
-                  :showBuyBtn="false"
-                  :padding="48"
-                  :listStyle="0">
-                  </app-goods>
+            <view class="scroll-list" :class="style === '2' ? 'main-between two-list' : 'dir-left-nowrap'">
+                <app-goods v-for="(goods, idx) in goodsList" :key="goods.id" :index="idx" :showTag="false" :theme="theme"
+                    :goods="goods" :isUnderLinePrice="true" :c_border_top="16" :scrollWidth="304" :isIndex="true"
+                    :showBuyBtn="false" :padding="48" :listStyle="0">
+                </app-goods>
             </view>
         </template>
     </u-index-plugins>
 </template>
 
 <script>
-import {mapGetters, mapState} from 'vuex';
+import { mapGetters, mapState } from 'vuex';
 import uIndexPlugins from '../u-index-plugins/u-index-plugins.vue';
 import appGoods from '../../basic-component/app-goods/app-goods.vue';
 
@@ -51,7 +44,7 @@ export default {
         is_required: Boolean,
         appImg: {
             type: Object,
-            default: function() {
+            default: function () {
                 return {
                     plugins_out: ''
                 }
@@ -59,7 +52,7 @@ export default {
         },
         appSetting: {
             type: Object,
-            default: function() {
+            default: function () {
                 return {
                     is_show_stock: 1,
                     sell_out_pic: '',
@@ -74,7 +67,7 @@ export default {
             tempList: [],
             goodsList: [],
             time: 0,
-            time_str:{
+            time_str: {
                 hou: '00',
                 min: '00',
                 sec: '00'
@@ -92,7 +85,7 @@ export default {
         ...mapGetters('mallConfig', {
             getTheme: 'getTheme',
         }),
-        copyList: function() {
+        copyList: function () {
             return this.newData.list;
         }
     },
@@ -104,7 +97,7 @@ export default {
                 page_id: this.page_id,
                 index: this.index
             }
-            if(this.goods_num) {
+            if (this.goods_num) {
                 para.goods_num = this.goods_num
             }
             this.$request({
@@ -155,9 +148,9 @@ export default {
                 clearInterval(this.timing);
             }
 
-            let hou = parseInt(time/1000/60/60);
-            let min = parseInt((time/1000/60)%60);
-            let sec = parseInt((time/1000)%60);
+            let hou = parseInt(time / 1000 / 60 / 60);
+            let min = parseInt((time / 1000 / 60) % 60);
+            let sec = parseInt((time / 1000) % 60);
             this.time_str.hou = hou < 10 ? '0' + hou : hou;
             this.time_str.min = min < 10 ? '0' + min : min;
             this.time_str.sec = sec < 10 ? '0' + sec : sec;
@@ -206,21 +199,22 @@ export default {
 </script>
 
 <style scoped lang="scss">
-    @import url('./index.scss');
-    .time-box {
-        .time {
-            padding: 0 8rpx;
-            height: #{40rpx};
-            background-color: #666666;
-            color: #ffffff;
-            font-size: #{28rpx};
-            border-radius: #{4rpx};
-        }
+@import url('./index.scss');
 
-        .maohao {
-            width: #{14rpx};
-            height: #{30rpx};
-            color: #353535;
-        }
+.time-box {
+    .time {
+        padding: 0 8rpx;
+        height: 40rpx;
+        background-color: #666666;
+        color: #ffffff;
+        font-size: 28rpx;
+        border-radius: 4rpx;
     }
+
+    .maohao {
+        width: 14rpx;
+        height: 30rpx;
+        color: #353535;
+    }
+}
 </style>

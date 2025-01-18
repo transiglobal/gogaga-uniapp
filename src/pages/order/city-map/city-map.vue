@@ -143,58 +143,58 @@ export default {
 <style lang="scss" scoped>
 .top-box {
     background-color: #ffffff;
-    border-radius: #{16rpx};
-    margin: #{20rpx} #{24rpx};
-    padding: #{24rpx};
+    border-radius: 16rpx;
+    margin: 20rpx 24rpx;
+    padding: 24rpx;
 
     .goods-image {
-        width: #{68rpx};
-        height: #{68rpx};
-        margin-right: #{16rpx};
+        width: 68rpx;
+        height: 68rpx;
+        margin-right: 16rpx;
     }
 
     .goods-name {
-        font-size: #{24rpx};
+        font-size: 24rpx;
         color: #353535;
-        margin-bottom: #{15rpx};
+        margin-bottom: 15rpx;
     }
 
     .goods-num {
         color: #999999;
-        font-size: #{20rpx};
+        font-size: 20rpx;
     }
 }
 
 .city-box {
-    margin: #{24rpx};
+    margin: 24rpx;
     background-color: #ffffff;
-    padding: #{30rpx};
-    border-radius: #{16rpx};
+    padding: 30rpx;
+    border-radius: 16rpx;
 
     .status-label {
         font-weight: 800;
-        font-size: #{32rpx};
+        font-size: 32rpx;
         color: #353535;
     }
 
     .time-label {
-        font-size: #{28rpx};
+        font-size: 28rpx;
         color: #353535;
-        margin-top: #{21rpx};
+        margin-top: 21rpx;
     }
 
     .corporation-box {
-        margin-top: #{40rpx};
-        margin-bottom: #{20rpx};
+        margin-top: 40rpx;
+        margin-bottom: 20rpx;
 
         .corporation-icon {
-            width: #{40rpx};
-            height: #{40rpx};
-            margin-right: #{14rpx};
+            width: 40rpx;
+            height: 40rpx;
+            margin-right: 14rpx;
         }
 
         .corporation-name {
-            font-size: #{28rpx};
+            font-size: 28rpx;
             color: #666666;
         }
     }
@@ -205,38 +205,38 @@ export default {
     margin-bottom: 10rpx;
 
     .await-man {
-        margin-left: #{12rpx};
-        font-size: #{28rpx};
+        margin-left: 12rpx;
+        font-size: 28rpx;
         color: #666666;
     }
 
     .info-box {
-        margin-left: #{12rpx};
+        margin-left: 12rpx;
 
         .info-label {
-            margin-bottom: #{10rpx};
+            margin-bottom: 10rpx;
             color: #999999;
-            font-size: #{28rpx};
+            font-size: 28rpx;
         }
 
         .info-man {
-            font-size: #{28rpx};
+            font-size: 28rpx;
             color: #666666;
         }
     }
 
     .head {
-        width: #{75rpx};
-        height: #{75rpx};
+        width: 75rpx;
+        height: 75rpx;
     }
 
     .icon-box {
-        padding: 0 #{30rpx};
-        border-left: #{1rpx} solid #f7f7f7;
+        padding: 0 30rpx;
+        border-left: 1rpx solid #f7f7f7;
 
         .icon {
-            width: #{45rpx};
-            height: #{45rpx};
+            width: 45rpx;
+            height: 45rpx;
         }
     }
 }

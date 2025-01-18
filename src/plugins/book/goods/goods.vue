@@ -28,11 +28,9 @@
             <bd-kb :limit="goods.goods_marketing && goods.goods_marketing.limit" :express="goods.express"
                 :shipping="goods.goods_marketing && goods.goods_marketing.shipping"
                 :pickup="goods.goods_marketing && goods.goods_marketing.pickup"></bd-kb>
-            <view class="bd-store" v-if="store[0]">
-                <app-store :store_id="store[0] && store[0].id" :address="store[0] && store[0].address"
-                    :name="store[0].name" :business_hours="store[0].business_hours" :storeNum="storeNum"
-                    :goods_id="goodsId"></app-store>
-            </view>
+            <app-store v-if="store[0]" :store_id="store[0] && store[0].id" :address="store[0] && store[0].address"
+                :name="store[0].name" :business_hours="store[0].business_hours" :storeNum="storeNum"
+                :goods_id="goodsId"></app-store>
             <bd-comments :goods-id="goods.id"></bd-comments>
             <bd-detail :detail="goods.detail"></bd-detail>
             <!--相关推荐-->
@@ -257,70 +255,8 @@ export default {
         },
         request(goods_id) {
             let _this = this;
-            // #ifdef MP
-            uni.authorize({
-                scope: 'scope.userLocation',
-                success() {
-                    uni.getLocation({
-                        type: 'wgs84',
-                        isHighAccuracy: true,
-                        success(s) {
-                            _this.$showLoading();
-                            _this.$request({
-                                url: _this.$api.book.detail,
-                                data: {
-                                    goods_id: goods_id,
-                                    latitude: s.latitude,
-                                    longitude: s.longitude,
-                                }
-                            }).then(r => {
-                                if (r.code === 0) {
-                                    let list = r.data.list;
-                                    let { store, services, name, id, pic_url, goods_marketing } = r.data.list;
-                                    _this.item = list;
-                                    _this.goods = list;
-                                    if (list.goods_activity) {
-                                        _this.full_reduce = list.goods_activity.full_reduce;
-                                    }
-                                    _this.store = store.slice(0, 1);
-                                    _this.storeNum = store.length;
-                                    _this.services = services;
-                                    _this.name = name;
-                                    _this.goodsId = id;
-                                    _this.picUrl = pic_url;
-                                    _this.goods_marketing = goods_marketing;
-                                    _this.url = `${_this.$api.book.poster}&goods_id=${id}`;
-                                    _this.poster_config = `${_this.poster_config}&goods_id=${id}`;
-                                    _this.poster_generate = `${_this.poster_generate}&goods_id=${id}`;
-                                    _this.loading = true;
-                                    if (list.vip_card_appoint.discount > 0) {
-                                        _this.is_vip = true;
-                                        _this.discount = list.vip_card_appoint.discount;
-                                    }
-                                    _this.is_vip_card_user = list.vip_card_appoint.is_vip_card_user;
-                                }
-                                _this.$hideLoading();
-                            });
-                        },
-                        fail() {
-                            uni.showToast({
-                                title: '请开启位置权限',
-                                icon: 'none',
-                                duration: 2000,
-                                success: function () {
-                                    setTimeout(() => {
-                                        uni.navigateBack();
-                                    }, 2000);
-                                }
-                            });
-                        }
-                    });
-                }
-            })
-            // #endif
-            // #ifdef H5
-            this.$jwx.getLocation({
-                success(s) {
+            this.$pvi.getLocation(
+                function (s) {
                     _this.$showLoading();
                     _this.$request({
                         url: _this.$api.book.detail,
@@ -333,6 +269,7 @@ export default {
                         if (r.code === 0) {
                             let list = r.data.list;
                             let { store, services, name, id, pic_url, goods_marketing } = r.data.list;
+                            _this.item = list;
                             _this.goods = list;
                             if (list.goods_activity) {
                                 _this.full_reduce = list.goods_activity.full_reduce;
@@ -343,7 +280,7 @@ export default {
                             _this.name = name;
                             _this.goodsId = id;
                             _this.picUrl = pic_url;
-
+                            _this.goods_marketing = goods_marketing;
                             _this.url = `${_this.$api.book.poster}&goods_id=${id}`;
                             _this.poster_config = `${_this.poster_config}&goods_id=${id}`;
                             _this.poster_generate = `${_this.poster_generate}&goods_id=${id}`;
@@ -353,25 +290,11 @@ export default {
                                 _this.discount = list.vip_card_appoint.discount;
                             }
                             _this.is_vip_card_user = list.vip_card_appoint.is_vip_card_user;
-                            _this.hShareAppMessage();
                         }
                         _this.$hideLoading();
                     });
-                },
-                fail() {
-                    uni.showToast({
-                        title: '请开启位置权限',
-                        icon: 'none',
-                        duration: 2000,
-                        success: function () {
-                            setTimeout(() => {
-                                uni.navigateBack();
-                            }, 2000);
-                        }
-                    });
                 }
-            });
-            // #endif
+            )
         }
     },
     computed: {
@@ -388,7 +311,7 @@ export default {
 
 <style scoped lang="scss">
 .goods-subtitle {
-    padding: #{24rpx};
+    padding: 24rpx;
     padding-top: 0;
     font-size: 24rpx;
     background-color: #ffffff;
@@ -456,12 +379,5 @@ export default {
     font-size: 20upx;
     color: #888888;
     line-height: 1;
-}
-
-.bd-store {
-    width: 702upx;
-    border-radius: 15upx;
-    margin: 24upx 24upx 0 24upx;
-    overflow: hidden;
 }
 </style>

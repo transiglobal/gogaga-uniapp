@@ -8,30 +8,34 @@
         </view>
         <view class="goods-list" v-if="detail.detail && detail.detail.length > 0">
             <view :key="item.id" class="dir-left-nowrap cross-center goods-item" v-for="item in detail.detail">
-                <image class="active-icon" src="/static/image/icon/form-er.png" style="background-color: #E2E2E2" v-if="item.choose == 2 && order_refund_id == 0">
+                <image class="active-icon" src="/static/image/icon/form-er.png" style="background-color: #E2E2E2"
+                    v-if="item.choose == 2 && order_refund_id == 0">
                 </image>
-                <image @click="chooseAddress(item)" class="active-icon" src="./../image/active.png" v-else-if="item.choose">
+                <image @click="chooseAddress(item)" class="active-icon" src="./../image/active.png"
+                    v-else-if="item.choose">
                 </image>
                 <image @click="chooseAddress(item)" class="active-icon" src="/static/image/icon/form-er.png" v-else>
                 </image>
                 <view class="dir-left-nowrap goods">
-                    <image :src="item.goods_info.goods_attr.pic_url ? item.goods_info.goods_attr.pic_url : item.goods_info.goods_attr.cover_pic" class="goods-img">
+                    <image
+                        :src="item.goods_info.goods_attr.pic_url ? item.goods_info.goods_attr.pic_url : item.goods_info.goods_attr.cover_pic"
+                        class="goods-img">
                     </image>
                     <view class="goods-info">
                         <view class="t-omit-two goods-name">
-                            {{item.goods_info.goods_attr.name}}
+                            {{ item.goods_info.goods_attr.name }}
                         </view>
                         <view class="goods-attr t-omit">
-                            <text :key="index" v-for="(attr,index) in item.goods_info.attr_list">
-                                {{attr.attr_group_name}}:{{attr.attr_name}}
+                            <text :key="index" v-for="(attr, index) in item.goods_info.attr_list">
+                                {{ attr.attr_group_name }}:{{ attr.attr_name }}
                             </text>
                         </view>
                         <view class="main-between cross-bottom">
                             <view class="goods-num">
-                                x{{item.num}}
+                                x{{ item.num }}
                             </view>
                             <view>
-                                ￥{{item.total_price}}
+                                ￥{{ item.total_price }}
                             </view>
                         </view>
                     </view>
@@ -43,21 +47,23 @@
         </view>
         <view class="input-list">
             <template v-if="detail.send_type == 2">
-                <view class="main-between input-item" v-if="detail.sign == 'weekly_buy' && detail.plugin_data && detail.plugin_data.extra && detail.plugin_data.extra.weekly_buy && detail.plugin_data.extra.weekly_buy.now_express">
+                <view class="main-between input-item"
+                    v-if="detail.sign == 'weekly_buy' && detail.plugin_data && detail.plugin_data.extra && detail.plugin_data.extra.weekly_buy && detail.plugin_data.extra.weekly_buy.now_express">
                     <view class="label">
                         选择发货期数
                     </view>
-                    <view style="text-align: right">第{{detail.plugin_data.extra.weekly_buy.now_express.week_number}}期</view>
+                    <view style="text-align: right">第{{ detail.plugin_data.extra.weekly_buy.now_express.week_number }}期
+                    </view>
                 </view>
                 <view class="main-between input-item">
                     <view class="label">
                         选择配送方式
                     </view>
                     <view class="type dir-left-nowrap city-type">
-                        <view :class="is_express == 2 ? 'active': ''" @click="toggleExpress(2)">
+                        <view :class="is_express == 2 ? 'active' : ''" @click="toggleExpress(2)">
                             商家自己配送
                         </view>
-                        <view :class="is_express == 1 ? 'active': ''" @click="toggleExpress(1)">
+                        <view :class="is_express == 1 ? 'active' : ''" @click="toggleExpress(1)">
                             第三方配送
                         </view>
                     </view>
@@ -71,7 +77,7 @@
                         <image class="to-more" src="/static/image/icon/arrow-right.png">
                         </image>
                         <text>
-                            {{city.delivery}}
+                            {{ city.delivery }}
                         </text>
                     </view>
                 </view>
@@ -85,22 +91,23 @@
                             <image class="to-more" src="/static/image/icon/arrow-right.png">
                             </image>
                             <text class="t-omit">
-                                {{city.cityService}}
+                                {{ city.cityService }}
                             </text>
                         </view>
                     </view>
                     <template v-if="city.isPreview">
                         <view class="dir-left-nowrap input-item" style="padding: 12rpx 0;border-top: 0;height: 60rpx">
                             <view class="preview-fee">
-                                {{city.name}}可接单
+                                {{ city.name }}可接单
                             </view>
                         </view>
-                        <view class="dir-left-nowrap input-item" style="padding:0;border-top: 0;height: 60rpx;margin-bottom: 24rpx;">
+                        <view class="dir-left-nowrap input-item"
+                            style="padding:0;border-top: 0;height: 60rpx;margin-bottom: 24rpx;">
                             <view>
                                 预订单费用
                             </view>
                             <view class="dir-right-nowrap cross-center">
-                                ￥{{city.fee}}
+                                ￥{{ city.fee }}
                             </view>
                         </view>
                     </template>
@@ -108,21 +115,23 @@
             </template>
             <!-- 快递发货信息 -->
             <template v-else-if="is_express > -2">
-                <view class="main-between input-item" v-if="detail.sign == 'weekly_buy' && detail.plugin_data && detail.plugin_data.extra && detail.plugin_data.extra.weekly_buy && detail.plugin_data.extra.weekly_buy.now_express">
+                <view class="main-between input-item"
+                    v-if="detail.sign == 'weekly_buy' && detail.plugin_data && detail.plugin_data.extra && detail.plugin_data.extra.weekly_buy && detail.plugin_data.extra.weekly_buy.now_express">
                     <view class="label">
                         选择发货期数
                     </view>
-                    <view style="text-align: right">第{{detail.plugin_data.extra.weekly_buy.now_express.week_number}}期</view>
+                    <view style="text-align: right">第{{ detail.plugin_data.extra.weekly_buy.now_express.week_number }}期
+                    </view>
                 </view>
                 <view class="main-between input-item">
                     <view class="label">
                         选择发货方式
                     </view>
                     <view class="type dir-left-nowrap">
-                        <view :class="is_express == 1 ? 'active': ''" @click="toggleExpress(1)">
+                        <view :class="is_express == 1 ? 'active' : ''" @click="toggleExpress(1)">
                             快递配送
                         </view>
-                        <view :class="is_express == 0 ? 'active': ''" @click="toggleExpress(0)">
+                        <view :class="is_express == 0 ? 'active' : ''" @click="toggleExpress(0)">
                             无需物流
                         </view>
                     </view>
@@ -135,7 +144,7 @@
                         <image class="to-more" src="/static/image/icon/arrow-right.png">
                         </image>
                         <text>
-                            {{express}}
+                            {{ express }}
                         </text>
                     </view>
                 </view>
@@ -180,7 +189,7 @@
         <template v-if="detail.send_type == 2">
             <!-- 第三方配送发货 -->
             <button v-if="is_express == 1" @click="citySend()" class="address-bottom">
-                {{city.isPreview == 0 ? '下单' : '确认发货'}}
+                {{ city.isPreview == 0 ? '下单' : '确认发货' }}
             </button>
             <!-- 商家配送发货 -->
             <button v-else @click="citySend()" class="address-bottom">
@@ -195,7 +204,7 @@
         </template>
         <!-- 统一选择列表 -->
         <view class="dialog" v-if="dialog">
-            <view :class="['picker-list', `${iphone_x? 'iphone_x':''}`]">
+            <view :class="['picker-list', `${iphone_x ? 'iphone_x' : ''}`]">
                 <view class="main-between picker-header">
                     <view @click="closeDialog(2)">
                         取消
@@ -206,10 +215,10 @@
                 </view>
                 <picker-view :value="chooseIndex" @change="bindChange" class="pick" indicator-style="height: 34px;">
                     <picker-view-column>
-                        <view :key="idx" v-for="(item,idx) in list"
-                                :style="{'color': newIndex == idx ? '#446dfd' : newIndex == idx + 1 || newIndex == idx - 1 ? '#999999' : newIndex == idx + 2 || newIndex == idx - 2 ? '#cdcdcd' : ''}"
-                                class="picker-view t-omit">
-                            {{item.name}}
+                        <view :key="idx" v-for="(item, idx) in list"
+                            :style="{ 'color': newIndex == idx ? '#446dfd' : newIndex == idx + 1 || newIndex == idx - 1 ? '#999999' : newIndex == idx + 2 || newIndex == idx - 2 ? '#cdcdcd' : '' }"
+                            class="picker-view t-omit">
+                            {{ item.name }}
                         </view>
                     </picker-view-column>
                 </picker-view>
@@ -270,9 +279,9 @@ export default {
             this.express_no = e;
         },
         chooseAddress(item) {
-            if(this.is_send) {
-                for(let express of this.detail.detailExpress) {
-                    if(express.id == item.expressRelation.order_detail_express_id) {
+            if (this.is_send) {
+                for (let express of this.detail.detailExpress) {
+                    if (express.id == item.expressRelation.order_detail_express_id) {
                         this.express = express.express;
                         this.is_express = express.send_type == 2 ? 0 : 1;
                         this.express_content = express.express_content
@@ -282,17 +291,17 @@ export default {
                         this.code = '';
                         this.words = express.merchant_remark;
                         this.code = express.code > 0 ? express.code : ''
-                        for(let goods of this.detail.detail) {
+                        for (let goods of this.detail.detail) {
                             goods.choose = false;
-                            for(let expressGoods of express.expressRelation) {
-                                if(expressGoods.order_detail_id == goods.id) {
+                            for (let expressGoods of express.expressRelation) {
+                                if (expressGoods.order_detail_id == goods.id) {
                                     goods.choose = true;
                                 }
                             }
                         }
                     }
                 }
-            }else {
+            } else {
                 item.choose = !item.choose;
             }
             this.$forceUpdate();
@@ -302,14 +311,14 @@ export default {
             this.is_express = item;
             if (this.detail.send_type == 2) {
                 this.list = item == 2 ? this.city.cityList : this.city.cityServiceList;
-                for(let index in this.list) {
-                    if(this.is_express == 2) {
-                        if(this.list[index].id == this.city.deliveryId) {
+                for (let index in this.list) {
+                    if (this.is_express == 2) {
+                        if (this.list[index].id == this.city.deliveryId) {
                             this.chooseIndex[0] = +index;
                             this.newIndex = +index;
                         }
-                    }else {
-                        if(this.list[index].id == this.city.cityServiceId) {
+                    } else {
+                        if (this.list[index].id == this.city.cityServiceId) {
                             this.chooseIndex[0] = +index;
                             this.newIndex = +index;
                         }
@@ -323,18 +332,18 @@ export default {
         },
         toPick(num) {
             let that = this;
-            if(num == 1) {
+            if (num == 1) {
                 that.customer_name = '';
                 that.newIndex = that.chooseIndex[0];
-            }else {
+            } else {
                 that.newIndex = that.chooseIndex[0];
             }
-            setTimeout(()=>{
+            setTimeout(() => {
                 that.dialog = !that.dialog;
             })
         },
         closeDialog(num) {
-            if(num == 1) {
+            if (num == 1) {
                 this.chooseIndex[0] = this.newIndex;
                 // 即时配送
                 if (this.detail.send_type == 2) {
@@ -346,10 +355,10 @@ export default {
                         this.city.cityServiceId = this.list[this.chooseIndex[0]].id
                         this.city.isPreview = 0;
                     }
-                }else {
+                } else {
                     this.express = this.list[this.newIndex].name
                 }
-            }else {
+            } else {
                 this.newIndex = this.chooseIndex[0];
             }
             this.dialog = !this.dialog;
@@ -424,11 +433,11 @@ export default {
                 uni.hideLoading();
                 if (response.code == 0) {
                     that.detail = response.data.order;
-                    if(this.detail.send_type == 2) {
+                    if (this.detail.send_type == 2) {
                         that.getDelivery();
                         that.express_id = response.data.order.detailExpress.length > 0 ? response.data.order.detailExpress[0].id : 0;
                         that.is_express = response.data.order.detailExpress.length > 0 ? response.data.order.detailExpress[0].send_type : 2;
-                    }else {
+                    } else {
                         that.is_express = 1;
                     }
                     for (let i in that.detail.detail) {
@@ -438,10 +447,10 @@ export default {
                     let num = that.is_send ? 1 : 0;
                     if (that.detail.detailExpress.length > num && that.detail.sign != 'weekly_buy') {
                         that.detail.detail.forEach(row => {
-                            for(let i = num;i < that.detail.detailExpress.length;i++) {
+                            for (let i = num; i < that.detail.detailExpress.length; i++) {
                                 for (let x in that.detail.detailExpress[i].expressRelation) {
                                     if (that.detail.detailExpress[i].expressRelation[x].order_detail_id == row.id) {
-                                        row.choose = that.is_send ? false:2;
+                                        row.choose = that.is_send ? false : 2;
                                     }
                                 }
                             }
@@ -462,7 +471,7 @@ export default {
                     } else {
                         that.express = response.data.order.last_express ? response.data.order.last_express : that.list[0].name;
                     }
-                    for(let index in that.list) {
+                    for (let index in that.list) {
                         if (that.list[index].name == that.express) {
                             that.chooseIndex[0] = index;
                         }
@@ -478,7 +487,7 @@ export default {
                 uni.hideLoading();
             });
         },
-        saveAddress: function(e) {
+        saveAddress: function (e) {
             let that = this;
             if (that.is_express == 1 && !that.express_no) {
                 uni.showToast({
@@ -521,10 +530,10 @@ export default {
                     order_detail_id: JSON.stringify(id_list)
                 }
             }
-            if(that.is_send > 0) {
+            if (that.is_send > 0) {
                 para.express_id = that.express_id;
             }
-            if(that.detail.sign == 'weekly_buy' && that.detail.plugin_data.extra.weekly_buy.now_express) {
+            if (that.detail.sign == 'weekly_buy' && that.detail.plugin_data.extra.weekly_buy.now_express) {
                 para.week_number = that.detail.plugin_data.extra.weekly_buy.now_express.week_number;
             }
             if (that.order_refund_id > 0) {
@@ -550,7 +559,7 @@ export default {
                             icon: 'success',
                             mask: false
                         });
-                        setTimeout(function() {
+                        setTimeout(function () {
                             uni.navigateBack();
                         }, 500)
                     } else {
@@ -586,7 +595,7 @@ export default {
                             icon: 'success',
                             mask: false
                         });
-                        setTimeout(function() {
+                        setTimeout(function () {
                             uni.navigateBack();
                         }, 500)
                     } else {
@@ -632,7 +641,7 @@ export default {
                     let city_service_list = response.data.city_service_list;
                     if (city_service_list.length > 0) {
                         let new_city_service_list = [];
-                        city_service_list.forEach(function(item, index) {
+                        city_service_list.forEach(function (item, index) {
                             if (item.service_type == '第三方') {
                                 new_city_service_list.push(item)
                             } else if (that.detail.platform == 'wxapp' && item.service_type == '微信') {
@@ -688,10 +697,10 @@ export default {
                 if (that.detail.send_type == 2) {
                     para.man = that.city.delivery;
                 }
-                if(that.is_send > 0) {
+                if (that.is_send > 0) {
                     para.express_id = that.express_id;
                 }
-                if(that.detail.sign == 'weekly_buy' && that.detail.plugin_data.extra.weekly_buy.now_express) {
+                if (that.detail.sign == 'weekly_buy' && that.detail.plugin_data.extra.weekly_buy.now_express) {
                     para.week_number = that.detail.plugin_data.extra.weekly_buy.now_express.week_number;
                 }
                 that.$request({
@@ -709,7 +718,7 @@ export default {
                             that.city.isPreview = 1;
                             that.city.delivery_no = resultData.delivery_no;
                         } else {
-                            setTimeout(function() {
+                            setTimeout(function () {
                                 uni.navigateBack();
                             }, 500);
                         }
@@ -738,7 +747,8 @@ export default {
             }
         }
     },
-    onLoad(options) { this.$commonLoad.onload(options);
+    onLoad(options) {
+        this.$commonLoad.onload(options);
         let that = this;
         that.iphone_x = this.$utils.checkIphone();
         if (options.id > 0) {
@@ -747,9 +757,9 @@ export default {
         if (options.order_refund_id > 0) {
             that.order_refund_id = options.order_refund_id
         }
-        if(options.send_type == 0) {
+        if (options.send_type == 0) {
             that.getExpress();
-        }else {
+        } else {
             uni.showLoading({
                 mask: true,
                 title: '加载中...'
@@ -764,24 +774,24 @@ export default {
 </script>
 <style lang="scss" scoped="">
 .title {
-    padding: #{28rpx} #{24rpx} #{24rpx};
-    font-size: #{28rpx};
+    padding: 28rpx 24rpx 24rpx;
+    font-size: 28rpx;
     color: #353535;
 
     text {
-        margin-left: #{16rpx};
+        margin-left: 16rpx;
         color: #999999;
     }
 }
 
 .goods-list {
     background-color: #fff;
-    margin: 0 #{24rpx} #{28rpx};
-    padding: #{32rpx} #{24rpx};
-    border-radius: #{16rpx};
+    margin: 0 24rpx 28rpx;
+    padding: 32rpx 24rpx;
+    border-radius: 16rpx;
 
     .goods-item {
-        margin-top: #{24rpx};
+        margin-top: 24rpx;
     }
 
     .goods-item:first-of-type {
@@ -789,42 +799,42 @@ export default {
     }
 
     .active-icon {
-        height: #{36rpx};
-        width: #{36rpx};
-        border-radius: #{18rpx};
-        margin-right: #{24rpx};
+        height: 36rpx;
+        width: 36rpx;
+        border-radius: 18rpx;
+        margin-right: 24rpx;
     }
 
     .goods {
-        width: #{600rpx};
+        width: 600rpx;
     }
 
     .goods-img {
         flex-shrink: 0;
-        width: #{160rpx};
-        height: #{160rpx};
-        margin-right: #{20rpx};
+        width: 160rpx;
+        height: 160rpx;
+        margin-right: 20rpx;
     }
 
     .goods-info {
-        font-size: #{24rpx};
-        width: #{414rpx};
+        font-size: 24rpx;
+        width: 414rpx;
         color: #353535;
 
         .goods-name {
-            height: #{64rpx};
-            margin-top: #{5rpx};
-            width: #{414rpx};
+            height: 64rpx;
+            margin-top: 5rpx;
+            width: 414rpx;
         }
 
         .goods-attr {
             color: #999999;
             width: 95%;
-            margin-top: #{18rpx};
-            margin-bottom: #{12rpx};
+            margin-top: 18rpx;
+            margin-bottom: 12rpx;
 
             text {
-                margin-right: #{5rpx};
+                margin-right: 5rpx;
             }
         }
 
@@ -836,72 +846,73 @@ export default {
 
 
 .express-no {
-    padding-right: #{220rpx};
+    padding-right: 220rpx;
 }
 
 .address-bottom {
-    width: #{702rpx};
-    height: #{80rpx};
-    line-height: #{80rpx};
-    border-radius: #{40rpx};
+    width: 702rpx;
+    height: 80rpx;
+    line-height: 80rpx;
+    border-radius: 40rpx;
     padding: 0;
     text-align: center;
-    margin: #{40rpx} auto;
+    margin: 40rpx auto;
     color: #fff;
     z-index: 7;
-    font-size: #{28rpx};
+    font-size: 28rpx;
     background-color: #446dfd;
 }
 
 .to-more {
-    height: #{24rpx};
-    width: #{12rpx};
-    margin-left: #{10rpx};
+    height: 24rpx;
+    width: 12rpx;
+    margin-left: 10rpx;
 }
 
 .input-list {
     background-color: #fff;
-    margin: 0 #{24rpx};
-    border-radius: #{16rpx};
-    padding: 0 #{24rpx};
+    margin: 0 24rpx;
+    border-radius: 16rpx;
+    padding: 0 24rpx;
 
     .input-item {
-        border-top: #{1rpx} solid #eee;
-        padding: #{24rpx} 0;
-        height: #{96rpx};
-        font-size: #{28rpx};
+        border-top: 1rpx solid #eee;
+        padding: 24rpx 0;
+        height: 96rpx;
+        font-size: 28rpx;
         color: #495060;
 
 
         view {
-            width: #{550rpx};
-            height: #{48rpx};
-            line-height: #{48rpx};
-            font-size: #{28rpx};
+            width: 550rpx;
+            height: 48rpx;
+            line-height: 48rpx;
+            font-size: 28rpx;
         }
 
         .scan-btn {
             position: absolute;
-            height: #{96rpx};
-            width: #{49rpx};
-            right: #{170rpx};
+            height: 96rpx;
+            width: 49rpx;
+            right: 170rpx;
             top: 0;
         }
+
         .type {
-            width: #{328rpx};
+            width: 328rpx;
 
             view {
-                padding: 0 #{20rpx};
-                height: #{48rpx};
-                line-height: #{48rpx};
-                margin-left: #{16rpx};
+                padding: 0 20rpx;
+                height: 48rpx;
+                line-height: 48rpx;
+                margin-left: 16rpx;
                 background-color: #fff;
-                border-radius: #{26rpx};
-                border: #{2rpx} solid #e2e2e2;
+                border-radius: 26rpx;
+                border: 2rpx solid #e2e2e2;
                 color: #666666;
                 display: inline-block;
                 width: auto;
-                font-size: #{26rpx};
+                font-size: 26rpx;
             }
 
             .active {
@@ -912,20 +923,20 @@ export default {
         }
 
         .city-type {
-            width: #{410rpx};
+            width: 410rpx;
         }
 
         .label {
-            width: #{200rpx};
-            height: #{48rpx};
-            line-height: #{48rpx};
+            width: 200rpx;
+            height: 48rpx;
+            line-height: 48rpx;
         }
 
         input {
-            width: #{550rpx};
-            height: #{48rpx};
-            line-height: #{48rpx};
-            font-size: #{28rpx};
+            width: 550rpx;
+            height: 48rpx;
+            line-height: 48rpx;
+            font-size: 28rpx;
         }
 
         .preview-fee {
@@ -950,7 +961,7 @@ export default {
 
 .picker-list {
     background-color: #fff;
-    padding-top: #{20rpx};
+    padding-top: 20rpx;
     position: fixed;
     bottom: 0;
     left: 0;
@@ -958,34 +969,36 @@ export default {
 
     .pick {
         width: 100%;
-        height: #{440rpx}
+        height: 440rpx
     }
+
     .picker-view {
         line-height: 34px;
         height: 34px;
-        font-size: #{32rpx};
+        font-size: 32rpx;
         text-align: center;
     }
+
     &.iphone_x {
-        bottom: #{96rpx};
+        bottom: 96rpx;
     }
 }
 
 .picker-header {
-    padding: 0 #{24rpx};
+    padding: 0 24rpx;
     color: #446dfd;
-    font-size: #{32rpx};
+    font-size: 32rpx;
 }
 
 .get {
-    width: #{160rpx};
-    height: #{48rpx};
-    line-height: #{48rpx};
+    width: 160rpx;
+    height: 48rpx;
+    line-height: 48rpx;
     text-align: center;
-    border: #{1rpx} solid #446dfd;
-    border-radius: #{24rpx};
+    border: 1rpx solid #446dfd;
+    border-radius: 24rpx;
     position: absolute;
-    top: #{20rpx};
+    top: 20rpx;
     right: 0;
     display: block;
     color: #446dfd;

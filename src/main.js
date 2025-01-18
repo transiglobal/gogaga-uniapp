@@ -32,6 +32,7 @@ import validation from './core/test.js';
 import appMemberPrice from './components/page-component/app-member-mark/app-member-price';
 import appSupVip from './components/page-component/app-sup-vip/app-sup-vip.vue';
 import * as commonLoad from './core/commonLoad.js';
+import pvi from './core/privateInfo.js';
 // #ifdef MP-WEIXIN
 import shareTimeline from './core/shareTimeline.js';
 // #endif
@@ -88,7 +89,7 @@ Vue.use({
         Vue.prototype.$commonLoad = commonLoad;
         Vue.prototype.$shareAppMessage = shareAppMessage;
         Vue.prototype.$goodsRemind = goodsRemind;
-
+        Vue.prototype.$pvi = pvi;
         // #ifdef MP-WEIXIN
         Vue.prototype.$shareTimeline = shareTimeline;
         // #endif

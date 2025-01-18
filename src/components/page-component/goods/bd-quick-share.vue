@@ -22,14 +22,13 @@
         </text>
         <view v-if="value" class="box">
             <view v-if="posterShow">
-                <app-goods-preview-poster
-                    v-model="posterShow" @close="close" :url="posterUrl"
-                ></app-goods-preview-poster>
+                <app-goods-preview-poster v-model="posterShow" @close="close"
+                    :url="posterUrl"></app-goods-preview-poster>
             </view>
             <view v-else class="quick-center">
                 <view class="head">
-                    <view class="t-omit name">{{extraQuickShare.mall_name}}</view>
-                    <view class="time">{{extraQuickShare.format_time}}</view>
+                    <view class="t-omit name">{{ extraQuickShare.mall_name }}</view>
+                    <view class="time">{{ extraQuickShare.format_time }}</view>
                     <view class="close" @click.stop="close">
                         <icon type></icon>
                     </view>
@@ -37,10 +36,9 @@
                 <scroll-view scroll-y class="scrollbar">
                     <view class="goods-text">
                         <text class="opacity-hide" space="nbsp" id="all_hide_text_0"
-                              v-text="extraQuickShare.share_text"></text>
-                        <text class="share-text"
-                              :class="{'limit': is_limit}" space="nbsp"
-                              v-text="extraQuickShare.share_text"></text>
+                            v-text="extraQuickShare.share_text"></text>
+                        <text class="share-text" :class="{ 'limit': is_limit }" space="nbsp"
+                            v-text="extraQuickShare.share_text"></text>
                         <view v-if="is_all_btn" class="all" @click.stop="showText">
                             <block v-if="is_limit">全文</block>
                             <block v-else>收起</block>
@@ -48,7 +46,7 @@
                     </view>
 
                     <view class="goods-image dir-left-wrap">
-                        <view v-for="(item,index) in extraQuickShare.share_pic" :key="index">
+                        <view v-for="(item, index) in extraQuickShare.share_pic" :key="index">
                             <image @click.stop="previewImage(index)" :src="item.pic_url" lazy-load></image>
                         </view>
                     </view>
@@ -80,7 +78,8 @@
         </view>
 
         <!-- 视频号弹框 -->
-        <app-share-video-number :goods-id="goodsId" :is-show="isShowVideoNumber" @close="closeVideoNumber"></app-share-video-number>
+        <app-share-video-number :goods-id="goodsId" :is-show="isShowVideoNumber"
+            @close="closeVideoNumber"></app-share-video-number>
     </view>
 </template>
 
@@ -179,7 +178,7 @@ export default {
                 data: this.extraQuickShare.share_text,
                 success() {
                     //#ifndef MP-WEIXIN
-                    uni.showToast({title: '复制成功'});
+                    uni.showToast({ title: '复制成功' });
                     // #endif
                 },
             });
@@ -189,7 +188,7 @@ export default {
             if (!self.extraQuickShare.share_pic) {
                 return '';
             }
-            uni.showLoading({title: `图片保存中`});
+            uni.showLoading({ title: `图片保存中` });
             self.$request({
                 url: self.$api.quick_share.poster_list,
                 data: {
@@ -204,7 +203,7 @@ export default {
 
                     self.$utils.batchSave(urls, 'image').then(result => {
                         const customize_a = function () {
-                            uni.showToast({title: '保存成功'});
+                            uni.showToast({ title: '保存成功' });
                         };
                         const customize_b = function () {
                             self.friendModel = true;
@@ -233,7 +232,7 @@ export default {
                 title: title,
                 imageUrl: imageUrl,
                 path: this.goodsId === 0 ? '/pages/index/index' : '/pages/goods/goods',
-                params: this.goodsId === 0 ? {} : {id: this.goodsId},
+                params: this.goodsId === 0 ? {} : { id: this.goodsId },
             });
         },
         previewImage(index) {
@@ -261,21 +260,21 @@ export default {
 <style scoped lang="scss">
 .friend-box {
     position: fixed;
-    top: #{563rpx};
+    top: 563rpx;
     width: 100%;
     left: 0;
     z-index: 1701;
 
-    .info > cover-view:first-child {
-        margin-bottom: #{30rpx};
+    .info>cover-view:first-child {
+        margin-bottom: 30rpx;
     }
 
     .info {
-        width: #{413rpx};
-        height: #{209rpx};
+        width: 413rpx;
+        height: 209rpx;
         color: #ffffff;
-        font-size: #{28rpx};
-        border-radius: #{16rpx};
+        font-size: 28rpx;
+        border-radius: 16rpx;
         margin: 0 auto;
         background: rgba(0, 0, 0, 0.8);
 
@@ -284,15 +283,16 @@ export default {
         }
 
         .text {
-            padding-left: #{13rpx};
+            padding-left: 13rpx;
         }
 
         .icon {
-            height: #{28rpx};
-            width: #{28rpx};
+            height: 28rpx;
+            width: 28rpx;
         }
     }
 }
+
 .opacity-hide {
     position: fixed;
     top: 0;
@@ -326,7 +326,7 @@ export default {
         z-index: 1700;
         left: 0;
         bottom: 0;
-        width: #{750rpx};
+        width: 750rpx;
         opacity: 1;
         visibility: visible;
         height: 100%;
@@ -335,8 +335,8 @@ export default {
 
     .quick-center {
         background: #ffffff;
-        border-top-left-radius: #{16rpx};
-        border-top-right-radius: #{16rpx};
+        border-top-left-radius: 16rpx;
+        border-top-right-radius: 16rpx;
         position: absolute;
         width: 100%;
         height: auto;
@@ -347,10 +347,10 @@ export default {
 }
 
 .app-center {
-    width: calc(100% - #{80rpx});
-    padding-top: #{100rpx};
-    padding-bottom: #{77rpx};
-    border-radius: #{8rpx};
+    width: calc(100% - 80rpx);
+    padding-top: 100rpx;
+    padding-bottom: 77rpx;
+    border-radius: 8rpx;
     background-color: white;
     position: absolute;
     top: 50%;
@@ -358,22 +358,22 @@ export default {
     transform: translate(-50%, -50%);
 
     .app-close {
-        width: #{30rpx};
-        height: #{30rpx};
+        width: 30rpx;
+        height: 30rpx;
         background-size: cover;
         background-repeat: no-repeat;
         background-image: url("../../../static/image/icon/close.png");
         position: absolute;
-        top: #{28rpx};
-        right: #{24rpx};
+        top: 28rpx;
+        right: 24rpx;
 
     }
 
     .app-image-iframe {
-        width: #{440rpx};
-        height: #{783rpx};
+        width: 440rpx;
+        height: 783rpx;
         position: relative;
-        box-shadow: #{2rpx} #{2rpx} #{10rpx} #d9d9d9;
+        box-shadow: 2rpx 2rpx 10rpx #d9d9d9;
 
         .text {
             text-align: center;
@@ -382,58 +382,59 @@ export default {
     }
 
     .app-button {
-        width: #{500rpx};
-        height: #{80rpx};
-        margin-top: #{38rpx};
-        margin-bottom: #{24rpx};
+        width: 500rpx;
+        height: 80rpx;
+        margin-top: 38rpx;
+        margin-bottom: 24rpx;
     }
 
     .app-text {
-        font-size: #{24rpx};
+        font-size: 24rpx;
         color: #999999;
     }
 }
 
 .head {
-    padding: 0 #{24rpx};
+    padding: 0 24rpx;
 
     .name {
-        padding-top: #{30rpx};
+        padding-top: 30rpx;
         color: #212121;
-        font-size: #{34rpx};
+        font-size: 34rpx;
         max-width: 80%;
     }
 
     .time {
-        font-size: #{24rpx};
+        font-size: 24rpx;
         color: #a0a0a0;
-        padding-top: #{10rpx};
-        padding-bottom: #{20rpx};
+        padding-top: 10rpx;
+        padding-bottom: 20rpx;
     }
 
     .close {
         position: absolute;
-        top: #{12rpx};
-        right: #{12rpx};
-        padding: #{12rpx};
+        top: 12rpx;
+        right: 12rpx;
+        padding: 12rpx;
         z-index: 111;
+
         icon {
             background-image: url("../../../plugins/quick_share/image/close.png");
             background-repeat: no-repeat;
             background-size: 100% 100%;
-            height: #{30rpx};
-            width: #{30rpx};
+            height: 30rpx;
+            width: 30rpx;
         }
     }
 }
 
 .scrollbar {
-    max-height: #{876rpx};
+    max-height: 876rpx;
 }
 
 .goods-text {
-    padding: 0 #{24rpx};
-    font-size: #{32rpx};
+    padding: 0 24rpx;
+    font-size: 32rpx;
     color: #212121;
 
     .share-text {
@@ -450,18 +451,18 @@ export default {
     }
 
     .all {
-        padding-top: #{10rpx};
+        padding-top: 10rpx;
         color: #5b6a91;
     }
 }
 
 .goods-image {
-    padding: #{10rpx} #{24rpx - 8rpx} #{30rpx} #{24rpx - 8rpx};
+    padding: 10rpx #{24rpx - 8rpx} 30rpx #{24rpx - 8rpx};
 
     view {
-        height: #{227rpx};
-        width: #{227rpx};
-        margin: #{6rpx};
+        height: 227rpx;
+        width: 227rpx;
+        margin: 6rpx;
     }
 
     image {
@@ -473,36 +474,36 @@ export default {
 
 .goods-set {
     color: #a0a0a0;
-    font-size: #{28rpx};
-    border-top: #{1rpx} solid #e2e2e2;
-    padding: #{20rpx} #{24rpx} #{53rpx};
+    font-size: 28rpx;
+    border-top: 1rpx solid #e2e2e2;
+    padding: 20rpx 24rpx 53rpx;
 
     .margin {
         margin: 0 auto;
     }
 
     .line {
-        height: #{50rpx};
+        height: 50rpx;
         width: #{1px};
-        margin: 0 #{26rpx};
+        margin: 0 26rpx;
         background: #dcdfe6;
     }
 
     image {
         background-repeat: no-repeat;
         background-size: 100% 100%;
-        height: #{50rpx};
-        width: #{50rpx};
+        height: 50rpx;
+        width: 50rpx;
     }
 
     .friend {
-        margin-right: #{15rpx};
-        margin-left: #{20rpx};
+        margin-right: 15rpx;
+        margin-left: 20rpx;
         background-image: url("../../../plugins/quick_share/image/friend.png");
     }
 
     .video-number {
-        margin-left: #{20rpx};
+        margin-left: 20rpx;
         background-image: url("../../../static/image/icon/video-number-2.png");
     }
 

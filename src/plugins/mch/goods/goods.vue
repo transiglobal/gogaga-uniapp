@@ -558,14 +558,14 @@ export default {
 
 <style scoped lang="scss">
 .goods-name {
-    padding: #{24rpx};
+    padding: 24rpx;
     background-color: #ffffff;
     color: $uni-important-color-black;
     display: block;
 }
 
 .goods-subtitle {
-    padding: #{24rpx};
+    padding: 24rpx;
     padding-top: 0;
     font-size: 24rpx;
     background-color: #ffffff;
@@ -574,40 +574,40 @@ export default {
 
 
 .attr {
-    padding: #{24rpx} 0;
+    padding: 24rpx 0;
     background-color: #f7f7f7;
 }
 
 .recommend {
     .recommend-title {
-        margin: #{40rpx} 0 #{32rpx} 0;
+        margin: 40rpx 0 32rpx 0;
         font-size: $uni-font-size-weak-one;
         color: $uni-general-color-two;
 
         .border {
-            border-top: #{2rpx} solid #bbbbbb;
+            border-top: 2rpx solid #bbbbbb;
             height: 0;
-            width: #{40rpx};
-            margin: 0 #{24rpx};
+            width: 40rpx;
+            margin: 0 24rpx;
         }
 
         image {
-            width: #{24rpx};
-            height: #{24rpx};
+            width: 24rpx;
+            height: 24rpx;
             display: block;
-            margin-right: #{12rpx};
+            margin-right: 12rpx;
         }
     }
 }
 
 .shop-btn {
-    height: #{64rpx};
+    height: 64rpx;
     border: #{1px} solid #cdcdcd;
     color: #666666;
     background: #FFFFFF;
-    width: #{146rpx};
-    line-height: #{64rpx};
-    border-radius: #{32rpx};
+    width: 146rpx;
+    line-height: 64rpx;
+    border-radius: 32rpx;
     text-align: center;
 }
 
@@ -666,7 +666,7 @@ export default {
 }
 
 .comments {
-    margin-bottom: #{20rpx};
+    margin-bottom: 20rpx;
     background-color: #ffffff;
 }
 
@@ -675,7 +675,7 @@ export default {
 
     image {
         width: 100%;
-        height: #{80rpx};
+        height: 80rpx;
         display: block;
     }
 }
@@ -689,48 +689,48 @@ export default {
 }
 
 .shop-info {
-    height: #{124rpx};
+    height: 124rpx;
     color: #999999;
-    font-size: #{24rpx};
+    font-size: 24rpx;
     background: #FFFFFF;
     width: 702upx;
     margin: 24upx 24upx 0 24upx;
 
     >image {
-        border-radius: #{8rpx};
-        margin: 0 #{20rpx};
-        height: #{80rpx};
-        width: #{80rpx}
+        border-radius: 8rpx;
+        margin: 0 20rpx;
+        height: 80rpx;
+        width: 80rpx
     }
 
     .store-name {
         line-height: 1.5em;
-        font-size: #{32rpx};
+        font-size: 32rpx;
         color: #353535;
-        margin-bottom: #{16rpx};
+        margin-bottom: 16rpx;
     }
 
     .store-num {
-        margin-right: #{32rpx};
+        margin-right: 32rpx;
     }
 
     .contain {
-        width: #{152rpx};
+        width: 152rpx;
         height: 100%;
 
         image {
-            height: #{40rpx};
-            width: #{40rpx};
+            height: 40rpx;
+            width: 40rpx;
             display: block;
         }
 
         view {
-            margin-top: #{8rpx};
+            margin-top: 8rpx;
         }
     }
 
     .store-btn {
-        margin: 0 #{20rpx};
+        margin: 0 20rpx;
     }
 }
 
@@ -738,28 +738,28 @@ export default {
     width: 702rpx;
     margin: 0 24upx 24upx 24upx;
     padding: 20upx;
-    font-size: #{24rpx};
+    font-size: 24rpx;
     background: #FFFFFF;
     border-radius: 0 0 15upx 15upx;
 
     .address {
         color: #666666;
-        max-height: #{560rpx};
+        max-height: 560rpx;
     }
 
     .km {
         color: #999999;
-        margin-top:#{10rpx};
+        margin-top: 10rpx;
     }
 
     .icon-address {
-        width: #{120rpx};
+        width: 120rpx;
         border-left: 1px solid #e2e2e2;
     }
 
     image {
-        height: #{32rpx};
-        width: #{32rpx};
+        height: 32rpx;
+        width: 32rpx;
         display: block;
     }
 }

@@ -178,8 +178,9 @@
                             </view>
                         </template>
                         <template v-else-if="temp.id === 'empty'">
-                            <app-empty v-bind:background-color="temp.data.background"
-                                v-bind:height="temp.data.height"></app-empty>
+                            <app-empty v-bind:background-color="temp.data.background" :marginLeft="temp.data.marginLeft"
+                                :marginRight="temp.data.marginRight" :marginTop="temp.data.marginTop"
+                                :marginBottom="temp.data.marginBottom" v-bind:height="temp.data.height"></app-empty>
                         </template>
                         <template v-else-if="temp.id === 'customer'">
                             <app-customer v-bind:bg="temp.data.bg" v-bind:bg-padding="temp.data.bg_padding"

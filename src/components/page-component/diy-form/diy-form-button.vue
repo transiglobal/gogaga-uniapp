@@ -530,10 +530,10 @@ export default {
 
 <style scoped lang="scss">
 ._diy-form-label {
-    padding-left: #{20rpx};
-    font-size: #{30rpx};
+    padding-left: 20rpx;
+    font-size: 30rpx;
     white-space: nowrap;
-    margin-bottom: #{18rpx};
+    margin-bottom: 18rpx;
 }
 
 ._diy-form-label.required:after {
@@ -659,7 +659,7 @@ export default {
     .update-btn {
         height: 40rpx;
         width: 40rpx;
-        margin-bottom: #{18rpx};
+        margin-bottom: 18rpx;
 
         >image {
             height: 100%;

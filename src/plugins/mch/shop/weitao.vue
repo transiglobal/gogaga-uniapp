@@ -354,7 +354,7 @@ export default {
         padding: 0 24rpx 12rpx;
 
         .w-goods-box {
-            padding: 22rpx 0 #{25rpx};
+            padding: 22rpx 0 25rpx;
             background: white;
             margin-top: 12rpx;
             margin-bottom: 20rpx;

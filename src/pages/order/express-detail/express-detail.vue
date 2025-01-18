@@ -115,50 +115,50 @@ export default {
 }
 
 .express-box .top-box {
-    padding: #{20rpx};
+    padding: 20rpx;
     background-color: #ffffff;
 }
 
 .express-box .label {
-    margin-right: #{10rpx};
+    margin-right: 10rpx;
 }
 
 .express-box .goods-pic {
-    width: #{130rpx};
-    height: #{130rpx};
-    margin-right: #{20rpx};
+    width: 130rpx;
+    height: 130rpx;
+    margin-right: 20rpx;
 }
 
 .logistics-box {
-    padding: #{20rpx} #{25rpx};
+    padding: 20rpx 25rpx;
     background-color: #fff;
-    margin-top: #{25rpx};
+    margin-top: 25rpx;
     font-size: $uni-font-size-weak-two;
     color: $uni-general-color-two;
 }
 
 .logistics-box .item-box {
-    border-left: #{1rpx} solid $uni-weak-color-one;
-    padding-left: #{45rpx};
+    border-left: 1rpx solid $uni-weak-color-one;
+    padding-left: 45rpx;
     position: relative;
 }
 
 .logistics-box .item {
-    margin-bottom: #{25rpx};
-    padding-bottom: #{25rpx};
-    border-bottom: #{1rpx} solid $uni-weak-color-one;
+    margin-bottom: 25rpx;
+    padding-bottom: 25rpx;
+    border-bottom: 1rpx solid $uni-weak-color-one;
 }
 
 .logistics-box .item .sign {
-    width: #{16rpx};
-    height: #{16rpx};
+    width: 16rpx;
+    height: 16rpx;
     position: absolute;
     left: #{-7rpx};
 }
 
 .logistics-box .item .sign-big {
-    width: #{32rpx};
-    height: #{32rpx};
+    width: 32rpx;
+    height: 32rpx;
     position: absolute;
     left: #{-16rpx};
 }

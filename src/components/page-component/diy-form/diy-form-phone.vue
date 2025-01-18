@@ -205,10 +205,10 @@ export default {
 
 <style scoped lang="scss">
 ._diy-form-label {
-    padding-left: #{20rpx};
-    font-size: #{30rpx};
+    padding-left: 20rpx;
+    font-size: 30rpx;
     white-space: nowrap;
-    margin-bottom: #{18rpx};
+    margin-bottom: 18rpx;
 }
 
 ._diy-form-label.required:after {

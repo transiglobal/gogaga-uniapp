@@ -51,8 +51,8 @@
             <!--商品详情-->
             <bd-detail :detail="detail"></bd-detail>
             <!--相关推荐-->
-            <app-goods-recommend :sureCart="true" :comment-style="comment_style" :theme="getTheme"
-                :goods-list="recommend_list"></app-goods-recommend>
+            <!-- <app-goods-recommend :sureCart="true" :comment-style="comment_style" :theme="getTheme"
+                :goods-list="recommend_list"></app-goods-recommend> -->
             <!--空格区域-->
             <view class="safe-area-inset-bottom u-bottom">
                 <view class="u-bottom-height" :class="uBottomHeight"></view>
@@ -132,13 +132,13 @@
                                 <view class="service" v-else-if="item === 'contact_web'"
                                     @click="router('/pages/web/web?url=' + encodeURIComponent(mall.setting.web_service_url))"
                                     :style="{ 'background': good_negotiable.length !== 3 ? getTheme.background_gradient_btn : '', 'color': good_negotiable.length === 1 ? getTheme.main_text : '' }"
-                                    :class="good_negotiable.length === 3 ? 'default-bakground bd-three-one ' : good_negotiable.length === 2 ? 'bd-btn-half text ' : ' all-radius all-width '">
+                                    :class="good_negotiable.length === 3 ? 'default-background bd-three-one ' : good_negotiable.length === 2 ? 'bd-btn-half text ' : ' all-radius all-width '">
                                     客服
                                 </view>
                                 <!-- #ifdef MP-WEIXIN || H5 -->
                                 <view class="service" v-else-if="item === 'contact_qy'" @click="customer"
                                     :style="{ 'background': good_negotiable.length !== 3 ? getTheme.background_gradient_btn : '', 'color': good_negotiable.length === 1 ? getTheme.main_text : '' }"
-                                    :class="good_negotiable.length === 3 ? 'default-bakground bd-three-one ' : good_negotiable.length === 2 ? 'bd-btn-half text ' : ' all-radius all-width '">
+                                    :class="good_negotiable.length === 3 ? 'default-background bd-three-one ' : good_negotiable.length === 2 ? 'bd-btn-half text ' : ' all-radius all-width '">
                                     客服
                                 </view>
                                 <!-- #endif -->
@@ -770,8 +770,8 @@ export default {
         color: #999999;
 
         image {
-            width: #{12rpx};
-            height: #{22rpx};
+            width: 12rpx;
+            height: 22rpx;
         }
     }
 }
@@ -792,12 +792,12 @@ export default {
 }
 
 .price {
-    padding-top: #{24rpx};
+    padding-top: 24rpx;
     background-color: #ffffff;
 }
 
 .vip-card {
-    padding-bottom: #{20rpx};
+    padding-bottom: 20rpx;
     background-color: #fff;
 }
 
@@ -807,7 +807,7 @@ export default {
 
 .bottom {
     width: 100%;
-    height: #{110rpx};
+    height: 110rpx;
 }
 
 .bd-bottom {
@@ -918,7 +918,7 @@ export default {
 
 .bd-exchange {
     line-height: 70upx;
-    font-size: #{28rpx};
+    font-size: 28rpx;
     text-align: center;
     color: #fff;
     border-radius: 35upx;
@@ -933,7 +933,7 @@ export default {
     color: #ffffff;
 }
 
-.default-bakground {
+.default-background {
     background-color: #446dfd;
     color: #ffffff;
 }

@@ -285,14 +285,14 @@ export default {
 }
 
 .app-body {
-    width: #{750rpx};
+    width: 750rpx;
     background-color: white;
-    padding: 0 #{24rpx} #{24rpx} #{24rpx};
+    padding: 0 24rpx 24rpx 24rpx;
 
     .app-item {
-        width: #{702rpx};
-        height: #{212rpx};
-        margin-top: #{20rpx};
+        width: 702rpx;
+        height: 212rpx;
+        margin-top: 20rpx;
 
         .app-image {
             background-size: 100% 100%;
@@ -305,22 +305,22 @@ export default {
 
 .app-small {
     width: $screen-width;
-    padding: 0 #{27rpx};
+    padding: 0 27rpx;
     background-color: white;
 
     .app-item {
-        width: #{120rpx};
-        margin: #{64rpx} #{27rpx} 0 #{27rpx};
+        width: 120rpx;
+        margin: 64rpx 27rpx 0 27rpx;
 
         .app-image {
-            width: #{120rpx};
-            height: #{120rpx};
-            margin-bottom: #{20rpx};
+            width: 120rpx;
+            height: 120rpx;
+            margin-bottom: 20rpx;
         }
 
         .app-name {
             color: #353535;
-            font-size: #{26rpx};
+            font-size: 26rpx;
             width: 100%;
             word-break: break-all;
             text-overflow: ellipsis;
@@ -342,28 +342,28 @@ export default {
 
     .app-t {
         width: 100%;
-        padding-top: #{24rpx};
-        padding-left: #{24rpx};
+        padding-top: 24rpx;
+        padding-left: 24rpx;
 
         >text {
-            margin-bottom: #{20rpx};
+            margin-bottom: 20rpx;
         }
 
         .app-text {
-            border: #{1rpx} solid #cccccc;
-            font-size: #{28rpx};
+            border: 1rpx solid #cccccc;
+            font-size: 28rpx;
             color: #666666;
-            padding: 0 #{28rpx};
+            padding: 0 28rpx;
             display: inline-block;
-            height: #{54rpx};
-            line-height: #{54rpx};
-            margin-right: #{24rpx};
-            border-radius: #{28rpx};
+            height: 54rpx;
+            line-height: 54rpx;
+            margin-right: 24rpx;
+            border-radius: 28rpx;
         }
 
         .app-active-color {
             color: #ff4544;
-            border: #{1rpx} solid #ff4544;
+            border: 1rpx solid #ff4544;
         }
     }
 }
@@ -373,24 +373,24 @@ export default {
     background: #ffffff;
 
     .app-right {
-        width: #{524rpx};
-        margin-left: #{22rpx};
+        width: 524rpx;
+        margin-left: 22rpx;
 
         .app-background {
-            width: #{500rpx};
-            height: #{184rpx};
-            margin: #{20rpx} #{24rpx} #{20rpx} 0;
+            width: 500rpx;
+            height: 184rpx;
+            margin: 20rpx 24rpx 20rpx 0;
         }
 
         .app-item {
-            margin-left: #{2rpx};
-            height: #{158rpx};
-            width: #{524rpx};
-            margin-bottom: #{20rpx};
+            margin-left: 2rpx;
+            height: 158rpx;
+            width: 524rpx;
+            margin-bottom: 20rpx;
 
             .app-image {
-                height: #{158rpx};
-                width: #{524rpx};
+                height: 158rpx;
+                width: 524rpx;
             }
         }
     }
@@ -401,28 +401,28 @@ export default {
     background: white;
 
     .app-right {
-        width: #{546rpx};
+        width: 546rpx;
 
         .app-background {
-            width: #{500rpx};
-            height: #{184rpx};
-            margin: #{20rpx} #{24rpx} #{20rpx} #{24rpx};
+            width: 500rpx;
+            height: 184rpx;
+            margin: 20rpx 24rpx 20rpx 24rpx;
         }
 
         .app-item {
-            width: #{182rpx};
-            height: #{138rpx};
+            width: 182rpx;
+            height: 138rpx;
             display: inline-block;
-            margin-bottom: #{40rpx};
+            margin-bottom: 40rpx;
 
             .app-image {
-                height: #{104rpx};
-                width: #{104rpx};
+                height: 104rpx;
+                width: 104rpx;
             }
 
             .app-name {
-                font-size: #{26rpx};
-                margin-top: #{8rpx};
+                font-size: 26rpx;
+                margin-top: 8rpx;
                 color: #353535;
                 word-break: break-all;
                 text-overflow: ellipsis;
@@ -440,53 +440,53 @@ export default {
     background: white;
 
     .app-right {
-        width: #{524rpx};
-        margin-left: #{22rpx};
+        width: 524rpx;
+        margin-left: 22rpx;
 
         .app-background {
-            width: #{500rpx};
-            height: #{184rpx};
-            margin: #{20rpx} #{24rpx} #{20rpx} 0;
+            width: 500rpx;
+            height: 184rpx;
+            margin: 20rpx 24rpx 20rpx 0;
         }
 
         .app-item {
-            margin-left: #{2rpx};
-            width: #{524rpx};
+            margin-left: 2rpx;
+            width: 524rpx;
 
             .app-image {
-                width: #{524rpx};
-                height: #{158rpx};
-                margin-bottom: #{20rpx};
+                width: 524rpx;
+                height: 158rpx;
+                margin-bottom: 20rpx;
             }
 
             .app-top {
                 position: relative;
-                width: #{524rpx};
-                margin: #{20rpx} 0 #{40rpx} 0;
+                width: 524rpx;
+                margin: 20rpx 0 40rpx 0;
             }
 
             .app-text {
-                font-size: #{28rpx};
+                font-size: 28rpx;
                 color: #353535;
             }
 
             .app-icon {
                 position: absolute;
-                right: #{24rpx};
+                right: 24rpx;
 
                 text {
-                    font-size: #{26rpx};
+                    font-size: 26rpx;
                     color: #999999;
-                    margin-left: #{16rpx};
+                    margin-left: 16rpx;
                 }
 
                 icon {
-                    width: #{13rpx};
-                    height: #{22rpx};
+                    width: 13rpx;
+                    height: 22rpx;
                     background-image: url("../../../static/image/icon/arrow-right.png");
                     background-size: 100% 100%;
                     background-repeat: no-repeat;
-                    margin-left: #{24rpx};
+                    margin-left: 24rpx;
                 }
             }
         }
@@ -498,64 +498,64 @@ export default {
     background: white;
 
     .app-right {
-        width: #{546rpx};
+        width: 546rpx;
         background-color: white;
 
         .app-background {
-            width: #{500rpx};
-            height: #{184rpx};
-            margin: #{20rpx} #{24rpx} #{40rpx} #{24rpx};
+            width: 500rpx;
+            height: 184rpx;
+            margin: 20rpx 24rpx 40rpx 24rpx;
         }
 
         .app-item {
-            width: #{546rpx};
+            width: 546rpx;
 
             .app-top {
                 width: 100%;
-                padding-left: #{24rpx};
-                margin-bottom: #{40rpx};
+                padding-left: 24rpx;
+                margin-bottom: 40rpx;
 
                 .app-text {
-                    font-size: #{28rpx};
+                    font-size: 28rpx;
                     color: #353535;
                 }
 
                 .app-icon {
                     position: absolute;
-                    right: #{24rpx};
+                    right: 24rpx;
 
                     text {
-                        font-size: #{26rpx};
+                        font-size: 26rpx;
                         color: #999999;
-                        margin-left: #{16rpx};
+                        margin-left: 16rpx;
                     }
 
                     icon {
-                        width: #{13rpx};
-                        height: #{22rpx};
+                        width: 13rpx;
+                        height: 22rpx;
                         background-image: url("../../../static/image/icon/arrow-right.png");
                         background-size: 100% 100%;
                         background-repeat: no-repeat;
-                        margin-left: #{24rpx};
+                        margin-left: 24rpx;
                     }
                 }
             }
 
             .app-item-child {
                 display: inline-block;
-                height: #{138rpx};
-                width: #{182rpx};
-                margin-bottom: #{40rpx};
+                height: 138rpx;
+                width: 182rpx;
+                margin-bottom: 40rpx;
 
                 .app-image {
-                    width: #{104rpx};
-                    height: #{104rpx};
+                    width: 104rpx;
+                    height: 104rpx;
                 }
 
                 .app-text {
-                    font-size: #{26rpx};
+                    font-size: 26rpx;
                     color: #353535;
-                    margin-top: #{8rpx};
+                    margin-top: 8rpx;
                 }
             }
         }

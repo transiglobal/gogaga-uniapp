@@ -4,35 +4,24 @@
             <view class="app-content dir-left-nowrap main-between cross-center">
                 <view class="app-line"></view>
                 <image v-if="showIcon" class="app-icon-love image-cover image-no-rep"
-                       :src="commentStyle? commentStyle.pic_url : '../../../static/image/icon/icon-favorite.png'"></image>
-                <text class="app-text" :style="{color: commentStyle ? commentStyle.text_color :'#999' }">
+                    :src="commentStyle ? commentStyle.pic_url : '../../../static/image/icon/icon-favorite.png'"></image>
+                <text class="app-text" :style="{ color: commentStyle ? commentStyle.text_color : '#999' }">
                     {{ commentStyle ? commentStyle.text : text }}
                 </text>
                 <view class="app-line"></view>
             </view>
         </view>
         <view class="recommend-list main-between flex-wrap">
-            <app-goods
-              v-for="(goods,idx) in list" :key="goods.id"
-              :showTag="false"
-              :listStyle="2"
-              :index="idx"
-              :theme="getTheme"
-              :goods="goods"
-              :show_time="false"
-              :showBuyBtn="false"
-              :c_border_top="16"
-              :c_border_bottom="16"
-              :padding="24"
-              :show_sale="true"
-            ></app-goods>
+            <app-goods v-for="(goods, idx) in list" :key="goods.id" :showTag="false" :listStyle="2" :index="idx"
+                :theme="getTheme" :goods="goods" :show_time="false" :showBuyBtn="false" :c_border_top="16"
+                :c_border_bottom="16" :padding="24" :show_sale="true"></app-goods>
         </view>
     </view>
 </template>
 
 <script>
 import appGoods from '@/components/basic-component/app-goods/app-goods.vue';
-import {mapState, mapGetters} from 'vuex';
+import { mapState, mapGetters } from 'vuex';
 
 export default {
     name: 'app-related-suggestion-product',
@@ -163,29 +152,29 @@ export default {
 
     .app-top {
         width: 100%;
-        //height: #{50rpx};
-        margin: #{40rpx} 0 #{32rpx} 0;
+        //height: 50rpx;
+        margin: 40rpx 0 32rpx 0;
 
         .app-content {
-            height: #{24rpx};
-            //width: calc(100% - #{450rpx});
+            height: 24rpx;
+
+            //width: calc(100% - 450rpx);
             .app-line {
-                width: #{56rpx};
-                height: #{2rpx};
-                margin: 0 #{12rpx};
+                width: 56rpx;
+                height: 2rpx;
+                margin: 0 12rpx;
                 background-color: #bbbbbb;
             }
 
             .app-icon-love {
-                width: #{24rpx};
-                height: #{24rpx};
-                margin-left: #{12rpx}
-                //background-image: url('../../../static/image/icon/icon-favorite.png');
+                width: 24rpx;
+                height: 24rpx;
+                margin-left: 12rpx //background-image: url('../../../static/image/icon/icon-favorite.png');
             }
 
             .app-text {
-                margin: 0 #{12rpx};
-                font-size: #{24rpx};
+                margin: 0 12rpx;
+                font-size: 24rpx;
                 color: #999999;
             }
         }
@@ -271,7 +260,7 @@ export default {
         display: -webkit-box;
         -webkit-box-orient: vertical;
         -webkit-line-clamp: 1;
-        font-size: #{24rpx};
+        font-size: 24rpx;
         color: #999999;
     }
 }
@@ -296,10 +285,10 @@ export default {
 
 .deposit {
     display: inline-block;
-    font-size: #{19rpx};
+    font-size: 19rpx;
     color: #ffffff;
     line-height: 1;
-    border-radius: #{7rpx};
+    border-radius: 7rpx;
     padding: #{5rpx 5rpx};
     word-break: break-all;
     text-overflow: ellipsis;
@@ -322,6 +311,7 @@ export default {
     color: #999999;
     text-decoration: line-through;
 }
+
 .recommend-list {
     padding: 0 24rpx;
 }

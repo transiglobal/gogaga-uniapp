@@ -35,7 +35,8 @@
                                         class="style-input main-center cross-center">
                                         <text>{{ item.label }}</text>
                                         <icon v-if="item.value == selectForm.style"
-                                            :style="{ 'background-color': getTheme.background }" class="icon-active" type>
+                                            :style="{ 'background-color': getTheme.background }" class="icon-active"
+                                            type>
                                         </icon>
                                     </view>
                                 </template>
@@ -59,7 +60,8 @@
                                             :style="{ 'background-image': `url(${appImg.poster[item.pic_name]})` }" />
                                         <text>{{ item.label }}</text>
                                         <icon v-if="item.value == selectForm.typesetting"
-                                            :style="{ 'background-color': getTheme.background }" class="icon-active" type>
+                                            :style="{ 'background-color': getTheme.background }" class="icon-active"
+                                            type>
                                         </icon>
                                     </view>
                                 </template>
@@ -81,7 +83,8 @@
                                 <view v-if="item.value === 2" class="type-gradient"></view>
                                 <text>{{ item.label }}</text>
                                 <icon v-if="item.value == selectForm.type"
-                                    :style="{ 'background-color': getTheme.background }" class="icon-active" type></icon>
+                                    :style="{ 'background-color': getTheme.background }" class="icon-active" type>
+                                </icon>
                             </view>
                         </view>
                     </view>
@@ -312,66 +315,66 @@ $box: #f7f7f7;
 .app-scroll {
     width: 100%;
     white-space: nowrap;
-    padding: 0 #{14rpx};
+    padding: 0 14rpx;
 }
 
 .poster-goods {
     height: 100vh;
 
     .head {
-        height: #{655rpx};
+        height: 655rpx;
         width: 100%;
     }
 
     .setting {
-        padding-top: #{20rpx};
-        font-size: #{24rpx};
+        padding-top: 20rpx;
+        font-size: 24rpx;
         color: #353535;
         background: #FFFFFF;
-        padding-bottom: #{48rpx};
+        padding-bottom: 48rpx;
 
         .line {
-            margin-bottom: #{24rpx};
+            margin-bottom: 24rpx;
 
             .label {
-                height: #{56rpx};
+                height: 56rpx;
 
                 icon {
                     background-image: url("../../static/image/poster/mark.png");
                     background-size: 100% 100%;
-                    height: #{21rpx};
-                    width: #{21rpx};
+                    height: 21rpx;
+                    width: 21rpx;
                     background-repeat: no-repeat;
-                    margin-left: #{24rpx};
+                    margin-left: 24rpx;
                     border-radius: 50%;
                 }
 
                 text {
                     line-height: 1;
-                    padding-left: #{12rpx};
+                    padding-left: 12rpx;
                     padding-right: #{26rpx - 14rpx};
                 }
             }
 
             .style-input {
                 position: relative;
-                height: #{56rpx};
-                width: #{120rpx};
+                height: 56rpx;
+                width: 120rpx;
                 background: $box;
-                border-radius: #{5rpx};
-                margin: 0 #{14rpx};
+                border-radius: 5rpx;
+                margin: 0 14rpx;
 
                 .type-pure {
-                    height: #{32rpx};
-                    width: #{32rpx};
-                    margin-right: #{10rpx};
+                    height: 32rpx;
+                    width: 32rpx;
+                    margin-right: 10rpx;
                     background: #d8d8d8;
                 }
 
                 .type-gradient {
-                    height: #{32rpx};
-                    width: #{32rpx};
-                    margin-right: #{10rpx};
+                    height: 32rpx;
+                    width: 32rpx;
+                    margin-right: 10rpx;
                     background: linear-gradient(#d8d8d8, #FFFFFF);
                 }
 
@@ -379,15 +382,15 @@ $box: #f7f7f7;
         }
 
         .active {
-            border-width: #{3rpx};
+            border-width: 3rpx;
             border-style: solid;
             background: #FFFFFF !important;
         }
 
         .icon-active {
             background-image: url("../../static/image/poster/input-active.png");
-            height: #{38rpx};
-            width: #{38rpx};
+            height: 38rpx;
+            width: 38rpx;
             background-repeat: no-repeat;
             background-size: 100% 100%;
             position: absolute;
@@ -399,43 +402,43 @@ $box: #f7f7f7;
 
         .line-input {
             position: relative;
-            border-radius: #{5rpx};
-            margin: 0 #{14rpx} #{14rpx};
+            border-radius: 5rpx;
+            margin: 0 14rpx 14rpx;
             background: $box;
-            width: #{140rpx};
-            height: #{56rpx};
+            width: 140rpx;
+            height: 56rpx;
 
             .icon-square {
                 background-size: 100% 100%;
-                height: #{32rpx};
-                width: #{32rpx};
+                height: 32rpx;
+                width: 32rpx;
                 background-repeat: no-repeat;
             }
 
             text {
-                margin-left: #{10rpx};
+                margin-left: 10rpx;
             }
         }
 
         .color-bg {
             position: relative;
             display: inline-block;
-            height: #{60rpx};
-            width: #{60rpx};
-            border-radius: #{5rpx};
+            height: 60rpx;
+            width: 60rpx;
+            border-radius: 5rpx;
             border: 1px solid #e5e5e5;
-            margin-right: #{26rpx};
-            margin-top: #{19rpx};
+            margin-right: 26rpx;
+            margin-top: 19rpx;
         }
     }
 
     .button {
-        font-size: #{32rpx};
-        border-radius: #{40rpx};
-        height: #{68rpx};
-        margin: #{34rpx} auto 0;
+        font-size: 32rpx;
+        border-radius: 40rpx;
+        height: 68rpx;
+        margin: 34rpx auto 0;
         color: #ffffff;
-        width: #{500rpx};
+        width: 500rpx;
     }
 }
 </style>

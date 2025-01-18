@@ -9,11 +9,11 @@
                     ，是否继续?
                 </view>
             </view>
-            <view class="bg" :style="{backgroundImage: 'url(' + appImg.lottery.bg+ ')'}"></view>
-            <view @click="next" class="btn main-center cross-center" :style="{'background-color': getTheme.background}">
+            <view class="bg" :style="{ backgroundImage: 'url(' + appImg.lottery.bg + ')' }"></view>
+            <view @click="next" class="btn main-center cross-center" :style="{ 'background-color': getTheme.background }">
                 继续抽奖
             </view>
-            <view @click="closeModel" class="fail" :style="{'color': getTheme.color}">
+            <view @click="closeModel" class="fail" :style="{ 'color': getTheme.color }">
                 放弃抽奖
             </view>
         </view>
@@ -21,7 +21,7 @@
 </template>
 
 <script>
-import {mapState, mapGetters} from 'vuex';
+import { mapState, mapGetters } from 'vuex';
 
 export default {
     name: 'integral-model',
@@ -81,49 +81,49 @@ export default {
         position: relative;
         text-align: center;
         margin: 0 auto;
-        width: #{534rpx};
+        width: 534rpx;
         background-color: #FFFFFF;
-        border-radius: #{16rpx};
+        border-radius: 16rpx;
         z-index: 2;
         top: 20%;
 
         .close {
             position: absolute;
-            height: #{30rpx};
-            width: #{30rpx};
-            top: #{24rpx};
-            right: #{24rpx};
+            height: 30rpx;
+            width: 30rpx;
+            top: 24rpx;
+            right: 24rpx;
         }
 
         .header {
-            font-size: #{32rpx};
+            font-size: 32rpx;
             color: #353535;
             font-weight: bold;
-            margin: #{40rpx} auto;
+            margin: 40rpx auto;
         }
 
         .bg {
             background-size: 100% 100%;
             background-repeat: no-repeat;
-            height: #{263rpx};
-            width: #{355rpx};
+            height: 263rpx;
+            width: 355rpx;
             display: block;
-            margin-bottom: #{40rpx};
+            margin-bottom: 40rpx;
         }
 
         .btn {
-            height: #{76rpx};
-            width: #{366rpx};
+            height: 76rpx;
+            width: 366rpx;
             color: #FFFFFF;
-            font-size: #{32rpx};
-            border-radius: #{40rpx};
-            margin-bottom: #{36rpx};
+            font-size: 32rpx;
+            border-radius: 40rpx;
+            margin-bottom: 36rpx;
         }
 
         .fail {
             line-height: 1;
-            font-size: #{28rpx};
-            margin-bottom: #{40rpx};
+            font-size: 28rpx;
+            margin-bottom: 40rpx;
         }
     }
 }

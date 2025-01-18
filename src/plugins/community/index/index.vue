@@ -9,7 +9,8 @@
                         <view class="title-name">
                             <view class="title-text">{{ item.title }}</view>
                             <view v-if="item.condition > 0">满{{ item.num }}{{ item.condition == 1 ?
-                                '人':'件'}}成团，已参团{{ item.condition_count ? item.condition_count : '0' }}{{ item.condition ==
+                                '人' : '件' }}成团，已参团{{ item.condition_count ? item.condition_count : '0' }}{{ item.condition
+                                    ==
                                 1 ? '人':'件'}}</view>
                         </view>
                         <view class="status-text" :style="{ 'color': getTheme.color }">{{ item.statusText }}</view>
@@ -440,9 +441,9 @@ export default {
             position: absolute;
             top: 50%;
             margin-top: #{-12rpx};
-            right: #{24rpx};
-            width: #{12rpx};
-            height: #{24rpx};
+            right: 24rpx;
+            width: 12rpx;
+            height: 24rpx;
         }
     }
 

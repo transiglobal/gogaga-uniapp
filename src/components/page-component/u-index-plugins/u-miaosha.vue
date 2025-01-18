@@ -2,42 +2,34 @@
     <u-index-plugins url="/plugins/miaosha/advance/advance">
         <template v-slot:u-top-name>
             <view class="cross-center u-plugin-top">
-                <view class="u-plugin-icon" :style="{'background-color': theme.background,'background-image': 'url('+appImg.icon_home_miaosha+')'}"></view>
+                <view class="u-plugin-icon"
+                    :style="{ 'background-color': theme.background, 'background-image': 'url(' + appImg.icon_home_miaosha + ')' }">
+                </view>
                 <template v-if="newData.open_date">
-                    <view :class="timer ? 'box-grow-0' : 'box-grow-1'">{{newData.str}}</view>
+                    <view :class="timer ? 'box-grow-0' : 'box-grow-1'">{{ newData.str }}</view>
                     <view class="box-grow-1 dir-left-nowrap u-time-box" v-if="timer">
-                        <view class="main-center cross-center u-time">{{timer.hour}}</view>
+                        <view class="main-center cross-center u-time">{{ timer.hour }}</view>
                         <view class="main-center cross-center u-symbol">:</view>
-                        <view class="main-center cross-center u-time">{{timer.min}}</view>
+                        <view class="main-center cross-center u-time">{{ timer.min }}</view>
                         <view class="main-center cross-center u-symbol">:</view>
-                        <view class="main-center cross-center u-time">{{timer.sec}}</view>
+                        <view class="main-center cross-center u-time">{{ timer.sec }}</view>
                     </view>
                 </template>
             </view>
         </template>
         <template v-slot:u-body>
-            <view class="scroll-list" :class="style === '2' ? 'main-between two-list':'dir-left-nowrap'">
-                <app-goods
-                  v-for="(goods,idx) in goodsList" :key="goods.id"
-                  :index="idx"
-                  :showTag="false"
-                  :theme="theme"
-                  :goods="goods"
-                  :c_border_top="16"
-                  :isIndex="true"
-                  :scrollWidth="304"
-                  :isUnderLinePrice="true"
-                  :showBuyBtn="false"
-                  :padding="48"
-                  :listStyle="0">
-                  </app-goods>
+            <view class="scroll-list" :class="style === '2' ? 'main-between two-list' : 'dir-left-nowrap'">
+                <app-goods v-for="(goods, idx) in goodsList" :key="goods.id" :index="idx" :showTag="false" :theme="theme"
+                    :goods="goods" :c_border_top="16" :isIndex="true" :scrollWidth="304" :isUnderLinePrice="true"
+                    :showBuyBtn="false" :padding="48" :listStyle="0">
+                </app-goods>
             </view>
         </template>
     </u-index-plugins>
 </template>
 
 <script>
-import {mapGetters, mapState} from 'vuex';
+import { mapGetters, mapState } from 'vuex';
 import uIndexPlugins from '../u-index-plugins/u-index-plugins.vue';
 import appGoods from '../../basic-component/app-goods/app-goods.vue';
 
@@ -60,7 +52,7 @@ export default {
         is_required: Boolean,
         appImg: {
             type: Object,
-            default: function() {
+            default: function () {
                 return {
                     plugins_out: ''
                 }
@@ -68,7 +60,7 @@ export default {
         },
         appSetting: {
             type: Object,
-            default: function() {
+            default: function () {
                 return {
                     is_show_stock: 1,
                     sell_out_pic: '',
@@ -111,7 +103,7 @@ export default {
                 if (v) {
                     clearInterval(this.time);
                     clearTimeout(this.timeOut);
-                    return ;
+                    return;
                 }
 
             },
@@ -134,7 +126,7 @@ export default {
                 page_id: this.page_id,
                 index: this.index
             }
-            if(this.goods_num) {
+            if (this.goods_num) {
                 para.goods_num = this.goods_num
             }
             this.$request({
@@ -199,20 +191,23 @@ export default {
 </script>
 
 <style scoped lang="scss">
-    @import url('./index.scss');
-    .u-time-box {
-        margin-left: #{23rpx};
-    }
-    .u-symbol {
-        width: 20upx;
-        height: 34upx;
-    }
-    .u-time {
-        padding: 0 8rpx;
-        height: #{40rpx};
-        background-color: #666666;
-        color: #ffffff;
-        font-size: #{28rpx};
-        border-radius: #{4rpx};
-    }
+@import url('./index.scss');
+
+.u-time-box {
+    margin-left: 23rpx;
+}
+
+.u-symbol {
+    width: 20upx;
+    height: 34upx;
+}
+
+.u-time {
+    padding: 0 8rpx;
+    height: 40rpx;
+    background-color: #666666;
+    color: #ffffff;
+    font-size: 28rpx;
+    border-radius: 4rpx;
+}
 </style>

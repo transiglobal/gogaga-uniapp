@@ -6,8 +6,9 @@
                 {{ data.title }}
             </view>
             <view :style="[inputStyle]" class="calendar-basic dir-left-nowrap cross-center">
-                <view class="_diy-form-label box-grow-0" :style="{ color: data.title_color }" v-if="data.list_style == 3"
-                    :class="{ required: data.is_required }" style="padding: 0;margin: 0 16rpx 0 0;">
+                <view class="_diy-form-label box-grow-0" :style="{ color: data.title_color }"
+                    v-if="data.list_style == 3" :class="{ required: data.is_required }"
+                    style="padding: 0;margin: 0 16rpx 0 0;">
                     {{ calcTextWidth(data.title) }}
                 </view>
                 <view v-if="data.is_alone == 1" class="dir-left-nowrap cross-center"
@@ -166,10 +167,10 @@ export default {
 
 <style scoped lang="scss">
 ._diy-form-label {
-    padding-left: #{20rpx};
-    font-size: #{30rpx};
+    padding-left: 20rpx;
+    font-size: 30rpx;
     white-space: nowrap;
-    margin-bottom: #{18rpx};
+    margin-bottom: 18rpx;
 }
 
 ._diy-form-label.required:after {

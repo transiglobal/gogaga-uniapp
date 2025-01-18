@@ -38,7 +38,7 @@ export default {
 }
 
 .rule {
-    padding: #{30rpx};
+    padding: 30rpx;
 
     .text {
         word-break: break-all;

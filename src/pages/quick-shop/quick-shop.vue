@@ -20,7 +20,7 @@
                         <app-jump-button form url="/pages/cart/cart">
                             <text class="app-active-num" :style="{ 'background-color': getTheme.background }"
                                 v-if="activeNum !== '0' || activeNum === 0">{{ activeNum > 99 ? '99+' :
-                                activeNum}}</text>
+                                    activeNum }}</text>
                         </app-jump-button>
                     </view>
                 </view>
@@ -69,9 +69,11 @@
                                                             会员价
                                                             <text class="price-float"
                                                                 v-if="item.memberList.priceInt != '免费'">￥</text>
-                                                            <text class="price-int">{{ item.memberList.priceInt }}</text>
+                                                            <text class="price-int">{{ item.memberList.priceInt
+                                                                }}</text>
                                                             <text v-if="item.memberList.priceFloat != '.00'"
-                                                                class="price-float">{{ item.memberList.priceFloat }}</text>
+                                                                class="price-float">{{ item.memberList.priceFloat
+                                                                }}</text>
                                                         </view>
                                                     </view>
                                                     <view v-else class="app-original-price">￥{{ item.original_price }}
@@ -81,7 +83,8 @@
                                                         <text class="price-float"
                                                             v-if="item.priceList.priceInt > 0 || item.priceList.priceInt == 0">￥</text>
                                                         <text class="price-int"
-                                                            :class="item.priceList.priceInt > 0 || item.priceList.priceInt == 0 ? '' : 'text'">{{ item.priceList.priceInt }}</text>
+                                                            :class="item.priceList.priceInt > 0 || item.priceList.priceInt == 0 ? '' : 'text'">{{
+                                                            item.priceList.priceInt }}</text>
                                                         <text class="price-float">{{ item.priceList.priceFloat }}</text>
                                                         <text class="price-float"
                                                             v-if="item.attr_groups.length > 1">起</text>
@@ -422,7 +425,7 @@ export default {
     width: $screen-width;
 
     .app-left {
-        width: #{160rpx};
+        width: 160rpx;
 
         .app-quick-scroll {
             width: 100%;
@@ -432,7 +435,7 @@ export default {
             .app-text {
                 background-color: #f3f3f3;
                 width: 100%;
-                font-size: #{24rpx};
+                font-size: 24rpx;
                 color: #353535;
                 position: relative;
                 padding: 33rpx 36rpx;
@@ -441,7 +444,7 @@ export default {
                     position: absolute;
                     left: 0;
                     top: 0;
-                    width: #{4rpx};
+                    width: 4rpx;
                     height: 100%;
                 }
 
@@ -463,52 +466,52 @@ export default {
         }
 
         .app-cart {
-            width: #{160rpx};
-            height: #{136rpx};
+            width: 160rpx;
+            height: 136rpx;
             background-color: #f3f3f3;
 
             .app-icon {
-                width: #{96rpx};
-                height: #{96rpx};
-                margin: 0 #{32rpx} #{40rpx} #{32rpx};
+                width: 96rpx;
+                height: 96rpx;
+                margin: 0 32rpx 40rpx 32rpx;
                 border-radius: 50%;
-                box-shadow: #{0.1rpx} #{0.1rpx} #{5rpx} rgba(0, 0, 0, 0.1);
+                box-shadow: #{0.1rpx} #{0.1rpx} 5rpx rgba(0, 0, 0, 0.1);
                 background-image: url("./image/cart-big.png");
                 position: relative;
             }
 
             .app-active-num {
                 position: absolute;
-                top: #{26rpx};
-                right: #{10rpx};
-                border-radius: #{12rpx};
-                font-size: #{18rpx};
-                height: #{24rpx};
-                line-height: #{24rpx};
+                top: 26rpx;
+                right: 10rpx;
+                border-radius: 12rpx;
+                font-size: 18rpx;
+                height: 24rpx;
+                line-height: 24rpx;
                 color: #FFFFFF;
-                padding: 0 #{8rpx};
+                padding: 0 8rpx;
             }
         }
     }
 
     .app-right {
-        width: calc(100% - #{160rpx});
+        width: calc(100% - 160rpx);
         background-color: #ffffff;
 
         .app-active {
-            height: #{98rpx};
+            height: 98rpx;
             width: 100%;
 
             .app-active-line {
-                width: #{24rpx};
-                height: #{2rpx};
+                width: 24rpx;
+                height: 2rpx;
                 background-color: #CCCCCC;
             }
 
             .app-active-name {
-                max-width: #{400rpx};
-                margin: 0 #{10rpx};
-                font-size: #{24rpx};
+                max-width: 400rpx;
+                margin: 0 10rpx;
+                font-size: 24rpx;
                 color: #999999;
                 white-space: nowrap;
                 text-overflow: ellipsis;
@@ -518,23 +521,23 @@ export default {
 
         .app-scroll-right {
             .app-request {
-                padding-top: #{1rpx};
+                padding-top: 1rpx;
             }
 
             .app-item-item {
-                width: calc(100% - #{22rpx});
-                margin-left: #{22rpx};
-                margin-top: #{23rpx};
+                width: calc(100% - 22rpx);
+                margin-left: 22rpx;
+                margin-top: 23rpx;
             }
         }
 
         .app-item {
-            width: calc(100% - #{22rpx});
+            width: calc(100% - 22rpx);
             position: relative;
 
             .out-dialog {
-                width: #{190rpx};
-                height: #{190rpx};
+                width: 190rpx;
+                height: 190rpx;
                 position: absolute;
                 top: 0;
                 left: 0;
@@ -542,29 +545,29 @@ export default {
                 background-color: rgba(0, 0, 0, .5);
 
                 image {
-                    width: #{190rpx};
-                    height: #{190rpx};
-                    border-radius: #{16rpx};
+                    width: 190rpx;
+                    height: 190rpx;
+                    border-radius: 16rpx;
                 }
             }
 
             .app-image {
-                border-radius: #{16rpx};
-                height: #{190rpx};
-                width: #{190rpx};
-                margin-right: #{20rpx};
+                border-radius: 16rpx;
+                height: 190rpx;
+                width: 190rpx;
+                margin-right: 20rpx;
                 flex-shrink: 0;
             }
 
             .app-content {
-                width: calc(100% - #{192rpx} - #{22rpx});
-                min-height: #{190rpx};
+                width: calc(100% - 192rpx - 22rpx);
+                min-height: 190rpx;
                 background-color: white;
                 white-space: normal;
 
                 .app-top {
                     width: 100%;
-                    font-size: #{28rpx};
+                    font-size: 28rpx;
                     margin-bottom: 4rpx;
                     color: #333333;
                     word-break: break-all;
@@ -576,37 +579,37 @@ export default {
                 }
 
                 .app-volume {
-                    font-size: #{22rpx};
+                    font-size: 22rpx;
                     color: #999999;
                     margin-bottom: 2rpx;
                 }
 
                 .app-bottom {
                     width: 100%;
-                    padding-bottom: #{16rpx};
+                    padding-bottom: 16rpx;
                     position: relative;
 
                     .app-button {
                         flex-shrink: 0;
-                        height: #{44rpx};
+                        height: 44rpx;
                     }
 
                     ::v-deep button {
                         text-align: center;
-                        width: #{104rpx};
-                        line-height: #{44rpx};
+                        width: 104rpx;
+                        line-height: 44rpx;
                     }
 
                     .app-price {
-                        font-size: #{28rpx};
+                        font-size: 28rpx;
 
                         .app-symbol {
-                            font-size: #{18rpx};
+                            font-size: 18rpx;
                         }
                     }
 
                     .app-min-price {
-                        font-size: #{40rpx};
+                        font-size: 40rpx;
                         margin-top: 10rpx;
                         margin-right: 14rpx;
                         font-family: Alibaba;
@@ -634,7 +637,7 @@ export default {
                     }
 
                     .app-original-price {
-                        font-size: #{24rpx};
+                        font-size: 24rpx;
                         color: #999999;
                         text-decoration: line-through;
                     }
@@ -642,14 +645,14 @@ export default {
                     .app-num {
                         position: absolute;
                         background-color: white;
-                        border: #{1rpx} solid;
-                        border-radius: #{12rpx};
-                        height: #{24rpx};
-                        padding: 0 #{6rpx};
-                        bottom: #{51rpx};
-                        right: #{15rpx};
-                        font-size: #{18rpx};
-                        line-height: #{24rpx};
+                        border: 1rpx solid;
+                        border-radius: 12rpx;
+                        height: 24rpx;
+                        padding: 0 6rpx;
+                        bottom: 51rpx;
+                        right: 15rpx;
+                        font-size: 18rpx;
+                        line-height: 24rpx;
                     }
                 }
             }

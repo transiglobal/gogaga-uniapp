@@ -7,8 +7,10 @@
             <!-- 订单切换 -->
             <view v-if="!search" class="tab-info">
                 <view class='main-center tab'>
-                    <view @click="tabStatus(1)" :class="['tab-item', 'tab-left', `${status == 1 ? 'active' : ''}`]">普通订单</view>
-                    <view @click="tabStatus(2)" :class="['tab-item', 'tab-right', `${status == 2 ? 'active' : ''}`]">维权订单
+                    <view @click="tabStatus(1)" :class="['tab-item', 'tab-left', `${status == 1 ? 'active' : ''}`]">普通订单
+                    </view>
+                    <view @click="tabStatus(2)" :class="['tab-item', 'tab-right', `${status == 2 ? 'active' : ''}`]">
+                        维权订单
                     </view>
                 </view>
             </view>
@@ -17,8 +19,8 @@
                 <view class="search-input">
                     <image class="search-icon" src='/static/image/icon/icon-search.png'></image>
                     <input :focus="!msg" @confirm='searchMethod' confirm-type='search' v-model='keyword'
-                        placeholder-style='color:#999999;font-size:13px;' @blur="getFocus = false" @focus="getFocus = true"
-                        placeholder='请输入订单号/商品名称/收货人姓名搜索' />
+                        placeholder-style='color:#999999;font-size:13px;' @blur="getFocus = false"
+                        @focus="getFocus = true" placeholder='请输入订单号/商品名称/收货人姓名搜索' />
                     <image v-if="getFocus && keyword.length > 0" @click.stop="clearSearch" class="search-clear"
                         src="../image/clear.png"></image>
                 </view>
@@ -109,10 +111,11 @@
                             <view class="status-text" v-else-if="item.new_status > 1">已关闭</view>
                             <view class="status-text"
                                 v-else-if="item.sign == 'weekly_buy' && item.plugin_data && item.plugin_data.extra && item.plugin_data.extra.weekly_buy && item.plugin_data.extra.weekly_buy.now_express">
-                                <text
-                                    class="weekly-info">第{{ item.plugin_data.extra.weekly_buy.now_express.week_number }}期</text>{{ item.plugin_data.extra.weekly_buy.now_express.is_confirm
+                                <text class="weekly-info">第{{ item.plugin_data.extra.weekly_buy.now_express.week_number
+                                    }}期</text>{{ item.plugin_data.extra.weekly_buy.now_express.is_confirm
                                         == 1 ? '已收货' : item.plugin_data.extra.weekly_buy.now_express.is_send == 1 ? '待收货' :
-                                '待发货'}}</view>
+                                        '待发货' }}
+                            </view>
                             <view class="status-text"
                                 v-else-if="item.is_send == 0 && item.is_pay == 1 && item.detailExpress && item.detailExpress.length > 0">
                                 部分发货</view>
@@ -153,16 +156,18 @@
                                 :src='goods.goods_info.goods_attr.pic_url ? goods.goods_info.goods_attr.pic_url : goods.goods_info.goods_attr.cover_pic'>
                             </image>
                             <view v-if="status == 2" class="goods-status">{{ item.type == 3 ? '仅退款' :
-                                item.refund_type_text}}</view>
+                                item.refund_type_text }}</view>
                             <view class='t-omit-two goods-name'>{{ goods.goods_info.goods_attr.name }}</view>
                             <view class="goods-attr t-omit">
-                                <text v-for="attr in goods.attr_list"
-                                    :key="attr.attr_id">{{ attr.attr_group_name }}:{{ attr.attr_name }}</text>
+                                <text v-for="attr in goods.attr_list" :key="attr.attr_id">{{ attr.attr_group_name }}:{{
+                                    attr.attr_name }}</text>
                             </view>
                             <view class="goods-num">x{{ goods.num }}</view>
                             <view class="goods-price">
                                 <span
-                                    v-if="item.plugin_data && item.plugin_data.exchange_list && item.plugin_data.exchange_list.length">{{ item.plugin_data.exchange_list[dIndex].value }}{{ item.plugin_data.price_name }}+</span>
+                                    v-if="item.plugin_data && item.plugin_data.exchange_list && item.plugin_data.exchange_list.length">{{
+                                        item.plugin_data.exchange_list[dIndex].value }}{{ item.plugin_data.price_name
+                                    }}+</span>
                                 ￥{{ goods.total_price }}
                             </view>
                         </view>
@@ -170,13 +175,13 @@
                             <view class="price-info">
                                 <text class="other">合计</text>
                                 <span v-if="status == 1">
-                                    <text
-                                        v-if="item.plugin_data.exchange_count">{{ item.plugin_data.exchange_count }}{{ item.plugin_data.price_name }}+</text>
+                                    <text v-if="item.plugin_data.exchange_count">{{ item.plugin_data.exchange_count }}{{
+                                        item.plugin_data.price_name }}+</text>
                                     <text>￥{{ item.total_pay_price }}</text>
                                 </span>
                                 <text v-if="status == 2">￥{{ item.refund_price }}</text>
-                                <text v-if="status == 1 && item.is_show_express === 1"
-                                    class="other">(含运费￥{{ item.express_price }})</text>
+                                <text v-if="status == 1 && item.is_show_express === 1" class="other">(含运费￥{{
+                                    item.express_price }})</text>
                             </view>
                         </view>
                     </view>
@@ -978,40 +983,40 @@ export default {
 }
 
 .search-order {
-    padding: #{96rpx} 0 #{120rpx};
+    padding: 96rpx 0 120rpx;
 }
 
 .no-tip {
     position: fixed;
-    top: #{400rpx};
+    top: 400rpx;
     left: 0;
     right: 0;
     margin: 0 auto;
     color: #666666;
-    font-size: #{24rpx};
-    width: #{240rpx};
+    font-size: 24rpx;
+    width: 240rpx;
     text-align: center;
 
     image {
-        height: #{240rpx};
-        width: #{240rpx};
-        margin-bottom: #{20rpx};
+        height: 240rpx;
+        width: 240rpx;
+        margin-bottom: 20rpx;
     }
 }
 
 .tab {
-    margin: #{24rpx} auto;
-    width: #{320rpx};
-    height: #{56rpx};
+    margin: 24rpx auto;
+    width: 320rpx;
+    height: 56rpx;
 }
 
 .bottom-tab {
     width: 100%;
-    height: #{96rpx};
+    height: 96rpx;
     background-color: #fff;
-    font-size: #{20rpx};
+    font-size: 20rpx;
     color: #9096ad;
-    padding-top: #{14rpx};
+    padding-top: 14rpx;
 
 }
 
@@ -1037,8 +1042,8 @@ export default {
 }
 
 .tab-icon {
-    height: #{48rpx};
-    width: #{48rpx};
+    height: 48rpx;
+    width: 48rpx;
     display: inline-block;
 }
 
@@ -1049,30 +1054,30 @@ export default {
     top: 0;
     left: 0;
     right: 0;
-    height: #{104rpx};
+    height: 104rpx;
 }
 
 .tab-item {
-    width: #{160rpx};
+    width: 160rpx;
     text-align: center;
-    height: #{56rpx};
-    line-height: #{54rpx};
+    height: 56rpx;
+    line-height: 54rpx;
     background-color: #fff;
     color: #666;
-    font-size: #{24rpx};
+    font-size: 24rpx;
     display: block;
 
     &.tab-left {
-        border-top-left-radius: #{28rpx};
-        border-bottom-left-radius: #{28rpx};
-        border: #{2rpx} solid #446dfd;
+        border-top-left-radius: 28rpx;
+        border-bottom-left-radius: 28rpx;
+        border: 2rpx solid #446dfd;
         border-right: 0;
     }
 
     &.tab-right {
-        border-top-right-radius: #{28rpx};
-        border-bottom-right-radius: #{28rpx};
-        border: #{2rpx} solid #446dfd;
+        border-top-right-radius: 28rpx;
+        border-bottom-right-radius: 28rpx;
+        border: 2rpx solid #446dfd;
         border-left: 0;
     }
 
@@ -1085,91 +1090,91 @@ export default {
 .search-area {
     position: fixed;
     z-index: 3;
-    top: #{104rpx};
+    top: 104rpx;
     left: 0;
     right: 0;
-    height: #{88rpx};
-    line-height: #{88rpx};
+    height: 88rpx;
+    line-height: 88rpx;
     background-color: #efeff4;
-    padding: 0 #{48rpx} 0 #{24rpx};
+    padding: 0 48rpx 0 24rpx;
 }
 
 .search {
-    height: #{56rpx};
-    line-height: #{56rpx};
-    border-radius: #{28rpx};
+    height: 56rpx;
+    line-height: 56rpx;
+    border-radius: 28rpx;
     background-color: #fff;
     color: #b2b2b2;
-    width: #{528rpx};
+    width: 528rpx;
     text-align: center;
 }
 
 .choose {
     color: #446dfd;
-    font-size: #{26rpx};
+    font-size: 26rpx;
 
     image {
-        width: #{22rpx};
-        height: #{12rpx};
-        margin-left: #{12rpx};
+        width: 22rpx;
+        height: 12rpx;
+        margin-left: 12rpx;
     }
 }
 
 .navs-info {
     background-color: #fff;
-    border-bottom: #{1rpx} solid #e2e2e2;
+    border-bottom: 1rpx solid #e2e2e2;
     position: fixed;
     z-index: 2;
-    top: #{182rpx};
+    top: 182rpx;
     left: 0;
     right: 0;
-    padding-top: #{10rpx};
+    padding-top: 10rpx;
 }
 
 .navs {
-    height: #{100rpx};
-    font-size: #{28rpx};
+    height: 100rpx;
+    font-size: 28rpx;
     color: #666;
     text-align: center;
     position: relative;
 
     &.more-navs {
-        line-height: #{100rpx};
+        line-height: 100rpx;
     }
 
     .active {
         color: #446dfd;
         display: inline-block;
-        height: #{100rpx};
-        line-height: #{102rpx};
-        border-bottom: #{2rpx} solid #446dfd;
+        height: 100rpx;
+        line-height: 102rpx;
+        border-bottom: 2rpx solid #446dfd;
     }
 
     image {
-        height: #{16rpx};
-        width: #{16rpx};
-        margin-left: #{16rpx};
+        height: 16rpx;
+        width: 16rpx;
+        margin-left: 16rpx;
         display: block;
         float: right;
-        margin-top: #{42rpx};
+        margin-top: 42rpx;
     }
 }
 
 .order-item {
     background-color: #fff;
-    padding: #{24rpx};
-    margin: #{20rpx} #{24rpx} 0;
-    border-radius: #{16rpx};
+    padding: 24rpx;
+    margin: 20rpx 24rpx 0;
+    border-radius: 16rpx;
     display: block;
 }
 
 .order-info {
-    font-size: #{24rpx};
+    font-size: 24rpx;
     color: #353535;
-    margin-bottom: #{24rpx};
+    margin-bottom: 24rpx;
 
     .remark-info {
-        margin-top: #{8rpx};
+        margin-top: 8rpx;
     }
 
     .status-text {
@@ -1178,89 +1183,89 @@ export default {
 }
 
 .order-user {
-    height: #{72rpx};
+    height: 72rpx;
     background-color: #f7f7f7;
-    padding-left: #{28rpx};
-    font-size: #{24rpx};
+    padding-left: 28rpx;
+    font-size: 24rpx;
     color: #353535;
 
     .t-omit {
-        max-width: #{200rpx};
+        max-width: 200rpx;
     }
 
     view:first-of-type {
-        margin-right: #{32rpx};
+        margin-right: 32rpx;
     }
 }
 
 .to-tel {
     color: #446dfd;
-    font-size: #{24rpx};
-    margin-left: #{20rpx};
-    height: #{72rpx};
-    line-height: #{72rpx};
+    font-size: 24rpx;
+    margin-left: 20rpx;
+    height: 72rpx;
+    line-height: 72rpx;
 
     image {
         height: 14px;
         width: 14px;
-        margin-right: #{12rpx};
+        margin-right: 12rpx;
         display: inline-block;
     }
 }
 
 .goods {
-    height: #{160rpx};
-    margin-top: #{24rpx};
+    height: 160rpx;
+    margin-top: 24rpx;
     position: relative;
-    font-size: #{24rpx};
+    font-size: 24rpx;
     color: #353535;
-    margin-bottom: #{24rpx};
+    margin-bottom: 24rpx;
 
     .goods-status {
-        height: #{40rpx};
-        line-height: #{40rpx};
+        height: 40rpx;
+        line-height: 40rpx;
         color: #fff;
-        width: #{160rpx};
+        width: 160rpx;
         position: absolute;
         bottom: 0;
         left: 0;
         text-align: center;
         background-color: #446dfd;
-        border-bottom-left-radius: #{4rpx};
-        border-bottom-right-radius: #{4rpx};
+        border-bottom-left-radius: 4rpx;
+        border-bottom-right-radius: 4rpx;
     }
 
     .goods-img {
-        height: #{160rpx};
-        width: #{160rpx};
+        height: 160rpx;
+        width: 160rpx;
         float: left;
-        margin-right: #{20rpx};
-        border-radius: #{4rpx};
+        margin-right: 20rpx;
+        border-radius: 4rpx;
     }
 
     .goods-attr {
-        font-size: #{24rpx};
+        font-size: 24rpx;
         color: #999;
         position: absolute;
-        top: #{78rpx};
-        left: #{180rpx};
+        top: 78rpx;
+        left: 180rpx;
         width: 70%;
 
         text {
-            margin-right: #{20rpx};
+            margin-right: 20rpx;
         }
     }
 
     .goods-num {
-        font-size: #{24rpx};
+        font-size: 24rpx;
         color: #999;
         position: absolute;
-        top: #{126rpx};
-        left: #{180rpx};
+        top: 126rpx;
+        left: 180rpx;
     }
 
     .goods-price {
-        font-size: #{24rpx};
+        font-size: 24rpx;
         color: #353535;
         position: absolute;
         bottom: 0;
@@ -1269,11 +1274,11 @@ export default {
 }
 
 .price-info {
-    font-size: #{28rpx};
+    font-size: 28rpx;
     color: #353535;
 
     .other {
-        font-size: #{24rpx};
+        font-size: 24rpx;
         color: #999;
     }
 }
@@ -1281,22 +1286,22 @@ export default {
 .more-menu {
     position: fixed;
     z-index: 5;
-    top: #{270rpx};
-    padding-top: #{22rpx};
-    right: #{22rpx};
-    width: #{196rpx};
+    top: 270rpx;
+    padding-top: 22rpx;
+    right: 22rpx;
+    width: 196rpx;
     background-color: #fff;
-    font-size: #{28rpx};
+    font-size: 28rpx;
     color: #666;
-    border-bottom: #{1rpx} solid #e0e0e0;
+    border-bottom: 1rpx solid #e0e0e0;
 
     view {
-        width: #{196rpx};
-        height: #{68rpx};
-        line-height: #{68rpx};
+        width: 196rpx;
+        height: 68rpx;
+        line-height: 68rpx;
         text-align: center;
-        border-left: #{1rpx} solid #e0e0e0;
-        border-right: #{1rpx} solid #e0e0e0;
+        border-left: 1rpx solid #e0e0e0;
+        border-right: 1rpx solid #e0e0e0;
     }
 }
 
@@ -1306,10 +1311,10 @@ export default {
 }
 
 .search-item {
-    height: #{96rpx};
+    height: 96rpx;
     background-color: #efeff4;
-    padding: 0 #{24rpx};
-    font-size: #{28rpx};
+    padding: 0 24rpx;
+    font-size: 28rpx;
     color: #00c203;
     position: fixed;
     top: 0;
@@ -1318,35 +1323,35 @@ export default {
 }
 
 .search-input {
-    height: #{64rpx};
+    height: 64rpx;
     position: relative;
-    width: #{620rpx};
+    width: 620rpx;
 
     .search-clear {
         position: absolute;
-        right: #{15rpx};
-        top: #{21rpx};
-        width: #{30rpx};
-        height: #{30rpx};
+        right: 15rpx;
+        top: 21rpx;
+        width: 30rpx;
+        height: 30rpx;
         z-index: 100;
     }
 
     .search-icon {
-        height: #{22rpx};
-        width: #{22rpx};
+        height: 22rpx;
+        width: 22rpx;
         position: absolute;
-        top: #{21rpx};
-        left: #{28rpx};
+        top: 21rpx;
+        left: 28rpx;
         z-index: 10;
     }
 
     input {
-        padding-left: #{62rpx};
-        padding-right: #{70rpx};
+        padding-left: 62rpx;
+        padding-right: 70rpx;
         background-color: #fff;
-        border-radius: #{32rpx};
-        height: #{64rpx};
-        font-size: #{26rpx};
+        border-radius: 32rpx;
+        height: 64rpx;
+        font-size: 26rpx;
         color: #353535;
         width: 100%;
     }
@@ -1359,27 +1364,27 @@ export default {
     right: 0;
     height: 100%;
     background-color: #fff;
-    padding: #{120rpx} #{4rpx} 0;
-    font-size: #{28rpx};
+    padding: 120rpx 4rpx 0;
+    font-size: 28rpx;
     color: #666;
     z-index: 20;
 }
 
 .search-title {
-    padding: 0 #{20rpx};
-    margin-bottom: #{24rpx};
+    padding: 0 20rpx;
+    margin-bottom: 24rpx;
 }
 
 .keyword-item {
-    height: #{64rpx};
-    line-height: #{64rpx};
-    padding: 0 #{20rpx};
+    height: 64rpx;
+    line-height: 64rpx;
+    padding: 0 20rpx;
     background-color: #f7f7f7;
     color: #333;
-    border-radius: #{32rpx};
-    font-size: #{28rpx};
-    margin-left: #{20rpx};
-    margin-bottom: #{20rpx};
+    border-radius: 32rpx;
+    font-size: 28rpx;
+    margin-left: 20rpx;
+    margin-bottom: 20rpx;
     max-width: 90%;
 }
 
@@ -1394,8 +1399,8 @@ export default {
 }
 
 .dialog {
-    width: #{620rpx};
-    border-radius: #{16rpx};
+    width: 620rpx;
+    border-radius: 16rpx;
     margin: 0 auto;
     background-color: #fff;
     z-index: 20;
@@ -1406,91 +1411,91 @@ export default {
 }
 
 .remark-input {
-    padding: 0 #{32rpx};
-    height: #{80rpx};
-    margin-bottom: #{32rpx};
+    padding: 0 32rpx;
+    height: 80rpx;
+    margin-bottom: 32rpx;
     color: #353535;
 
     input {
-        border-radius: #{16rpx};
+        border-radius: 16rpx;
         background-color: #F7F7F7;
-        height: #{80rpx};
-        line-height: #{80rpx};
-        padding: 0 #{24rpx};
+        height: 80rpx;
+        line-height: 80rpx;
+        padding: 0 24rpx;
     }
 }
 
 .dialog-title {
-    font-size: #{32rpx};
+    font-size: 32rpx;
     color: #353535;
-    width: #{620rpx};
-    margin: #{32rpx} auto #{40rpx};
+    width: 620rpx;
+    margin: 32rpx auto 40rpx;
     text-align: center;
 }
 
 .dialog-choose-item {
-    width: #{170rpx};
-    height: #{68rpx};
-    line-height: #{68rpx};
+    width: 170rpx;
+    height: 68rpx;
+    line-height: 68rpx;
     text-align: center;
-    border-radius: #{34rpx};
-    border: #{2rpx} solid #ddd;
+    border-radius: 34rpx;
+    border: 2rpx solid #ddd;
     color: #666;
-    font-size: #{28rpx};
-    margin-bottom: #{16rpx};
+    font-size: 28rpx;
+    margin-bottom: 16rpx;
 }
 
 .send-item {
-    width: #{180rpx};
-    height: #{68rpx};
-    line-height: #{66rpx};
+    width: 180rpx;
+    height: 68rpx;
+    line-height: 66rpx;
     text-align: center;
-    border-radius: #{34rpx};
-    border: #{2rpx} solid #ddd;
+    border-radius: 34rpx;
+    border: 2rpx solid #ddd;
     color: #666;
     background-color: #fff;
-    font-size: #{28rpx};
-    margin: 0 #{30rpx} #{36rpx};
+    font-size: 28rpx;
+    margin: 0 30rpx 36rpx;
 }
 
 .send-item.active {
     color: #fff;
-    border: #{2rpx} solid #446dfd;
+    border: 2rpx solid #446dfd;
     background-color: #446dfd;
 }
 
 .dialog-choose-item.active {
     color: #446dfd;
-    border: #{2rpx} solid #446dfd;
+    border: 2rpx solid #446dfd;
 }
 
 .btn-area {
-    height: #{88rpx};
+    height: 88rpx;
     position: relative;
-    border-top: #{2rpx} solid #e2e2e2;
+    border-top: 2rpx solid #e2e2e2;
 }
 
 .btn-area.other-btn-area {
-    margin-top: #{10rpx};
+    margin-top: 10rpx;
 }
 
 .btn-area .line {
-    height: #{32rpx};
-    width: #{1rpx};
+    height: 32rpx;
+    width: 1rpx;
     background-color: #e2e2e2;
     position: absolute;
-    top: #{28rpx};
+    top: 28rpx;
     left: 0;
     right: 0;
     margin: 0 auto;
 }
 
 .submit-btn {
-    height: #{88rpx};
-    line-height: #{88rpx};
-    font-size: #{32rpx};
+    height: 88rpx;
+    line-height: 88rpx;
+    font-size: 32rpx;
     color: #666;
-    width: #{310rpx};
+    width: 310rpx;
     text-align: center;
 }
 
@@ -1499,119 +1504,119 @@ export default {
 }
 
 .textarea {
-    height: #{252rpx};
-    width: #{492rpx};
-    padding: #{24rpx} #{32rpx};
-    font-size: #{28rpx};
-    border-radius: #{16rpx};
-    border: #{2rpx} solid #e2e2e2;
+    height: 252rpx;
+    width: 492rpx;
+    padding: 24rpx 32rpx;
+    font-size: 28rpx;
+    border-radius: 16rpx;
+    border: 2rpx solid #e2e2e2;
     text-align: left;
-    margin: #{32rpx} auto;
+    margin: 32rpx auto;
 }
 
 .change-price-item {
     position: relative;
-    height: #{64rpx};
-    line-height: #{64rpx};
+    height: 64rpx;
+    line-height: 64rpx;
     color: #353535;
-    font-size: #{28rpx};
-    margin-bottom: #{26rpx};
+    font-size: 28rpx;
+    margin-bottom: 26rpx;
 }
 
 .change-price-item:first-of-type {
-    margin-bottom: #{32rpx};
+    margin-bottom: 32rpx;
 }
 
 .change-price-item:last-of-type {
-    margin: #{24rpx} 0 #{34rpx};
+    margin: 24rpx 0 34rpx;
 }
 
 .label {
-    height: #{64rpx};
-    line-height: #{64rpx};
+    height: 64rpx;
+    line-height: 64rpx;
     text-align: right;
-    width: #{178rpx};
+    width: 178rpx;
 }
 
 .price-input {
-    width: #{298rpx};
-    height: #{64rpx};
-    margin-left: #{24rpx};
-    border-radius: #{32rpx};
-    padding-left: #{62rpx};
+    width: 298rpx;
+    height: 64rpx;
+    margin-left: 24rpx;
+    border-radius: 32rpx;
+    padding-left: 62rpx;
     background-color: #f7f7f7;
 }
 
 .money {
     position: absolute;
-    left: #{234rpx};
+    left: 234rpx;
 }
 
 .reason {
-    padding-left: #{32rpx};
+    padding-left: 32rpx;
     max-height: 600rpx;
     overflow: scroll;
     margin-bottom: 40rpx;
 
     &+textarea {
-        height: #{186rpx};
-        width: #{556rpx};
+        height: 186rpx;
+        width: 556rpx;
     }
 }
 
 .reason-title {
-    font-size: #{28rpx};
+    font-size: 28rpx;
     color: #999;
-    margin-bottom: #{14rpx};
+    margin-bottom: 14rpx;
 }
 
 .reason-content {
-    font-size: #{28rpx};
+    font-size: 28rpx;
     color: #353535;
-    width: #{556rpx};
-    margin-bottom: #{20rpx};
+    width: 556rpx;
+    margin-bottom: 20rpx;
     word-break: break-all;
 
     &.two-line {
         overflow: hidden;
         //#ifdef MP-ALIPAY
-        height: #{64rpx};
+        height: 64rpx;
         //#endif
         // #ifndef MP-ALIPAY
-        height: #{76rpx};
+        height: 76rpx;
         // #endif
-        margin-bottom: #{10rpx};
+        margin-bottom: 10rpx;
     }
 }
 
 .reason-img {
-    margin-bottom: #{14rpx};
+    margin-bottom: 14rpx;
 }
 
 .reason-img image {
-    height: #{180rpx};
-    width: #{180rpx};
-    margin: 0 #{8rpx} #{8rpx} 0;
+    height: 180rpx;
+    width: 180rpx;
+    margin: 0 8rpx 8rpx 0;
 }
 
 .add-list {
-    margin-top: #{50rpx};
-    max-height: #{388rpx};
+    margin-top: 50rpx;
+    max-height: 388rpx;
     overflow: auto;
-    padding: 0 #{36rpx};
+    padding: 0 36rpx;
 }
 
 .add-item {
-    padding: #{32rpx} 0;
-    margin-left: #{64rpx};
+    padding: 32rpx 0;
+    margin-left: 64rpx;
     position: relative;
-    font-size: #{28rpx};
+    font-size: 28rpx;
     color: #353535;
-    border-bottom: #{1rpx} solid #e2e2e2;
+    border-bottom: 1rpx solid #e2e2e2;
 }
 
 .add-item.delivery-item {
-    padding-left: #{64rpx};
+    padding-left: 64rpx;
     margin-left: 0;
 }
 
@@ -1620,8 +1625,8 @@ export default {
 }
 
 .add-item image {
-    height: #{36rpx};
-    width: #{36rpx};
+    height: 36rpx;
+    width: 36rpx;
     position: absolute;
     left: #{-66rpx};
     top: 50%;
@@ -1636,40 +1641,40 @@ export default {
 }
 
 .add-item .add-name {
-    width: #{220rpx};
+    width: 220rpx;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
 .add-item.delivery-item .add-name {
-    width: #{400rpx};
+    width: 400rpx;
 }
 
 .no-tip {
     position: fixed;
-    top: #{400rpx};
+    top: 400rpx;
     left: 0;
     right: 0;
     margin: 0 auto;
     color: #666666;
-    font-size: #{24rpx};
-    width: #{240rpx};
+    font-size: 24rpx;
+    width: 240rpx;
     text-align: center;
 }
 
 .no-tip image {
-    height: #{240rpx};
-    width: #{240rpx};
-    margin-bottom: #{20rpx};
+    height: 240rpx;
+    width: 240rpx;
+    margin-bottom: 20rpx;
 }
 
 .refund-price {
-    width: #{160rpx};
-    border: #{2rpx} solid #e2e2e2;
-    border-radius: #{5rpx};
-    font-size: #{32rpx};
-    padding: 0 #{5rpx};
+    width: 160rpx;
+    border: 2rpx solid #e2e2e2;
+    border-radius: 5rpx;
+    font-size: 32rpx;
+    padding: 0 5rpx;
 }
 
 .u-bottom-height {
@@ -1677,37 +1682,37 @@ export default {
 }
 
 .delete-icon {
-    height: #{34rpx};
-    width: #{28rpx};
+    height: 34rpx;
+    width: 28rpx;
 }
 
 .candidate-list {
-    max-height: #{420rpx};
+    max-height: 420rpx;
     overflow: hidden;
 }
 
 .icon-search {
-    height: #{24rpx};
-    width: #{24rpx};
-    margin-top: #{16rpx};
+    height: 24rpx;
+    width: 24rpx;
+    margin-top: 16rpx;
 
     &+text {
         color: #b2b2b2;
-        font-size:#{24rpx};
-        margin:0 #{5rpx};
+        font-size: 24rpx;
+        margin: 0 5rpx;
     }
 }
 
 .search-palce {
-    height: #{292rpx};
+    height: 292rpx;
 }
 
 .goods-name {
-    padding-top: #{5rpx};
+    padding-top: 5rpx;
 }
 
 .menu-button {
-    margin-top: #{24rpx};
+    margin-top: 24rpx;
 }
 
 .send-tips {

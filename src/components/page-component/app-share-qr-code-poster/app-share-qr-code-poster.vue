@@ -372,7 +372,7 @@ export default {
 }
 
 .app-share-qr-code-poster {
-    width: #{750rpx};
+    width: 750rpx;
     height: 100%;
     position: fixed;
     z-index: 1701;
@@ -383,15 +383,15 @@ export default {
     background-color: rgba(0, 0, 0, 0.6);
 
     .loading {
-        width: #{220rpx};
-        height: #{220rpx};
+        width: 220rpx;
+        height: 220rpx;
     }
 
     .app-icons {
-        height: #{290rpx};
+        height: 290rpx;
 
         .app-text {
-            font-size: #{26rpx};
+            font-size: 26rpx;
             color: #353535;
         }
 
@@ -400,14 +400,14 @@ export default {
             height: 100%;
 
             .app-icon {
-                width: #{120rpx};
-                height: #{120rpx};
+                width: 120rpx;
+                height: 120rpx;
                 background-size: cover;
                 background-repeat: no-repeat;
                 background-color: white;
                 border-radius: 50%;
-                margin-top: #{60rpx};
-                margin-bottom: #{24rpx};
+                margin-top: 60rpx;
+                margin-bottom: 24rpx;
             }
 
             .app-share {
@@ -421,7 +421,7 @@ export default {
             .app-video-number {}
 
             .text {
-                font-size: #{26rpx};
+                font-size: 26rpx;
                 color: #353535;
             }
         }
@@ -436,12 +436,12 @@ export default {
 
         .app-icons {
             width: 100%;
-            height: #{290rpx};
+            height: 290rpx;
         }
 
         .app-button {
             width: 100%;
-            height: #{100rpx};
+            height: 100rpx;
 
             ::v-deep button {
                 border-radius: 0;
@@ -451,9 +451,9 @@ export default {
     }
 
     .app-center {
-        width: #{538rpx};
-        padding: #{40rpx} 0 #{16rpx};
-        border-radius: #{16rpx};
+        width: 538rpx;
+        padding: 40rpx 0 16rpx;
+        border-radius: 16rpx;
         background-color: white;
         position: absolute;
         top: 50%;
@@ -461,10 +461,10 @@ export default {
         transform: translate(-50%, -50%);
 
         .app-image-iframe {
-            width: #{458rpx};
-            height: #{815rpx};
+            width: 458rpx;
+            height: 815rpx;
             position: relative;
-            box-shadow: #{2rpx} #{2rpx} #{10rpx} #d9d9d9;
+            box-shadow: 2rpx 2rpx 10rpx #d9d9d9;
 
             .text {
                 text-align: center;
@@ -473,14 +473,14 @@ export default {
         }
 
         .app-button {
-            width: #{500rpx};
-            height: #{80rpx};
-            margin-top: #{30rpx};
-            margin-bottom: #{24rpx};
+            width: 500rpx;
+            height: 80rpx;
+            margin-top: 30rpx;
+            margin-bottom: 24rpx;
         }
 
         .app-text {
-            font-size: #{24rpx};
+            font-size: 24rpx;
             color: #999999;
         }
     }
@@ -496,17 +496,17 @@ export default {
         align-items: center;
 
         .item {
-            width: #{622rpx};
-            border-radius: #{16rpx};
+            width: 622rpx;
+            border-radius: 16rpx;
             position: relative;
             background: #ffffff;
 
             .close {
-                width: #{30rpx};
-                height: #{30rpx};
+                width: 30rpx;
+                height: 30rpx;
                 position: absolute;
-                top: #{24rpx};
-                right: #{24rpx};
+                top: 24rpx;
+                right: 24rpx;
                 z-index: 10;
             }
 
@@ -516,19 +516,19 @@ export default {
                 justify-content: center;
                 align-items: center;
                 color: #353535;
-                font-size: #{32rpx};
-                margin: #{40rpx} 0;
+                font-size: 32rpx;
+                margin: 40rpx 0;
             }
 
             .content {
-                width: #{558rpx};
-                height: #{82rpx};
-                border-radius: #{16rpx};
+                width: 558rpx;
+                height: 82rpx;
+                border-radius: 16rpx;
                 background: #f7f7f7;
                 color: #353535;
-                font-size: #{28rpx};
-                padding: #{20rpx};
-                margin: 0 #{30rpx} #{30rpx};
+                font-size: 28rpx;
+                padding: 20rpx;
+                margin: 0 30rpx 30rpx;
                 overflow: hidden;
                 display: inline-block;
                 white-space: nowrap;
@@ -537,18 +537,18 @@ export default {
             }
 
             .copy {
-                height: #{90rpx};
+                height: 90rpx;
                 display: flex;
                 justify-content: center;
                 align-items: center;
-                font-size: #{34rpx};
+                font-size: 34rpx;
                 color: #ff4544;
-                border-top: #{1rpx} solid #e2e2e2;
+                border-top: 1rpx solid #e2e2e2;
             }
 
             .hint {
                 text-align: center;
-                margin: #{30rpx} 0;
+                margin: 30rpx 0;
             }
         }
     }

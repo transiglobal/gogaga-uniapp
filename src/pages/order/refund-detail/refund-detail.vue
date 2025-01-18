@@ -60,7 +60,7 @@
                                 :range="expressList">
                                 <view>
                                     <span :class="{ 'select-label-active': express }" class="select-label">{{ express ?
-                                        expressList[expressIndex].name : '请选择'}}</span>
+                                        expressList[expressIndex].name : '请选择' }}</span>
                                     <image class="arrow-right" src="/static/image/icon/arrow-right.png"></image>
                                 </view>
                             </picker>
@@ -388,10 +388,10 @@ export default {
     margin-top: 20rpx;
 
     .picture {
-        width: #{160rpx};
-        height: #{160rpx};
-        margin-right: #{14rpx};
-        margin-bottom: #{14rpx};
+        width: 160rpx;
+        height: 160rpx;
+        margin-right: 14rpx;
+        margin-bottom: 14rpx;
     }
 }
 
@@ -474,7 +474,7 @@ export default {
     position: fixed;
     height: 100%;
     width: 100%;
-    bottom: #{96rpx};
+    bottom: 96rpx;
     left: 0;
     z-index: 10;
     background-color: rgba(0, 0, 0, .3);
@@ -482,7 +482,7 @@ export default {
 
 .picker-list {
     background-color: #fff;
-    padding-top: #{20rpx};
+    padding-top: 20rpx;
     position: fixed;
     bottom: 0;
     left: 0;
@@ -490,35 +490,35 @@ export default {
 }
 
 .picker-header {
-    padding: 0 #{24rpx};
+    padding: 0 24rpx;
     color: #446dfd;
-    font-size: #{32rpx};
+    font-size: 32rpx;
 }
 
 .get {
-    width: #{160rpx};
-    height: #{48rpx};
-    line-height: #{48rpx};
+    width: 160rpx;
+    height: 48rpx;
+    line-height: 48rpx;
     text-align: center;
-    border: #{1rpx} solid #446dfd;
-    border-radius: #{24rpx};
+    border: 1rpx solid #446dfd;
+    border-radius: 24rpx;
     position: absolute;
-    top: #{20rpx};
-    right: #{24rpx};
+    top: 20rpx;
+    right: 24rpx;
     display: block;
     color: #446dfd;
 }
 
 .pick {
     width: 100%;
-    height: #{440rpx}
+    height: 440rpx
 }
 
 .pick-view {
-    line-height: #{72rpx};
+    line-height: 72rpx;
     text-align: center;
     color: #446dfd;
-    font-size: #{32rpx};
+    font-size: 32rpx;
 }
 
 .t-extra-small-color {
@@ -527,7 +527,7 @@ export default {
 }
 
 .scan-btn {
-    height: #{96rpx};
-    width: #{49rpx};
+    height: 96rpx;
+    width: 49rpx;
 }
 </style>

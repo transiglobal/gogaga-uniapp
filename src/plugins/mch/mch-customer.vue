@@ -144,8 +144,8 @@ export default {
     }
 
     .kf-close {
-        height: #{64rpx};
-        width: #{64rpx};
+        height: 64rpx;
+        width: 64rpx;
         margin: 60rpx auto 0;
 
         image {

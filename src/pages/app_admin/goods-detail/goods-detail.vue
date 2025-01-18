@@ -20,7 +20,8 @@
                         <view @click="showMenu(index)" class="choose-item">插入</view>
                         <view v-if="item.type == 'text'" @click="editText(index, item)" class="choose-item">编辑</view>
                         <view v-if="item.type == 'img'" @click="toggle(index)" class="choose-item">替换</view>
-                        <view @click="move(1, index, item)" v-if="index != list.length - 1" class="choose-item">下移</view>
+                        <view @click="move(1, index, item)" v-if="index != list.length - 1" class="choose-item">下移
+                        </view>
                         <view @click="move(2, index, item)" v-if="index != 0" class="choose-item">上移</view>
                         <view @click="toRemove(index)" class="choose-item">删除</view>
                     </view>
@@ -362,16 +363,16 @@ export default {
 }
 
 .show {
-    margin-top: #{220rpx};
+    margin-top: 220rpx;
     width: 100%;
     text-align: center;
     color: #353535;
-    font-size: #{32rpx};
+    font-size: 32rpx;
 
     image {
-        width: #{310rpx};
-        height: #{310rpx};
-        margin-bottom: #{90rpx};
+        width: 310rpx;
+        height: 310rpx;
+        margin-bottom: 90rpx;
     }
 }
 
@@ -385,60 +386,60 @@ export default {
     z-index: 20;
 
     .menu {
-        height: #{420rpx};
+        height: 420rpx;
         width: 100%;
         position: fixed;
         bottom: 0;
         left: 0;
         z-index: 21;
         background-color: #fff;
-        border-top-left-radius: #{16rpx};
-        border-top-right-radius: #{16rpx};
-        padding-top: #{68rpx};
+        border-top-left-radius: 16rpx;
+        border-top-right-radius: 16rpx;
+        padding-top: 68rpx;
 
         .toggle-placeholder {
-            height: #{194rpx};
-            width: #{134rpx};
+            height: 194rpx;
+            width: 134rpx;
         }
 
         .menu-list {
-            margin-left: #{23rpx};
+            margin-left: 23rpx;
 
             .menu-item {
-                margin: 0 #{28rpx};
-                width: #{120rpx};
+                margin: 0 28rpx;
+                width: 120rpx;
                 text-align: center;
                 color: #353535;
-                font-size: #{28rpx};
+                font-size: 28rpx;
 
                 image {
-                    height: #{120rpx};
-                    width: #{120rpx};
-                    margin-bottom: #{20rpx};
+                    height: 120rpx;
+                    width: 120rpx;
+                    margin-bottom: 20rpx;
                 }
             }
         }
 
         .close {
-            width: #{30rpx};
-            height: #{30rpx};
-            margin: #{88rpx} auto 0;
+            width: 30rpx;
+            height: 30rpx;
+            margin: 88rpx auto 0;
             display: block;
         }
     }
 
     .textarea {
         position: fixed;
-        top: #{25rpx};
-        left: #{24rpx};
+        top: 25rpx;
+        left: 24rpx;
         z-index: 50;
-        width: #{702rpx};
-        height: #{300rpx};
+        width: 702rpx;
+        height: 300rpx;
         background-color: #fff;
-        border-radius: #{16rpx};
-        padding: #{24rpx} #{28rpx};
+        border-radius: 16rpx;
+        padding: 24rpx 28rpx;
         color: #353535;
-        font-size: #{28rpx};
+        font-size: 28rpx;
 
         textarea {
             width: 100%;
@@ -447,52 +448,52 @@ export default {
     }
 
     .dialog-item {
-        padding-top: #{35rpx};
+        padding-top: 35rpx;
         position: fixed;
         top: 30%;
         left: 0;
         right: 0;
         margin: 0 auto;
-        width: #{620rpx};
-        border-radius: #{16rpx};
+        width: 620rpx;
+        border-radius: 16rpx;
         background-color: #fff;
 
         .dialog-title {
-            font-size: #{32rpx};
+            font-size: 32rpx;
             color: #353535;
-            margin-bottom: #{6rpx};
+            margin-bottom: 6rpx;
             text-align: center;
         }
 
         .dialog-txt {
-            margin: #{40rpx} auto;
+            margin: 40rpx auto;
             text-align: center;
-            font-size: #{32rpx};
+            font-size: 32rpx;
             color: #353535;
         }
 
         .btn-area {
-            height: #{88rpx};
+            height: 88rpx;
             position: relative;
-            border-top: #{1rpx} solid #e2e2e2;
+            border-top: 1rpx solid #e2e2e2;
 
             .line {
-                height: #{32rpx};
-                width: #{1rpx};
+                height: 32rpx;
+                width: 1rpx;
                 background-color: #e2e2e2;
                 position: absolute;
-                top: #{28rpx};
+                top: 28rpx;
                 left: 0;
                 right: 0;
                 margin: 0 auto;
             }
 
             .submit-btn {
-                height: #{88rpx};
-                line-height: #{88rpx};
-                font-size: #{32rpx};
+                height: 88rpx;
+                line-height: 88rpx;
+                font-size: 32rpx;
                 color: #666;
-                width: #{310rpx};
+                width: 310rpx;
                 text-align: center;
             }
 
@@ -512,46 +513,46 @@ export default {
     }
 
     .loading {
-        padding: #{75rpx} 0;
+        padding: 75rpx 0;
         background-color: #fff;
 
         .loading-img {
-            height: #{160rpx};
-            width: #{160rpx};
+            height: 160rpx;
+            width: 160rpx;
         }
 
         .loading-text {
-            font-size: #{28rpx};
+            font-size: 28rpx;
             color: #999999;
-            margin-top: #{28rpx};
+            margin-top: 28rpx;
         }
     }
 
     .line {
-        height: #{72rpx};
+        height: 72rpx;
     }
 
     .choose {
-        height: #{80rpx};
-        font-size: #{28rpx};
+        height: 80rpx;
+        font-size: 28rpx;
         color: #353535;
         background-color: #f7f7f7;
-        padding-bottom: #{16rpx};
+        padding-bottom: 16rpx;
 
         .choose-item {
-            width: #{120rpx};
-            height: #{64rpx};
-            line-height: #{64rpx};
+            width: 120rpx;
+            height: 64rpx;
+            line-height: 64rpx;
             text-align: center;
-            border: #{2rpx} solid #446dfd;
+            border: 2rpx solid #446dfd;
             background-color: #ffffff;
             color: #446dfd;
-            margin-left: #{16rpx};
+            margin-left: 16rpx;
         }
     }
 
     .txt {
-        padding: #{24rpx};
+        padding: 24rpx;
     }
 }
 
@@ -568,34 +569,34 @@ export default {
     position: fixed;
     bottom: 0;
     left: 0;
-    height: #{120rpx};
+    height: 120rpx;
     width: 100%;
     z-index: 15;
     background-color: #fff;
 
     view {
-        width: #{702rpx};
-        line-height: #{80rpx};
-        height: #{80rpx};
-        margin: #{20rpx} auto;
-        border-radius: #{40rpx};
+        width: 702rpx;
+        line-height: 80rpx;
+        height: 80rpx;
+        margin: 20rpx auto;
+        border-radius: 40rpx;
         background-color: #446dfd;
         color: #fff;
-        font-size: #{32rpx};
+        font-size: 32rpx;
         text-align: center;
     }
 }
 
 .add.iphone_x {
-    height: #{170rpx};
-    padding-bottom: #{50rpx};
+    height: 170rpx;
+    padding-bottom: 50rpx;
 }
 
 .placeholder {
-    height: #{120rpx};
+    height: 120rpx;
 }
 
 .placeholder.iphone_x {
-    height: #{170rpx};
+    height: 170rpx;
 }
 </style>

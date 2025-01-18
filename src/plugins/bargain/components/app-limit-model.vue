@@ -55,37 +55,37 @@ export default {
 .app-limit-model {
     .model {
         background: #FFFFFF;
-        border-radius: #{16rpx};
+        border-radius: 16rpx;
 
         .limit-box {
-            padding: #{60rpx} #{40rpx};
+            padding: 60rpx 40rpx;
 
             .title {
                 color: #353535;
-                font-size: #{36rpx};
+                font-size: 36rpx;
                 line-height: 1;
-                margin-bottom: #{26rpx};
+                margin-bottom: 26rpx;
             }
 
             .title.one {
-                margin-top: #{20rpx};
-                margin-bottom: #{30rpx};
+                margin-top: 20rpx;
+                margin-bottom: 30rpx;
             }
 
             .sub-title {
                 color: #999999;
                 line-height: 1;
-                font-size: #{28rpx};
+                font-size: 28rpx;
             }
 
             .limit-btn {
-                margin-top: #{50rpx};
-                width: #{520rpx};
-                height: #{90rpx};
+                margin-top: 50rpx;
+                width: 520rpx;
+                height: 90rpx;
                 color: #FFFFFF;
-                border-radius: #{45rpx};
+                border-radius: 45rpx;
                 background: #FF4544;
-                font-size: #{32rpx};
+                font-size: 32rpx;
             }
         }
     }

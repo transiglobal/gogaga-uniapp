@@ -492,10 +492,10 @@ export default {
     }
 
     .picture {
-        width: #{160rpx};
-        height:#{160rpx};
-        margin-right: #{14rpx};
-        margin-bottom:#{14rpx};
+        width: 160rpx;
+        height: 160rpx;
+        margin-right: 14rpx;
+        margin-bottom: 14rpx;
     }
 
     .label {

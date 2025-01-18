@@ -3,8 +3,8 @@
         <view @click="toDetail">
             <view class='nav'>
                 <image load-lazy='true' class='yuan' src='./../image/yuan.png'></image>
-                <text>我的{{ setting.currency_name ? setting.currency_name : '活力币' }}<text
-                        style='color:#ff9d1e;'>{{ user_data.step_currency ? user_data.step_currency : 0 }}</text></text>
+                <text>我的{{ setting.currency_name ? setting.currency_name : '活力币' }}<text style='color:#ff9d1e;'>{{
+                    user_data.step_currency ? user_data.step_currency : 0 }}</text></text>
                 <image load-lazy='true' class='to-log' src='/static/image/icon/arrow-right.png'></image>
             </view>
         </view>
@@ -54,7 +54,7 @@
                     </view>
                 </view>
             </view>
-            <view style='margin: #{22rpx} 0 #{6rpx};'>
+            <view style='margin: 22rpx 0 6rpx;'>
                 总邀请{{ user_data.all_invite ? user_data.all_invite : 0 }}人，今日邀请{{ user_data.daily_invite_num ?
                     user_data.daily_invite_num : 0 }}人
             </view>
@@ -113,7 +113,7 @@
                     <view v-if='activity_data.now_time_status == false'>
                         <view class='dare-gold'>挑战保证金
                             <text>{{ activity_data.bail_currency }}{{ setting.currency_name ? setting.currency_name :
-                                '活力币'}}</text>
+                                '活力币' }}</text>
                         </view>
                         <view>已有{{ activity_data.people_num }}人参加</view>
                     </view>
@@ -180,7 +180,8 @@
             <view class="dialog">
                 <view>确定将
                     <text style='color: #ff4544'>{{ user_data.daily_num }}</text>步兑换为
-                    <text style='color: #ff4544'>{{ exchangNum }}</text>{{ setting.currency_name ? setting.currency_name :
+                    <text style='color: #ff4544'>{{ exchangNum }}</text>{{ setting.currency_name ? setting.currency_name
+                        :
                     '活力币'}}？
                 </view>
                 <view class="dialog-btn main-between">
@@ -917,7 +918,7 @@ export default {
 
 <style scoped lang="scss">
 .share-qr-code-poster {
-    width: #{750rpx};
+    width: 750rpx;
     height: 100%;
     position: fixed;
     z-index: 1501;
@@ -926,15 +927,15 @@ export default {
     background-color: rgba(153, 153, 153, 0.5);
 
     .loading {
-        width: #{220rpx};
-        height: #{220rpx};
+        width: 220rpx;
+        height: 220rpx;
     }
 
     .app-icons {
-        height: #{290rpx};
+        height: 290rpx;
 
         .app-text {
-            font-size: #{26rpx};
+            font-size: 26rpx;
             color: #353535;
         }
 
@@ -943,14 +944,14 @@ export default {
             height: 100%;
 
             .app-icon {
-                width: #{120rpx};
-                height: #{120rpx};
+                width: 120rpx;
+                height: 120rpx;
                 background-size: cover;
                 background-repeat: no-repeat;
                 background-color: white;
                 border-radius: 50%;
-                margin-top: #{60rpx};
-                margin-bottom: #{24rpx};
+                margin-top: 60rpx;
+                margin-bottom: 24rpx;
             }
 
             .app-share {
@@ -962,7 +963,7 @@ export default {
             }
 
             .text {
-                font-size: #{26rpx};
+                font-size: 26rpx;
                 color: #353535;
             }
         }
@@ -977,12 +978,12 @@ export default {
 
         .app-icons {
             width: 100%;
-            height: #{290rpx};
+            height: 290rpx;
         }
 
         .app-button {
             width: 100%;
-            height: #{100rpx};
+            height: 100rpx;
 
             ::v-deep button {
                 border-radius: 0;
@@ -992,10 +993,10 @@ export default {
     }
 
     .app-center {
-        width: calc(100% - #{80rpx});
-        padding-top: #{100rpx};
-        padding-bottom: #{77rpx};
-        border-radius: #{8rpx};
+        width: calc(100% - 80rpx);
+        padding-top: 100rpx;
+        padding-bottom: 77rpx;
+        border-radius: 8rpx;
         background-color: white;
         position: absolute;
         top: 50%;
@@ -1003,22 +1004,22 @@ export default {
         transform: translate(-50%, -50%);
 
         .app-close {
-            width: #{30rpx};
-            height: #{30rpx};
+            width: 30rpx;
+            height: 30rpx;
             background-size: cover;
             background-repeat: no-repeat;
             background-image: url("../../../static/image/icon/close.png");
             position: absolute;
-            top: #{28rpx};
-            right: #{24rpx};
+            top: 28rpx;
+            right: 24rpx;
 
         }
 
         .app-image-iframe {
-            width: #{440rpx};
-            height: #{783rpx};
+            width: 440rpx;
+            height: 783rpx;
             position: relative;
-            box-shadow: #{2rpx} #{2rpx} #{10rpx} #d9d9d9;
+            box-shadow: 2rpx 2rpx 10rpx #d9d9d9;
 
             .text {
                 text-align: center;
@@ -1027,14 +1028,14 @@ export default {
         }
 
         .app-button {
-            width: #{500rpx};
-            height: #{80rpx};
-            margin-top: #{38rpx};
-            margin-bottom: #{24rpx};
+            width: 500rpx;
+            height: 80rpx;
+            margin-top: 38rpx;
+            margin-bottom: 24rpx;
         }
 
         .app-text {
-            font-size: #{24rpx};
+            font-size: 24rpx;
             color: #999999;
         }
     }
@@ -1049,12 +1050,12 @@ export default {
 
     .app-icons {
         width: 100%;
-        height: #{290rpx};
+        height: 290rpx;
     }
 
     .app-button {
         width: 100%;
-        height: #{100rpx};
+        height: 100rpx;
 
         ::v-deep button {
             border-radius: 0;
@@ -1064,327 +1065,327 @@ export default {
 }
 
 .nav {
-    height: #{90rpx};
-    line-height: #{90rpx};
+    height: 90rpx;
+    line-height: 90rpx;
     background-color: #fff;
     color: #353535;
-    padding: 0 #{30rpx};
-    font-size: #{28rpx};
+    padding: 0 30rpx;
+    font-size: 28rpx;
 }
 
 .nav .yuan {
-    margin-top: #{28rpx};
-    height: #{34rpx};
-    width: #{34rpx};
+    margin-top: 28rpx;
+    height: 34rpx;
+    width: 34rpx;
     display: block;
     float: left;
-    margin-right: #{10rpx};
+    margin-right: 10rpx;
 }
 
 .nav .to-log {
-    margin-top: #{34rpx};
+    margin-top: 34rpx;
     float: right;
-    height: #{22rpx};
-    width: #{12rpx};
+    height: 22rpx;
+    width: 12rpx;
     display: block;
 }
 
 .rule {
     position: absolute;
     right: 0;
-    top: #{40rpx};
+    top: 40rpx;
     color: white;
-    font-size: #{24rpx};
-    height: #{48rpx};
-    width: #{90rpx};
-    line-height: #{48rpx};
-    border-top-left-radius: #{24rpx};
-    border-bottom-left-radius: #{24rpx};
+    font-size: 24rpx;
+    height: 48rpx;
+    width: 90rpx;
+    line-height: 48rpx;
+    border-top-left-radius: 24rpx;
+    border-bottom-left-radius: 24rpx;
     background-color: rgba(0, 0, 0, 0.2);
 }
 
 .today-top {
-    height: #{74rpx};
-    width: #{74rpx};
+    height: 74rpx;
+    width: 74rpx;
     position: absolute;
-    top: #{40rpx};
-    left: #{24rpx};
+    top: 40rpx;
+    left: 24rpx;
 }
 
 .today-top image {
-    height: #{74rpx};
-    width: #{74rpx};
+    height: 74rpx;
+    width: 74rpx;
 }
 
 .today-index {
-    height: #{74rpx};
-    width: #{74rpx};
+    height: 74rpx;
+    width: 74rpx;
     position: absolute;
-    top: #{144rpx};
-    left: #{24rpx};
+    top: 144rpx;
+    left: 24rpx;
 }
 
 .today-index image {
-    height: #{74rpx};
-    width: #{74rpx};
+    height: 74rpx;
+    width: 74rpx;
 }
 
 .today-step {
     width: 100%;
-    height: #{720rpx};
+    height: 720rpx;
     position: relative;
     text-align: center;
 }
 
 .today-step .step-bg {
     width: 100%;
-    height: #{720rpx};
+    height: 720rpx;
 }
 
 .step-btn {
     position: absolute;
-    top: #{90rpx};
+    top: 90rpx;
     left: 0;
     right: 0;
     margin: 0 auto;
-    font-size: #{24rpx};
+    font-size: 24rpx;
     color: #353535;
-    height: #{294rpx};
-    width: #{280rpx};
+    height: 294rpx;
+    width: 280rpx;
     text-align: center;
-    padding: #{48rpx} 0 #{35rpx};
+    padding: 48rpx 0 35rpx;
 }
 
 .step-btn:active {
-    border-radius: #{140rpx};
+    border-radius: 140rpx;
     background-color: rgba(0, 0, 0, 0.5);
 }
 
 .step-num {
     font-family: Alibaba;
-    font-size: #{64rpx};
-    margin: #{8rpx} 0 #{4rpx};
+    font-size: 64rpx;
+    margin: 8rpx 0 4rpx;
 }
 
 .step-tip {
-    font-size: #{20rpx};
+    font-size: 20rpx;
     color: #999;
-    margin-top: #{8rpx};
+    margin-top: 8rpx;
 }
 
 .get-now {
     position: absolute;
-    top: #{400rpx};
+    top: 400rpx;
     left: 0;
     right: 0;
-    font-size: #{26rpx};
+    font-size: 26rpx;
     color: #666;
 }
 
 .get-now image {
-    height: #{24rpx};
-    width: #{24rpx};
-    margin-right: #{10rpx};
+    height: 24rpx;
+    width: 24rpx;
+    margin-right: 10rpx;
 }
 
 .invite {
     background: linear-gradient(to right, #ff9d1e, #ffb81e);
-    height: #{80rpx};
-    border-radius: #{40rpx};
-    box-shadow: 0 0 #{20rpx} #ffb71e;
-    text-shadow: 0 0 #{6rpx} #ffb81e;
-    line-height: #{80rpx};
+    height: 80rpx;
+    border-radius: 40rpx;
+    box-shadow: 0 0 20rpx #ffb71e;
+    text-shadow: 0 0 6rpx #ffb81e;
+    line-height: 80rpx;
     color: white;
-    width: #{500rpx};
-    font-size: #{30rpx};
+    width: 500rpx;
+    font-size: 30rpx;
 }
 
 .invite-btn {
     position: absolute;
-    top: #{452rpx};
+    top: 452rpx;
     left: 0;
     right: 0;
     margin: 0 auto;
-    width: #{500rpx};
+    width: 500rpx;
 }
 
 .friend {
     position: relative;
     z-index: 10;
     background-color: #fff;
-    margin: #{-150rpx} #{24rpx} 0;
-    padding: #{32rpx} #{24rpx};
+    margin: #{-150rpx} 24rpx 0;
+    padding: 32rpx 24rpx;
     padding-left: 0;
     text-align: center;
-    font-size: #{24rpx};
+    font-size: 24rpx;
     color: #666;
 }
 
 .friend-left {
-    padding: #{12rpx} 0;
+    padding: 12rpx 0;
     font-weight: bold;
-    width: #{108rpx};
-    height: #{80rpx};
+    width: 108rpx;
+    height: 80rpx;
     text-align: center;
-    font-size: #{24rpx};
+    font-size: 24rpx;
     background-color: #ffebd2;
     color: #ff9d1e;
-    border-top-right-radius: #{40rpx};
-    border-bottom-right-radius: #{40rpx};
+    border-top-right-radius: 40rpx;
+    border-bottom-right-radius: 40rpx;
     float: left;
-    margin-right: #{24rpx};
+    margin-right: 24rpx;
 }
 
 .friend-list image {
-    height: #{80rpx};
-    width: #{80rpx};
+    height: 80rpx;
+    width: 80rpx;
     border-radius: 50%;
-    margin: 0 #{10rpx};
+    margin: 0 10rpx;
 }
 
 .look-more {
-    padding-top: #{10rpx};
-    margin-top: #{4rpx};
+    padding-top: 10rpx;
+    margin-top: 4rpx;
     float: right;
-    height: #{72rpx};
-    width: #{120rpx};
+    height: 72rpx;
+    width: 120rpx;
     background-color: #f2f2f2;
     color: #999;
-    font-size: #{22rpx};
-    border-radius: #{36rpx};
+    font-size: 22rpx;
+    border-radius: 36rpx;
     position: relative;
 }
 
 .look-more image {
-    height: #{20rpx};
-    width: #{10rpx};
+    height: 20rpx;
+    width: 10rpx;
     position: absolute;
-    right: #{13rpx};
-    top: #{26rpx};
+    right: 13rpx;
+    top: 26rpx;
 }
 
 .everyday {
-    margin: #{20rpx} 0;
+    margin: 20rpx 0;
     background-color: #fff;
-    padding: #{24rpx};
-    font-size: #{24rpx};
+    padding: 24rpx;
+    font-size: 24rpx;
     color: #999;
     position: relative;
 }
 
 .everyday-title {
-    font-size: #{28rpx};
+    font-size: 28rpx;
     color: #353535;
 }
 
 .switch {
     position: absolute !important;
-    right: #{24rpx};
-    top: #{36rpx};
+    right: 24rpx;
+    top: 36rpx;
 }
 
 .ad {
-    height: #{190rpx};
+    height: 190rpx;
     width: 100%;
-    margin-top: #{20rpx};
-    margin-bottom: #{20rpx};
+    margin-top: 20rpx;
+    margin-bottom: 20rpx;
 }
 
 .ad form {
     width: 100%;
-    height: #{190rpx};
+    height: 190rpx;
 }
 
 .ad image {
     width: 100%;
-    height: #{190rpx};
+    height: 190rpx;
 }
 
 .banner {
-    margin-bottom: #{20rpx};
-    height: #{190rpx};
+    margin-bottom: 20rpx;
+    height: 190rpx;
 }
 
 .banner swiper {
-    height: #{190rpx};
+    height: 190rpx;
 }
 
 .banner image {
-    height: #{190rpx};
+    height: 190rpx;
     width: 100%;
 }
 
 .dare {
-    padding: #{40rpx} 0 #{40rpx} #{32rpx};
-    margin: 0 #{24rpx};
+    padding: 40rpx 0 40rpx 32rpx;
+    margin: 0 24rpx;
     background-color: white;
-    border-radius: #{16rpx};
+    border-radius: 16rpx;
 }
 
 .dare-banner {
     color: #666;
-    font-size: #{24rpx};
-    height: #{40rpx};
-    line-height: #{40rpx};
-    margin-bottom: #{80rpx};
+    font-size: 24rpx;
+    height: 40rpx;
+    line-height: 40rpx;
+    margin-bottom: 80rpx;
 }
 
 .dare-right {
     float: right;
-    height: #{40rpx};
-    line-height: #{40rpx};
-    margin-right: #{32rpx};
+    height: 40rpx;
+    line-height: 40rpx;
+    margin-right: 32rpx;
     color: #666;
 }
 
 .no-dare {
-    margin: #{54rpx} auto 0;
-    width: #{300rpx};
-    font-size: #{30rpx};
+    margin: 54rpx auto 0;
+    width: 300rpx;
+    font-size: 30rpx;
     color: #999;
     text-align: center;
     background-color: white;
 }
 
 .join-over {
-    height: #{56rpx};
-    width: #{280rpx};
-    border-radius: #{28rpx};
+    height: 56rpx;
+    width: 280rpx;
+    border-radius: 28rpx;
     background-color: #fff;
     color: #ff9d1e;
     border: 1px solid #ff9d1e;
-    font-size: #{26rpx};
-    line-height: #{56rpx};
-    margin: #{18rpx} 0 #{20rpx};
+    font-size: 26rpx;
+    line-height: 56rpx;
+    margin: 18rpx 0 20rpx;
 }
 
 .submit-over {
-    height: #{56rpx};
-    width: #{210rpx};
-    border-radius: #{28rpx};
+    height: 56rpx;
+    width: 210rpx;
+    border-radius: 28rpx;
     background-color: #fff;
     color: #ff9d1e;
     border: 1px solid #ff9d1e;
-    font-size: #{26rpx};
-    line-height: #{56rpx};
-    margin: #{18rpx} 0 #{20rpx};
+    font-size: 26rpx;
+    line-height: 56rpx;
+    margin: 18rpx 0 20rpx;
 }
 
 .no-dare image {
-    height: #{300rpx};
-    width: #{300rpx};
-    margin-bottom: #{40rpx};
+    height: 300rpx;
+    width: 300rpx;
+    margin-bottom: 40rpx;
 }
 
 .dare-info {
     color: #999;
-    font-size: #{30rpx};
+    font-size: 30rpx;
     margin-top: #{-4rpx};
 }
 
 .info-num {
-    margin: #{5rpx} 0 #{26rpx};
-    font-size: #{44rpx};
+    margin: 5rpx 0 26rpx;
+    font-size: 44rpx;
     color: #ff9d1e;
 }
 
@@ -1394,72 +1395,72 @@ export default {
 }
 
 .dare-title {
-    font-size: #{34rpx};
+    font-size: 34rpx;
     color: #353535;
-    padding: 0 #{13rpx};
-    border-left: #{6rpx} solid #ff9d1e;
+    padding: 0 13rpx;
+    border-left: 6rpx solid #ff9d1e;
     float: left;
 }
 
 .dare-banner image {
-    height: #{20rpx};
-    width: #{10rpx};
-    margin-left: #{12rpx};
+    height: 20rpx;
+    width: 10rpx;
+    margin-left: 12rpx;
 }
 
 .height {
-    height: #{20rpx};
+    height: 20rpx;
 }
 
 .start {
     color: #666;
-    font-size: #{24rpx};
-    margin-top: #{30rpx};
-    margin-bottom: #{30rpx};
+    font-size: 24rpx;
+    margin-top: 30rpx;
+    margin-bottom: 30rpx;
 }
 
 .dare-item {
-    height: #{250rpx};
+    height: 250rpx;
     background-color: white;
 }
 
 .dare-item .item-img {
-    margin: #{-28rpx} #{64rpx} 0 0;
-    height: #{250rpx};
-    width: #{250rpx};
+    margin: #{-28rpx} 64rpx 0 0;
+    height: 250rpx;
+    width: 250rpx;
     float: left;
 }
 
 .dare-item .item-img image {
-    width: #{250rpx};
-    height: #{250rpx};
+    width: 250rpx;
+    height: 250rpx;
 }
 
 .dare-item .item {
     color: #666;
-    height: #{250rpx};
+    height: 250rpx;
     float: left;
     width: 52.5%;
 }
 
 .target-step {
     color: #353535;
-    height: #{56rpx};
-    line-height: #{28rpx};
-    font-size: #{30rpx};
-    margin-bottom: #{18rpx};
+    height: 56rpx;
+    line-height: 28rpx;
+    font-size: 30rpx;
+    margin-bottom: 18rpx;
 }
 
 .target-step text {
-    font-size: #{46rpx};
+    font-size: 46rpx;
     color: #ff4544;
     font-family: 'DIN';
 }
 
 .dare-gold {
     margin-top: #{-5rpx};
-    margin-bottom: #{8rpx};
-    font-size: #{26rpx};
+    margin-bottom: 8rpx;
+    font-size: 26rpx;
 }
 
 .dare-gold text {
@@ -1467,14 +1468,14 @@ export default {
 }
 
 .join {
-    height: #{56rpx};
-    width: #{200rpx};
-    border-radius: #{28rpx};
+    height: 56rpx;
+    width: 200rpx;
+    border-radius: 28rpx;
     background-color: #ff9d1e;
     color: #fff;
-    font-size: #{26rpx};
-    line-height: #{56rpx};
-    margin: #{18rpx} 0 #{20rpx};
+    font-size: 26rpx;
+    line-height: 56rpx;
+    margin: 18rpx 0 20rpx;
 }
 
 .join::after {
@@ -1482,18 +1483,18 @@ export default {
 }
 
 .exchange-title {
-    font-size: #{30rpx};
+    font-size: 30rpx;
     color: #353535;
-    margin: #{20rpx} auto #{10rpx};
+    margin: 20rpx auto 10rpx;
     text-align: center;
-    height: #{96rpx};
+    height: 96rpx;
     background-color: white;
     position: relative;
 }
 
 .exchange-title image {
-    width: #{320rpx};
-    height: #{96rpx};
+    width: 320rpx;
+    height: 96rpx;
 }
 
 .exchange-title text {
@@ -1503,87 +1504,87 @@ export default {
     left: 0;
     right: 0;
     width: auto;
-    height: #{96rpx};
-    line-height: #{96rpx};
+    height: 96rpx;
+    line-height: 96rpx;
 }
 
 .good-list {
-    padding-left: #{24rpx};
+    padding-left: 24rpx;
 }
 
 .good-item {
-    width: #{344rpx};
+    width: 344rpx;
     background-color: #fff;
     font-size: 14px;
     color: #353535;
-    margin: #{14rpx} #{14rpx} 0 0;
+    margin: 14rpx 14rpx 0 0;
     position: relative;
     //display: block;
-    border-radius: #{16rpx};
+    border-radius: 16rpx;
     //position: relative;
     height: inherit;
 
     .out-dialog {
-        width: #{344rpx};
-        height: #{344rpx};
+        width: 344rpx;
+        height: 344rpx;
         position: absolute;
         top: 0;
         left: 0;
         background-color: rgba(0, 0, 0, .5);
 
         image {
-            width: #{344rpx};
-            height: #{344rpx};
+            width: 344rpx;
+            height: 344rpx;
         }
     }
 }
 
 .good-item .goods-cover {
-    height: #{344rpx};
-    width: #{344rpx};
+    height: 344rpx;
+    width: 344rpx;
     display: block;
-    border-top-left-radius: #{16rpx};
-    border-top-right-radius: #{16rpx};
+    border-top-left-radius: 16rpx;
+    border-top-right-radius: 16rpx;
 }
 
 .good-info {
-    padding: #{12rpx} #{24rpx} #{24rpx} #{24rpx};
+    padding: 12rpx 24rpx 24rpx 24rpx;
     background-color: white;
-    border-bottom-left-radius: #{16rpx};
-    border-bottom-right-radius: #{16rpx};
+    border-bottom-left-radius: 16rpx;
+    border-bottom-right-radius: 16rpx;
 }
 
 .good-name {
     color: #353535;
-    font-size: #{28rpx};
-    //height: #{72rpx};
+    font-size: 28rpx;
+    //height: 72rpx;
 }
 
 .good-price {
-    font-size: #{32rpx};
-    margin: #{8rpx} 0;
+    font-size: 32rpx;
+    margin: 8rpx 0;
     font-family: Alibaba;
     line-height: 1;
 
     .price-text {
-        font-size: #{24rpx};
+        font-size: 24rpx;
     }
 }
 
 .good-price image {
-    height: #{30rpx};
-    width: #{30rpx};
+    height: 30rpx;
+    width: 30rpx;
     display: block;
-    margin-right: #{8rpx};
+    margin-right: 8rpx;
 }
 
 .good-exchange {
-    width: #{296rpx};
-    height: #{48rpx};
-    border-radius: #{8rpx};
+    width: 296rpx;
+    height: 48rpx;
+    border-radius: 8rpx;
     color: white;
-    font-size: #{28rpx};
-    line-height: #{48rpx};
+    font-size: 28rpx;
+    line-height: 48rpx;
     text-align: center;
 }
 
@@ -1598,18 +1599,18 @@ export default {
     height: 100%;
     width: 100%;
     z-index: 500;
-    padding-top: #{400rpx};
+    padding-top: 400rpx;
     background-color: rgba(0, 0, 0, .3)
 }
 
 .dialog {
-    width: #{600rpx};
-    height: #{250rpx};
+    width: 600rpx;
+    height: 250rpx;
     text-align: center;
     background-color: #fff;
-    border-radius: #{16rpx};
-    padding-top: #{65rpx};
-    font-size: #{28rpx};
+    border-radius: 16rpx;
+    padding-top: 65rpx;
+    font-size: 28rpx;
     position: relative;
 }
 
@@ -1618,14 +1619,14 @@ export default {
     bottom: 0;
     left: 0;
     right: 0;
-    height: #{90rpx};
-    line-height: #{90rpx};
-    border-top: #{1rpx} solid #e2e2e2;
+    height: 90rpx;
+    line-height: 90rpx;
+    border-top: 1rpx solid #e2e2e2;
 }
 
 .line {
-    height: #{90rpx};
-    width: #{1rpx};
+    height: 90rpx;
+    width: 1rpx;
     background-color: #e2e2e2;
 }
 
@@ -1639,9 +1640,9 @@ export default {
 }
 
 .goods-other-info {
-    font-size: #{24rpx};
+    font-size: 24rpx;
     color: #999999;
-    margin-bottom: #{14rpx};
+    margin-bottom: 14rpx;
 }
 
 .goods-other-info>view:first-of-type {

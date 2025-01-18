@@ -275,7 +275,7 @@ export default {
 
 <style scoped lang="scss">
 .app-good-shop-recommendation {
-    width: #{750rpx};
+    width: 750rpx;
 
     .distance {
         font-size: 24rpx;
@@ -283,9 +283,9 @@ export default {
     }
 
     .app-top-title {
-        width: #{750rpx};
-        height: #{80rpx};
-        border-bottom: #{1rpx} solid #e2e2e2;
+        width: 750rpx;
+        height: 80rpx;
+        border-bottom: 1rpx solid #e2e2e2;
         background-color: #ffffff;
 
         .icon {
@@ -294,48 +294,48 @@ export default {
         }
 
         .app-left {
-            height: #{80rpx};
+            height: 80rpx;
 
             .icon {
-                width: #{46rpx};
-                height: #{46rpx};
+                width: 46rpx;
+                height: 46rpx;
                 background-image: url("../../../static/image/icon/good-shop.png");
-                margin-left: #{24rpx};
+                margin-left: 24rpx;
 
             }
 
             text {
-                font-size: #{26rpx};
+                font-size: 26rpx;
                 color: #ff8831;
-                margin-left: #{16rpx};
+                margin-left: 16rpx;
             }
         }
 
         .app-right {
-            height: #{80rpx};
+            height: 80rpx;
 
             .icon {
-                width: #{12rpx};
-                height: #{22rpx};
+                width: 12rpx;
+                height: 22rpx;
                 background-image: url("../../../static/image/icon/arrow-right.png");
-                margin-right: #{24rpx};
+                margin-right: 24rpx;
             }
 
             text {
-                font-size: #{26rpx};
+                font-size: 26rpx;
                 color: #999999;
-                margin-right: #{12rpx};
+                margin-right: 12rpx;
             }
         }
     }
 
     .app-content {
-        width: #{750rpx};
-        padding: #{12rpx} 0;
+        width: 750rpx;
+        padding: 12rpx 0;
 
         .app-scroll {
-            //width: #{750rpx};
-            padding-top: #{16rpx};
+            //width: 750rpx;
+            padding-top: 16rpx;
             background: white;
 
             overflow: hidden;
@@ -344,32 +344,32 @@ export default {
 
             //height: #{224+20+20+23rpx};
             .app-item:first-child {
-                margin-left: #{16rpx};
+                margin-left: 16rpx;
             }
 
             .app-item {
                 display: inline-block;
-                //width: #{224rpx};
+                //width: 224rpx;
                 height: #{224+20+20+24rpx};
-                //margin: 0 #{8rpx};
-                border-radius: #{16rpx};
+                //margin: 0 8rpx;
+                border-radius: 16rpx;
 
                 .app-image {
-                    width: #{224rpx};
-                    height: #{224rpx};
-                    border-top-left-radius: #{16rpx};
-                    border-top-right-radius: #{16rpx};
+                    width: 224rpx;
+                    height: 224rpx;
+                    border-top-left-radius: 16rpx;
+                    border-top-right-radius: 16rpx;
                 }
 
                 .app-name {
                     height: #{24+20+20rpx};
                     /* #ifndef MP-ALIPAY */
-                    width: #{189rpx};
+                    width: 189rpx;
                     /* #endif */
                     /* #ifdef MP-ALIPAY */
-                    width: #{195rpx};
+                    width: 195rpx;
                     /* #endif */
-                    font-size: #{24rpx};
+                    font-size: 24rpx;
                     color: #353535;
                     line-height: #{24+20+20rpx};
                     display: inline-block;
@@ -385,55 +385,55 @@ export default {
     }
 
     .app-goods-shop {
-        width: #{750rpx};
-        padding: #{20rpx};
+        width: 750rpx;
+        padding: 20rpx;
 
         .app-shop {
             //width: #{750-20-20rpx};
-            padding: 0 #{24rpx};
-            //margin-top: #{20rpx};
-            //margin-bottom: #{20rpx};
+            padding: 0 24rpx;
+            //margin-top: 20rpx;
+            //margin-bottom: 20rpx;
             overflow: hidden;
-            border-radius: #{16rpx};
+            border-radius: 16rpx;
 
             .app-top {
                 //width: #{750-20-20-24-24rpx};
-                margin: #{24rpx} 0;
+                margin: 24rpx 0;
 
                 >view {
                     width: 100%;
                 }
 
                 .app-image {
-                    width: #{70rpx};
-                    height: #{70rpx};
-                    border-radius: #{8rpx};
+                    width: 70rpx;
+                    height: 70rpx;
+                    border-radius: 8rpx;
                 }
 
                 .app-name {
-                    font-size: #{32rpx};
+                    font-size: 32rpx;
                     color: #333333;
-                    padding:0 #{20rpx};
+                    padding: 0 20rpx;
                     display: block;
                 }
 
                 .app-number-title {
-                    margin-top: #{12rpx};
+                    margin-top: 12rpx;
                     color: #999999;
-                    font-size: #{24rpx};
+                    font-size: 24rpx;
 
                     .app-sell {
-                        margin-left: #{32rpx};
+                        margin-left: 32rpx;
                     }
                 }
 
                 .app-button {
                     padding: 8rpx 20rpx;
-                    border: #{1rpx} solid #cccccc;
-                    font-size: #{24rpx};
+                    border: 1rpx solid #cccccc;
+                    font-size: 24rpx;
                     color: #666666;
                     line-height: 1;
-                    border-radius: #{25rpx};
+                    border-radius: 25rpx;
                 }
 
                 .s-n-num {
@@ -461,26 +461,26 @@ export default {
             .app-bottom {
                 ////height: #{210+23rpx};
                 //width: #{750-20-20-24-24rpx};
-                padding-bottom: #{23rpx};
+                padding-bottom: 23rpx;
 
                 .app-scroll {
-                    /////height: #{210rpx};
+                    /////height: 210rpx;
                     //width: #{750-20-20-24-24rpx};
                     white-space: nowrap;
-                    ///// margin-bottom: #{23rpx};
+                    ///// margin-bottom: 23rpx;
 
                     .app-item {
                         /*background-color: red;*/
                         display: inline-block;
-                        //width: #{210rpx};
-                        height: #{210rpx};
-                        //margin-left: #{8rpx};
-                        //margin-right: #{8rpx};
+                        //width: 210rpx;
+                        height: 210rpx;
+                        //margin-left: 8rpx;
+                        //margin-right: 8rpx;
                         position: relative;
 
                         .app-image {
                             width: 100%;
-                            height: #{210rpx};
+                            height: 210rpx;
                             border-radius: 16rpx;
                         }
 
@@ -490,7 +490,7 @@ export default {
                             left: 0;
                             padding: 2rpx 10rpx;
                             border-radius: 0 16rpx 0 16rpx;
-                            font-size: #{20rpx};
+                            font-size: 20rpx;
                             text-align: center;
                             background-color: rgba(0, 0, 0, 0.5);
                         }

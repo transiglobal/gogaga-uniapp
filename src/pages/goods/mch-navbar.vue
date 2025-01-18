@@ -172,19 +172,19 @@ export default {
 }
 
 .app-icon {
-    width: #{44rpx};
-    height: #{44rpx};
+    width: 44rpx;
+    height: 44rpx;
     position: absolute;
     top: 0;
     left: 50%;
-    margin-top: #{16rpx};
+    margin-top: 16rpx;
     transform: translateX(-50%);
 }
 
 .app-nav-text {
-    font-size: #{22rpx};
-    line-height: #{22rpx};
-    margin-top: #{60rpx};
+    font-size: 22rpx;
+    line-height: 22rpx;
+    margin-top: 60rpx;
 }
 
 .app-tab-bar-shadow {

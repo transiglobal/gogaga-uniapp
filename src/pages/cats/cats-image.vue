@@ -34,7 +34,7 @@ export default {
 
 <style scoped lang="scss">
 .cats {
-    width:#{56rpx};
-    height:#{56rpx};
+    width: 56rpx;
+    height: 56rpx;
 }
 </style>

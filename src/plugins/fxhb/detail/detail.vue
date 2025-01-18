@@ -528,23 +528,23 @@ export default {
 .fxhb-bg {
     background-size: 100% auto;
     background-repeat: no-repeat;
-    height: #{464rpx};
+    height: 464rpx;
     position: relative;
     z-index: 50;
 }
 
 .fxhb-right {
-    font-size: #{24rpx};
+    font-size: 24rpx;
     color: #FFFFFF;
     float: right;
 
     view {
         background: rgba(0, 0, 0, .5);
-        border-radius: #{28rpx} 0 0 #{28rpx};
-        line-height: #{56rpx};
+        border-radius: 28rpx 0 0 28rpx;
+        line-height: 56rpx;
         text-align: center;
-        width: #{136rpx};
-        margin-top: #{24rpx};
+        width: 136rpx;
+        margin-top: 24rpx;
     }
 }
 
@@ -552,7 +552,7 @@ export default {
     position: fixed;
     width: 100%;
     left: 0;
-    top: #{380rpx};
+    top: 380rpx;
     height: 100%;
     z-index: 10;
 }
@@ -565,16 +565,16 @@ export default {
     z-index: 51;
 
     .hongbao-content {
-        font-size: #{36rpx};
-        padding: #{350rpx} #{25rpx} 0 #{25rpx};
+        font-size: 36rpx;
+        padding: 350rpx 25rpx 0 25rpx;
         background-size: 100% auto;
         background-repeat: no-repeat;
-        width: #{602rpx};
-        height: #{712rpx};
+        width: 602rpx;
+        height: 712rpx;
         text-align: center;
 
         .hongbao-desc {
-            margin-bottom: #{100rpx};
+            margin-bottom: 100rpx;
             line-height: 1.5;
             color: #ffe15d;
             font-size: 13pt;
@@ -583,9 +583,9 @@ export default {
 
     .hongbao-btn {
         background-image: url("./../image/open_hongbao_btn.png");
-        line-height: #{96rpx};
-        height: #{96rpx};
-        width: #{416rpx};
+        line-height: 96rpx;
+        height: 96rpx;
+        width: 416rpx;
         background-repeat: no-repeat;
         background-size: 100% 100%;
         text-align: center;
@@ -598,27 +598,27 @@ export default {
 
     .detail-info {
         background: rgba(255, 255, 255, 0.9);
-        border-radius: #{16rpx};
-        margin: 0 #{24rpx};
-        padding: #{50rpx};
+        border-radius: 16rpx;
+        margin: 0 24rpx;
+        padding: 50rpx;
         z-index: 100;
         position: relative;
     }
 
     .user-list {
         overflow: hidden;
-        margin-bottom: #{16rpx};
+        margin-bottom: 16rpx;
 
         .user-item {
-            border: #{2rpx} solid #ff5c5c;
-            width: #{104rpx};
-            height: #{104rpx};
-            margin-left: #{23rpx};
-            margin-right: #{23rpx};
-            margin-bottom: #{40rpx};
+            border: 2rpx solid #ff5c5c;
+            width: 104rpx;
+            height: 104rpx;
+            margin-left: 23rpx;
+            margin-right: 23rpx;
+            margin-bottom: 40rpx;
             display: inline-block;
             overflow: hidden;
-            border-radius: #{999rpx};
+            border-radius: 999rpx;
             background-color: #fff;
             float: left;
         }
@@ -636,96 +636,96 @@ export default {
     .detail-info-text {
         text-align: center;
         color: #666666;
-        font-size: #{28rpx};
+        font-size: 28rpx;
     }
 
     .detail-time-text {
         color: #999999;
         text-align: center;
-        margin-top: #{24rpx};
-        margin-bottom: #{40rpx};
-        font-size: #{28rpx};
+        margin-top: 24rpx;
+        margin-bottom: 40rpx;
+        font-size: 28rpx;
     }
 
     .icon-detail-time {
         background-size: 100% 100%;
         background-image: url("./../image/cry.png");
-        width: #{190rpx};
-        height: #{168rpx};
-        margin-top: #{48rpx};
-        margin-bottom: #{32rpx};
+        width: 190rpx;
+        height: 168rpx;
+        margin-top: 48rpx;
+        margin-bottom: 32rpx;
     }
 }
 
 .more-goods {
-    padding-bottom: #{32rpx};
+    padding-bottom: 32rpx;
     color: #FFFFFF;
-    font-size: #{24rpx};
-    margin-top: #{48rpx};
+    font-size: 24rpx;
+    margin-top: 48rpx;
 
     .tt-goods {
-        margin-bottom: #{12rpx};
+        margin-bottom: 12rpx;
     }
 
     .line {
         height: #{1px};
-        width: #{40rpx};
+        width: 40rpx;
         background: #FFFFFF;
-        margin: 0 #{24rpx};
+        margin: 0 24rpx;
     }
 
     .icon-love {
-        width: #{24rpx};
-        height: #{24rpx};
+        width: 24rpx;
+        height: 24rpx;
         background-size: 100% 100%;
         background-repeat: no-repeat;
-        margin-right: #{12rpx};
+        margin-right: 12rpx;
         background-image: url("./../image/love.png");
     }
 
 }
 
 .detail-error {
-    margin-top: #{40rpx};
+    margin-top: 40rpx;
 }
 
 .award-list {
-    margin-top: #{32rpx} !important;
-    padding-top: #{48rpx} !important;
+    margin-top: 32rpx !important;
+    padding-top: 48rpx !important;
     color: #353535;
-    padding-bottom: #{56rpx} !important;
+    padding-bottom: 56rpx !important;
 
     .list {
-        margin-top: #{40rpx};
+        margin-top: 40rpx;
     }
 
     .list-line {
-        width: #{176rpx};
-        height: #{2rpx};
+        width: 176rpx;
+        height: 2rpx;
         background: #dbdbdb;
     }
 
     .list-text {
-        font-size: #{32rpx};
-        padding: 0 #{50rpx};
+        font-size: 32rpx;
+        padding: 0 50rpx;
     }
 
     .user-avatar {
-        width: #{80rpx};
-        height: #{80rpx};
+        width: 80rpx;
+        height: 80rpx;
         border-radius: 50%;
-        margin-right: #{20rpx};
+        margin-right: 20rpx;
     }
 
     .best {
         color: #ffb82f;
-        font-size: #{28rpx};
-        margin-top: #{10rpx};
+        font-size: 28rpx;
+        margin-top: 10rpx;
 
         .user-pond {
-            width: #{40rpx};
-            height: #{30rpx};
-            margin-right: #{10rpx};
+            width: 40rpx;
+            height: 30rpx;
+            margin-right: 10rpx;
             background-image: url("./../image/best_icon.png");
             background-repeat: no-repeat;
             background-size: 100% auto;
@@ -734,12 +734,12 @@ export default {
 }
 
 .coupon-set {
-    margin-top: #{24rpx};
+    margin-top: 24rpx;
 
     .icon-right {
-        width: #{12rpx};
-        height: #{22rpx};
-        margin-left: #{10rpx};
+        width: 12rpx;
+        height: 22rpx;
+        margin-left: 10rpx;
         background-image: url("../../../static/image/icon/arrow-right-white.png");
         background-repeat: no-repeat;
         background-size: 100% auto;
@@ -747,38 +747,38 @@ export default {
 }
 
 .coupon {
-    margin-top: #{32rpx};
+    margin-top: 32rpx;
     background-size: 100% 100%;
-    height: #{190rpx};
+    height: 190rpx;
     background-repeat: no-repeat;
     background-image: url("./../image/coupon.png");
-    margin-bottom: #{24rpx};
+    margin-bottom: 24rpx;
 
     .coupon-title {
-        font-size: #{48rpx};
-        padding-left: #{56rpx};
+        font-size: 48rpx;
+        padding-left: 56rpx;
         color: #8f4c1a;
-        margin-bottom: #{16rpx};
+        margin-bottom: 16rpx;
     }
 
     .coupon-desc {
-        font-size: #{28rpx};
-        padding-left: #{56rpx};
+        font-size: 28rpx;
+        padding-left: 56rpx;
         color: #8f4c1a;
     }
 
     .coupon-unit {
-        font-size: #{50rpx};
+        font-size: 50rpx;
         line-height: 1.35;
         color: #ff5c5c;
-        padding-bottom: #{2rpx};
+        padding-bottom: 2rpx;
     }
 
     .coupon-money {
-        font-size: #{80rpx};
+        font-size: 80rpx;
         line-height: 1;
         font-weight: bold;
-        padding-right: #{56rpx};
+        padding-right: 56rpx;
         color: #ff5c5c;
     }
 }
@@ -821,47 +821,47 @@ export default {
 .modal-box {
     background-size: 100% 100%;
     background-repeat: no-repeat;
-    height: #{816rpx};
-    width: #{606rpx};
+    height: 816rpx;
+    width: 606rpx;
     text-align: center;
-    font-size: #{40rpx};
+    font-size: 40rpx;
     color: #666666;
 
     .modal-close {
         float: right;
-        margin-top: #{32rpx};
-        margin-right: #{32rpx};
+        margin-top: 32rpx;
+        margin-right: 32rpx;
 
         .icon-close {
             background-image: url("../../../static/image/icon/close.png");
             background-repeat: no-repeat;
             background-size: 100% auto;
-            height: #{30rpx};
-            width: #{30rpx};
+            height: 30rpx;
+            width: 30rpx;
         }
     }
 
     .modal-text {
-        margin-top: #{448rpx};
-        margin-bottom: #{28rpx};
+        margin-top: 448rpx;
+        margin-bottom: 28rpx;
     }
 
     .bold-num {
-        font-size: #{54rpx};
+        font-size: 54rpx;
         color: #ffc73f;
         line-height: 1em;
         font-weight: bold;
     }
 
     .bold-money {
-        font-size: #{68rpx};
+        font-size: 68rpx;
         color: #ffc73f;
         line-height: 1em;
         font-weight: bold;
     }
 
     .btn {
-        margin-top: #{64rpx};
+        margin-top: 64rpx;
     }
 }
 </style>

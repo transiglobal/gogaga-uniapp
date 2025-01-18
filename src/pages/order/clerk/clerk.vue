@@ -51,7 +51,8 @@
                     <view class='box-grow-0' v-if="orderDetail.sign != 'weekly_buy'">x{{ orderDetail.goods_num }}</view>
                     <view class='box-grow-0' v-else>{{ orderDetail.goods_num }}<text
                             v-if="orderDetail.sign == 'weekly_buy' && orderDetail.plugin_data && orderDetail.plugin_data.extra && orderDetail.plugin_data.extra.weekly_buy"><text
-                                class="number">x</text>{{ orderDetail.plugin_data.extra.weekly_buy.origin_week_number }}期</text>
+                                class="number">x</text>{{ orderDetail.plugin_data.extra.weekly_buy.origin_week_number
+                            }}期</text>
                     </view>
                 </view>
                 <view v-if='orderDetail.integral_deduction_price > 0' class='dir-left-nowrap item'>
@@ -66,7 +67,8 @@
                     <view class='box-grow-1 info-label'>运费</view>
                     <view class='box-grow-0'>￥{{ orderDetail.express_price }}<text
                             v-if="orderDetail.sign == 'weekly_buy' && orderDetail.plugin_data && orderDetail.plugin_data.extra && orderDetail.plugin_data.extra.weekly_buy"><text
-                                class="number">x</text>{{ orderDetail.plugin_data.extra.weekly_buy.origin_week_number }}期</text>
+                                class="number">x</text>{{ orderDetail.plugin_data.extra.weekly_buy.origin_week_number
+                            }}期</text>
                     </view>
                 </view>
                 <view v-if='orderDetail.words' class='dir-top-nowrap item'>
@@ -345,9 +347,9 @@ export default {
 
 <style lang="scss" scoped>
 .info-title {
-    font-size: #{24rpx};
+    font-size: 24rpx;
     color: #353535;
-    margin-bottom: #{20rpx};
+    margin-bottom: 20rpx;
 }
 
 .bg {
@@ -361,55 +363,55 @@ export default {
 
     .dialog {
         margin-top: #{-100rpx};
-        width: #{630rpx};
+        width: 630rpx;
         background-color: #fff;
-        padding-top: #{40rpx};
-        border-radius: #{16rpx};
-        font-size: #{32rpx};
+        padding-top: 40rpx;
+        border-radius: 16rpx;
+        font-size: 32rpx;
         color: #353535;
         text-align: center;
 
         .dialog-content {
-            margin: #{40rpx};
+            margin: 40rpx;
         }
 
         .dialog-btn {
             color: #ff4544;
-            height: #{88rpx};
-            line-height: #{88rpx};
-            border-top: #{1rpx} solid #e2e2e2;
+            height: 88rpx;
+            line-height: 88rpx;
+            border-top: 1rpx solid #e2e2e2;
         }
     }
 
     .remark-dialog {
         margin-top: #{-100rpx};
-        padding-top: #{32rpx};
+        padding-top: 32rpx;
         background-color: #fff;
-        border-radius: #{16rpx};
-        font-size: #{32rpx};
+        border-radius: 16rpx;
+        font-size: 32rpx;
         color: #353535;
 
         .title {
             text-align: center;
-            font-size: #{32rpx};
-            margin-top: #{8rpx};
-            margin-bottom: #{32rpx};
+            font-size: 32rpx;
+            margin-top: 8rpx;
+            margin-bottom: 32rpx;
         }
 
         .textarea {
-            width: #{556rpx};
-            height: #{300rpx};
-            border: #{1rpx} solid #e2e2e2;
-            border-radius: #{16rpx};
-            padding: #{24rpx} #{32rpx};
-            margin: 0 #{32rpx};
+            width: 556rpx;
+            height: 300rpx;
+            border: 1rpx solid #e2e2e2;
+            border-radius: 16rpx;
+            padding: 24rpx 32rpx;
+            margin: 0 32rpx;
         }
 
         .bottom-box {
-            height: #{88rpx};
-            border-top: #{1rpx} solid #e2e2e2;
-            margin-top: #{32rpx};
-            padding: #{20rpx} 0;
+            height: 88rpx;
+            border-top: 1rpx solid #e2e2e2;
+            margin-top: 32rpx;
+            padding: 20rpx 0;
 
             .cancel-text {
                 font-size: 34rpx;
@@ -421,7 +423,7 @@ export default {
                 font-size: 34rpx;
                 color: #ff4544;
                 width: 0;
-                border-left: #{1rpx} solid #e2e2e2;
+                border-left: 1rpx solid #e2e2e2;
             }
         }
     }
@@ -503,7 +505,7 @@ export default {
 }
 
 .order-info.form-data {
-    margin-bottom: #{24rpx};
+    margin-bottom: 24rpx;
 }
 
 .line {

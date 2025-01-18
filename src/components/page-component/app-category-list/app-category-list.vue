@@ -93,28 +93,28 @@ export default {
 
 <style lang="scss">
 .app-border {
-    width: #{8rpx};
-    height: #{106rpx};
+    width: 8rpx;
+    height: 106rpx;
     background-color: #f7f7f7;
 }
 
 .app-category-list {
-    width: #{204rpx};
+    width: 204rpx;
 }
 
 .app-item {
-    width: #{204rpx};
-    height: #{106rpx};
+    width: 204rpx;
+    height: 106rpx;
     //background-color: #f7f7f7;
 }
 
 .app-text {
     //background-color: #f7f7f7;
-    width: #{196rpx};
-    height: #{106rpx};
-    line-height: #{106rpx};
+    width: 196rpx;
+    height: 106rpx;
+    line-height: 106rpx;
     text-align: center;
-    font-size: #{28rpx};
+    font-size: 28rpx;
     color: #666666;
     word-break: break-all;
     text-overflow: ellipsis;
@@ -124,11 +124,11 @@ export default {
     overflow: hidden;
 
     &.last {
-        border-bottom-right-radius: #{20rpx};
+        border-bottom-right-radius: 20rpx;
     }
 
     &.next {
-        border-top-right-radius: #{20rpx};
+        border-top-right-radius: 20rpx;
     }
 }
 </style>

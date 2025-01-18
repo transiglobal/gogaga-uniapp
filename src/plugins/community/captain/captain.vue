@@ -13,7 +13,8 @@
                         <view>
                             <image class="icon" src="./../image/add.png"></image>
                             提货地址:{{ item.province }}
-                            <text v-if="item.province != item.city">{{ item.city }}</text>{{ item.district }}{{ item.detail }}
+                            <text v-if="item.province != item.city">{{ item.city }}</text>{{ item.district }}{{
+                            item.detail }}
                         </view>
                     </view>
                 </view>
@@ -154,31 +155,31 @@ export default {
 
 <style scoped lang="scss">
 .captain {
-    width: #{698rpx};
-    height: #{192rpx};
-    border-radius: #{16rpx};
-    padding: 0 #{32rpx};
-    margin: #{20rpx} #{28rpx} 0;
+    width: 698rpx;
+    height: 192rpx;
+    border-radius: 16rpx;
+    padding: 0 32rpx;
+    margin: 20rpx 28rpx 0;
     background-color: #fff;
 
     .avatar {
-        width: #{84rpx};
-        height: #{84rpx};
+        width: 84rpx;
+        height: 84rpx;
         border-radius: 50%;
-        margin-right: #{18rpx};
+        margin-right: 18rpx;
         flex-shrink: 0;
     }
 
     .user {
-        width: #{495rpx};
-        height: #{152rpx};
+        width: 495rpx;
+        height: 152rpx;
         color: #353535;
-        font-size: #{26rpx};
+        font-size: 26rpx;
 
         .name {
-            font-size: #{30rpx};
+            font-size: 30rpx;
             font-weight: 600;
-            margin-bottom: #{10rpx};
+            margin-bottom: 10rpx;
             position: relative;
             padding-right: 36%;
 
@@ -186,28 +187,28 @@ export default {
                 position: absolute;
                 top: 0;
                 right: 0;
-                height: #{40rpx};
-                font-size: #{26rpx};
-                line-height: #{40rpx};
+                height: 40rpx;
+                font-size: 26rpx;
+                line-height: 40rpx;
                 font-weight: 400;
             }
         }
 
         .address {
-            width: #{504rpx};
+            width: 504rpx;
 
             .icon {
-                height: #{25rpx};
-                width: #{19rpx};
-                margin-right: #{5rpx};
+                height: 25rpx;
+                width: 19rpx;
+                margin-right: 5rpx;
             }
         }
     }
 
     .arrow-image {
-        margin-left: #{36rpx};
-        width: #{12rpx};
-        height: #{24rpx};
+        margin-left: 36rpx;
+        width: 12rpx;
+        height: 24rpx;
         flex-shrink: 0;
     }
 }

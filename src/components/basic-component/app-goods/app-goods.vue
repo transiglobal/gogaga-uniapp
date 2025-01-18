@@ -53,17 +53,22 @@
             <!-- 商品 -->
             <view @click="toDetail" class="goods-info dir-top-nowrap main-between box-grow-1"
                 :class="[textStyle == 2 ? 'main-center' : '', showTag && pluginTag ? '' : 'no-tag']"
-                v-if="showGoodsName || showSubtitle || isUnderLinePrice || showGoodsPrice">
+                v-if="showGoodsName || showSubtitle || isUnderLinePrice || showGoodsPrice"
+                :style="{ backgroundColor: infoBkColor ? infoBkColor : 'none', flexDirection: 'row', borderRadius: '0 0 ' + c_border_bottom + 'rpx ' + c_border_bottom + 'rpx' }">
                 <view class="goods-top">
-                    <view v-if="showGoodsName" class="goods-name t-omit-two"
-                        :style="{ textAlign: textStyle == 2 ? 'center' : 'left' }">
+                    <view v-if="showGoodsName" class="goods-name"
+                        :style="{ textAlign: textStyle == 2 ? 'center' : 'left', color: infoColor ? infoColor : '#000' }">
                         <text v-if="showTag && pluginTag" :style="{ 'background-color': themeColor.background }"
                             class="tag">{{ pluginTag }}</text>
                         <text>{{ goods.name || goods.goods_name }}</text>
                     </view>
-                    <view v-if="showSubtitle" class="goods-subtitle t-omit-two"
+                    <view v-if="showSubtitle" class="goods-subtitle"
                         :style="{ textAlign: textStyle == 2 ? 'center' : 'left' }">
                         <text>{{ goods.subtitle }}</text>
+                    </view>
+                    <view v-if="showCalendarRange" class="goods-subtitle"
+                        :style="{ textAlign: textStyle == 2 ? 'center' : 'left' }">
+                        <text>{{ goods.calendar_start }} - {{ goods.calendar_end }}</text>
                     </view>
                     <slot name="name-end"></slot>
                     <view class="main-between cross-bottom"
@@ -183,9 +188,10 @@
                     </view>
                 </view>
                 <view class="box-grow-1 cross-bottom"
-                    :class="[listStyle == 0 && show_sale ? 'dir-bottom-nowrap' : '', textStyle == 2 ? 'main-center' : 'main-between']">
+                    :class="[listStyle == 0 && show_sale ? 'dir-bottom-nowrap' : '', textStyle == 2 ? 'main-center' : 'main-between']"
+                    :style="{ flexDirection: 'column' }">
                     <view class="sales" style='width: 100%;' v-if="show_sale && listStyle == 0">{{ goods.sales }}</view>
-                    <view class="price-content dir-bottom-nowrap box-grow-1">
+                    <view class="price-content box-grow-1">
                         <view class="sales" v-if="show_sale && listStyle == -1">{{ goods.sales }}</view>
                         <view v-if="goods.sign == 'flash_sale' && scrollWidth > 208 && showProgressBar"
                             class="sales-progress line bottom">
@@ -208,10 +214,10 @@
                                         goods.goodsWarehouse.unit : '件' }}</view>
                             </view>
                         </view>
-                        <view :class="priceFlex">
+                        <view :style="{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }">
                             <view class="goods-price" v-if="priceFlex != 'dir-bottom-nowrap' && showGoodsPrice"
                                 :class="listStyle == 0 || listStyle == 3 ? 'small' : ''"
-                                :style="{ 'color': themeColor.color, 'margin-right': '10rpx', 'line-height': '1', 'margin-top': '8rpx' }">
+                                :style="{ 'color': goodsPriceColor, 'line-height': '1', 'margin-top': '8rpx' }">
                                 <text v-if="price_extra"
                                     style="margin-right: 5rpx;display: inline-block;vertical-align: top;margin-top: 8rpx;"
                                     class="price-float">{{ price_extra }}</text>
@@ -224,7 +230,9 @@
                             </view>
                             <view class="original-price"
                                 :class="listStyle == -1 || (listStyle == 1 && textStyle == 1) ? 'overflow' : ''"
-                                v-if="isUnderLinePrice && goods.original_price && !(showMemberPrice && showGoodsPrice) && goods.is_negotiable != 1">
+                                v-if="isUnderLinePrice && goods.original_price && !(showMemberPrice && showGoodsPrice) && goods.is_negotiable != 1"
+                                :style="{ textDecoration: listStyle == 1 ? 'none' : 'line-through' }">
+                                <text v-if="listStyle == 1">市场价值</text>
                                 ￥{{ goods.original_price }}
                             </view>
                             <view class="box-grow-1" style="height: 28rpx;line-height: 1"
@@ -370,6 +378,24 @@ export default {
                 return -1
             }
         },
+        infoBkColor: {      // 信息面板背景色
+            type: String,
+            default() {
+                return "#FFFFFF"
+            }
+        },
+        infoColor: {      // 信息面板字体颜色
+            type: String,
+            default() {
+                return "#000"
+            }
+        },
+        goodsPriceColor: {      // 价格颜色
+            type: String,
+            default() {
+                return "#FF4040"
+            }
+        },
         showGoodsName: {  // 是否显示商品名
             type: [Number, Boolean],
             default() {
@@ -379,7 +405,13 @@ export default {
         showSubtitle: {  // 是否显示副标题
             type: [Number, Boolean],
             default() {
-                return true
+                return false
+            }
+        },
+        showCalendarRange: {  // 是否显示日历时间段
+            type: [Number, Boolean],
+            default() {
+                return false
             }
         },
         showGoodsPrice: { // 是否显示商品价格
@@ -504,6 +536,7 @@ export default {
                 that.getTime(that.time);
             }, 1000)
         }
+        //console.log("showSubtitle", this.showSubtitle);
     },
     computed: {
         ...mapState({
@@ -679,7 +712,11 @@ export default {
             return style
         },
         appGoodsStyle() {
-            let style = `width: 100%;border-radius: ${this.c_border_top}rpx ${this.c_border_top}rpx ${this.c_border_bottom}rpx ${this.c_border_bottom}rpx;background-color: ${this.goodsEndColor};`;
+            let bkColor = this.goodsEndColor;
+            if (this.goodsStyle == 3) {
+                bkColor = 'none';
+            }
+            let style = `width: 100%;border-radius: ${this.c_border_top}rpx ${this.c_border_top}rpx ${this.c_border_bottom}rpx ${this.c_border_bottom}rpx;background-color: ${bkColor};`;
             if (this.listStyle == 0) {
                 style += `width: ${this.scrollWidth}rpx;`
             }
@@ -843,7 +880,7 @@ export default {
 
 <style scoped lang="scss">
 .app-goods {
-    background-color: #FFFFFF;
+    //background-color: #FFFFFF;
     flex-shrink: 0;
     font-size: 28rpx;
     position: relative;
@@ -1034,6 +1071,10 @@ export default {
         }
 
         .goods-top {
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            overflow: hidden;
+
             .list-countdown {
                 height: 36rpx;
                 color: #999999;
@@ -1056,6 +1097,8 @@ export default {
             }
 
             .goods-name {
+                display: inline;
+                font-weight: 400;
                 word-break: break-all;
                 text-align: left;
                 line-height: 36rpx;
@@ -1111,7 +1154,7 @@ export default {
                         color: #FF812D;
                         height: 30rpx;
                         line-height: 26rpx;
-                        border-radius: 15rpx;
+                        //border-radius: 15rpx;
                         border: 2rpx solid #FF812D;
                         padding: 0 8rpx;
                         font-size: 20rpx;
@@ -1138,7 +1181,7 @@ export default {
                 }
 
                 .price-int {
-                    font-size: #{40rpx};
+                    font-size: 40rpx;
                     font-weight: 500;
                     white-space: nowrap;
 
@@ -1152,19 +1195,19 @@ export default {
                 }
 
                 .price-float {
-                    font-size: #{28rpx};
+                    font-size: 28rpx;
                     white-space: nowrap;
                 }
 
                 .price-string {
                     white-space: nowrap;
                     margin: 0 5rpx;
-                    font-size: #{28rpx};
+                    font-size: 28rpx;
                 }
 
                 &.small {
                     .price-int {
-                        font-size: #{32rpx};
+                        font-size: 32rpx;
 
                         &.text {
                             font-size: 30rpx;
@@ -1176,12 +1219,12 @@ export default {
                     }
 
                     .price-float {
-                        font-size: #{24rpx};
+                        font-size: 24rpx;
                     }
 
                     .price-string {
                         margin: 0 3rpx;
-                        font-size: #{20rpx};
+                        font-size: 20rpx;
                     }
                 }
             }

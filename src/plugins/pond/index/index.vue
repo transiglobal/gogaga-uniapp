@@ -14,11 +14,10 @@
                         次抽奖机会
                     </view>
                 </view>
-                <view class="pond-box"
-                    :style="{
-                        height: 'calc(100vh - 480rpx - ' + ` ${platHeight} ` + '  - ' + `${bottomHeight}` + 'rpx)',
-                        background: 'linear-gradient(' + setting.bg_color + ', ' + (setting.bg_color_type === 'gradient' ? setting.bg_gradient_color : setting.bg_color) + ')'
-                    }">
+                <view class="pond-box" :style="{
+                    height: 'calc(100vh - 480rpx - ' + ` ${platHeight} ` + '  - ' + `${bottomHeight}` + 'rpx)',
+                    background: 'linear-gradient(' + setting.bg_color + ', ' + (setting.bg_color_type === 'gradient' ? setting.bg_gradient_color : setting.bg_color) + ')'
+                }">
                     <view class="container-out">
                         <view
                             :style="{ top: v.topCircle, left: v.leftCircle, background: i % 2 === 0 ? colorCircleFirst : colorCircleSecond }"
@@ -38,7 +37,8 @@
                                     </view>
                                     <view class="main-center pond-register">
                                         <view :animation="animationData">
-                                            <text style="font-weight: normal" v-if="free_oppty">免费{{ free_oppty }}次</text>
+                                            <text style="font-weight: normal" v-if="free_oppty">免费{{ free_oppty
+                                                }}次</text>
                                             <text v-else>-{{ setting.deplete_integral_num }}积分</text>
                                         </view>
                                     </view>
@@ -422,12 +422,12 @@ export default {
     text-align: center;
 
     .pond-box {
-        min-height: #{700rpx};
-        padding-top: #{20rpx};
+        min-height: 700rpx;
+        padding-top: 20rpx;
     }
 
     .pond-head {
-        height: #{480rpx};
+        height: 480rpx;
         width: #{100%};
         background-repeat: no-repeat;
         //#ifdef H5
@@ -441,33 +441,33 @@ export default {
             background: #000000;
             text-align: center;
             background-color: rgba(0, 0, 0, 0.4);
-            line-height: #{48rpx};
-            width: #{92rpx};
-            border-radius: #{24rpx} 0 0 #{24rpx};
+            line-height: 48rpx;
+            width: 92rpx;
+            border-radius: 24rpx 0 0 24rpx;
             position: absolute;
             right: 0;
-            top: #{40rpx};
+            top: 40rpx;
         }
 
         .p-b:nth-child(2) {
-            top: #{112rpx}
+            top: 112rpx
         }
     }
 
     .pond-oppty {
-        line-height: #{56rpx};
-        font-size: #{28rpx};
+        line-height: 56rpx;
+        font-size: 28rpx;
         position: absolute;
         text-align: center;
         width: 100vw;
-        top: #{450rpx};
+        top: 450rpx;
 
         view {
             color: #ffffff;
-            padding: 0 #{30rpx};
+            padding: 0 30rpx;
             display: inline-block;
             background: rgba(0, 0, 0, 0.3);
-            border-radius: #{28rpx};
+            border-radius: 28rpx;
         }
 
         text {
@@ -477,19 +477,19 @@ export default {
 
     /**小圆球 **/
     .container-out {
-        height: #{566rpx};
-        width: #{680rpx};
+        height: 566rpx;
+        width: 680rpx;
         background-color: #F47915;
-        margin: #{32rpx} auto #{30rpx} auto;
-        border-radius: #{16rpx};
+        margin: 32rpx auto 30rpx auto;
+        border-radius: 16rpx;
         position: relative;
     }
 
     .container-in {
-        width: #{640rpx};
-        height: #{526rpx};
+        width: 640rpx;
+        height: 526rpx;
         background-color: #f12416;
-        border-radius: #{20rpx};
+        border-radius: 20rpx;
         position: absolute;
         left: 0;
         right: 0;
@@ -503,25 +503,25 @@ export default {
         position: absolute;
         display: block;
         border-radius: 50%;
-        height: #{15rpx};
-        width: #{15rpx};
+        height: 15rpx;
+        width: 15rpx;
     }
 
     .content-out {
         position: absolute;
-        height: #{144rpx};
-        width: #{196rpx};
+        height: 144rpx;
+        width: 196rpx;
         background-color: #f5f0fc;
-        border-radius: #{16rpx};
-        box-shadow: 0 #{16rpx} 0 #FFCEC0;
+        border-radius: 16rpx;
+        box-shadow: 0 16rpx 0 #FFCEC0;
 
         .img {
             position: absolute;
-            top: #{12rpx};
+            top: 12rpx;
             left: 50%;
             margin-left: #{-75rpx};
-            width: #{150rpx};
-            height: #{80rpx};
+            width: 150rpx;
+            height: 80rpx;
             z-index: 1;
         }
 
@@ -531,8 +531,8 @@ export default {
             top: #{24rpx + 80rpx};
             ;
             color: #c62015;
-            font-size: #{24rpx};
-            width: #{196rpx};
+            font-size: 24rpx;
+            width: 196rpx;
 
             word-break: break-all;
             text-overflow: ellipsis;
@@ -546,16 +546,16 @@ export default {
 
     /****/
     .pond-start1 {
-        height: #{160rpx};
+        height: 160rpx;
         width: 100%;
     }
 
     .pond-start2 {
         display: inline;
         position: absolute;
-        left: #{10rpx};
-        height: #{136rpx};
-        width: #{178rpx};
+        left: 10rpx;
+        height: 136rpx;
+        width: 178rpx;
     }
 
     .pond-start2 image {
@@ -565,21 +565,21 @@ export default {
 
     .pond-start3 {
         position: absolute;
-        left: #{10rpx};
-        height: #{136rpx};
-        width: #{178rpx};
+        left: 10rpx;
+        height: 136rpx;
+        width: 178rpx;
     }
 
     .pond-register {
         position: absolute;
-        top: #{84rpx};
+        top: 84rpx;
         width: 100%;
 
         view {
-            font-size: #{26rpx};
-            padding: 0 #{16rpx};
-            border-radius: #{16rpx};
-            line-height: #{32rpx};
+            font-size: 26rpx;
+            padding: 0 16rpx;
+            border-radius: 16rpx;
+            line-height: 32rpx;
             background: #fff4ba;
         }
     }
@@ -591,38 +591,38 @@ export default {
         left: 0;
         bottom: 0;
         right: 0;
-        border-radius: #{16rpx};
-        height: #{159rpx};
-        width: #{196rpx};
+        border-radius: 16rpx;
+        height: 159rpx;
+        width: 196rpx;
         color: #f6251e;
         text-align: center;
         font-weight: bolder;
-        line-height: #{154rpx};
+        line-height: 154rpx;
     }
 
     .end {
         color: #FFFFFF;
-        font-size: #{28rpx};
+        font-size: 28rpx;
 
         .left {
-            margin-right: #{160rpx};
+            margin-right: 160rpx;
         }
 
         .end-icon {
             background-repeat: no-repeat;
             background-size: 100% 100%;
-            margin: 0 #{16rpx};
+            margin: 0 16rpx;
         }
 
         .end-icon.home {
-            height: #{30rpx};
-            width: #{30rpx};
+            height: 30rpx;
+            width: 30rpx;
             background-image: url('../../../static/image/icon/icon-home-white.png');
         }
 
         .end-icon.price {
-            height: #{22rpx};
-            width: #{12rpx};
+            height: 22rpx;
+            width: 12rpx;
             background-image: url('../../../static/image/icon/arrow-right-white.png');
         }
     }
@@ -675,11 +675,11 @@ export default {
     }
 
     .success {
-        top: #{0rpx};
+        top: 0rpx;
         width: 100%;
 
         .image-bg {
-            height: #{462rpx};
+            height: 462rpx;
             width: 100%;
             display: block;
             background-repeat: no-repeat;
@@ -688,10 +688,10 @@ export default {
 
         .image-close {
             position: absolute;
-            right: #{80rpx};
+            right: 80rpx;
             top: 0;
-            height: #{30rpx};
-            width: #{30rpx};
+            height: 30rpx;
+            width: 30rpx;
             background-repeat: no-repeat;
             background-size: 100% 100%;
             background-image: url('../../../static/image/icon/close.png');
@@ -699,24 +699,24 @@ export default {
 
         .text,
         .box {
-            width: #{591rpx};
+            width: 591rpx;
             background: #ffffff;
             color: #353535;
         }
 
         .box {
-            border-radius: 0 0 #{16rpx} #{16rpx};
+            border-radius: 0 0 16rpx 16rpx;
             text-align: center;
-            padding: #{64rpx} 0;
+            padding: 64rpx 0;
         }
     }
 
     .error {
-        top: #{0rpx};
+        top: 0rpx;
         width: 100%;
 
         .image-bg {
-            height: #{240rpx};
+            height: 240rpx;
             width: 100%;
             display: block;
             background-repeat: no-repeat;
@@ -725,10 +725,10 @@ export default {
 
         .image-close {
             position: absolute;
-            right: #{80rpx};
+            right: 80rpx;
             top: 0;
-            height: #{30rpx};
-            width: #{30rpx};
+            height: 30rpx;
+            width: 30rpx;
             background-repeat: no-repeat;
             background-size: 100% 100%;
             background-image: url('../../../static/image/icon/close.png');
@@ -736,15 +736,15 @@ export default {
 
         .text,
         .box {
-            width: #{591rpx};
+            width: 591rpx;
             background: #ffffff;
             color: #353535;
         }
 
         .box {
-            border-radius: 0 0 #{16rpx} #{16rpx};
+            border-radius: 0 0 16rpx 16rpx;
             text-align: center;
-            padding: #{64rpx} 0;
+            padding: 64rpx 0;
         }
     }
 }

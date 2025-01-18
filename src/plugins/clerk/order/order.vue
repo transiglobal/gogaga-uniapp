@@ -3,9 +3,11 @@
         <view v-if="!toSearch" style="z-index: 50">
             <view class='status' v-if="is_mall">
                 <view class='status-list main-between'>
-                    <view @click='tab(1)' class="box-grow-1" :class="[`${status == 1 ? 'active' : ''}`, `left-status`]">订单
+                    <view @click='tab(1)' class="box-grow-1" :class="[`${status == 1 ? 'active' : ''}`, `left-status`]">
+                        订单
                     </view>
-                    <view @click='tab(2)' class="box-grow-1" :class="[`${status == 2 ? 'active' : ''}`, `right-status`]">卡券
+                    <view @click='tab(2)' class="box-grow-1"
+                        :class="[`${status == 2 ? 'active' : ''}`, `right-status`]">卡券
                     </view>
                 </view>
             </view>
@@ -57,8 +59,8 @@
                     <view class="item-status" v-else>未核销</view>
                 </view>
                 <view @click="toDetail(item.id)">
-                    <view class="goods" :style="{ 'margin-top': `${index == 0 ? '0' : '12'}px` }" v-for="goods in item.detail"
-                        :key="goods.id">
+                    <view class="goods" :style="{ 'margin-top': `${index == 0 ? '0' : '12'}px` }"
+                        v-for="goods in item.detail" :key="goods.id">
                         <form-goods-time :value="goods"></form-goods-time>
                         <image :src='goods.goods.goodsWarehouse.cover_pic'></image>
                         <view class='goods-info'>
@@ -596,18 +598,18 @@ export default {
 
 <style scoped lang="scss">
 .search {
-    height: #{88rpx};
-    padding: #{16rpx} #{26rpx};
+    height: 88rpx;
+    padding: 16rpx 26rpx;
     background-color: #efeff4;
     position: fixed;
-    top: #{104rpx};
+    top: 104rpx;
     left: 0;
     width: 100%;
     z-index: 10;
 }
 
 .search-place {
-    height: #{120rpx};
+    height: 120rpx;
     width: 100%;
 }
 
@@ -617,57 +619,57 @@ export default {
 
 .search-content {
     background-color: #fff;
-    height: #{56rpx};
-    border-radius: #{28rpx};
+    height: 56rpx;
+    border-radius: 28rpx;
 }
 
 .search-content image {
-    height: #{24rpx};
-    width: #{24rpx};
+    height: 24rpx;
+    width: 24rpx;
 }
 
 .search-content text {
     color: #b2b2b2;
-    font-size: #{24rpx};
-    margin: 0 #{5rpx};
+    font-size: 24rpx;
+    margin: 0 5rpx;
 }
 
 .tab-list {
-    height: #{96rpx};
+    height: 96rpx;
     position: fixed;
-    top: #{192rpx};
+    top: 192rpx;
     left: 0;
     right: 0;
     z-index: 10;
     width: 100%;
     background-color: #fff;
-    border-bottom: #{1rpx} solid #e2e2e2;
+    border-bottom: 1rpx solid #e2e2e2;
 }
 
 .tab-list.no-mall {
-    top: #{88rpx};
+    top: 88rpx;
 }
 
 .tab-item {
     text-align: center;
-    font-size: #{28rpx};
+    font-size: 28rpx;
     color: #666;
 }
 
 .tab-item text {
-    height: #{92rpx};
-    line-height: #{92rpx};
+    height: 92rpx;
+    line-height: 92rpx;
     display: inline-block;
 }
 
 .tab-item text.active {
-    border-bottom: #{4rpx} solid #ff4544;
+    border-bottom: 4rpx solid #ff4544;
     color: #ff4544;
 }
 
 .status {
     width: 100%;
-    height: #{104rpx};
+    height: 104rpx;
     background-color: #fff;
     position: fixed;
     top: 0;
@@ -677,12 +679,12 @@ export default {
 }
 
 .status-list {
-    width: #{368rpx};
-    height: #{56rpx};
-    margin: #{24rpx} auto;
-    border-radius: #{28rpx};
-    line-height: #{54rpx};
-    font-size: #{24rpx};
+    width: 368rpx;
+    height: 56rpx;
+    margin: 24rpx auto;
+    border-radius: 28rpx;
+    line-height: 54rpx;
+    font-size: 24rpx;
     color: #666666;
     background-color: #fff;
 }
@@ -690,92 +692,92 @@ export default {
 .status-list view {
     width: 50%;
     text-align: center;
-    border: #{2rpx} solid #ff4544;
+    border: 2rpx solid #ff4544;
 }
 
 .status-list .active {
     background-color: #ff4544;
-    height: #{56rpx};
+    height: 56rpx;
     color: #ffffff;
 }
 
 .item {
-    width: #{702rpx};
-    margin: 0 #{24rpx} #{24rpx};
+    width: 702rpx;
+    margin: 0 24rpx 24rpx;
     background-color: #fff;
-    border-radius: #{16rpx};
-    padding: #{24rpx};
+    border-radius: 16rpx;
+    padding: 24rpx;
     position: relative;
 }
 
 .item.card-item {
-    padding: #{40rpx} #{160rpx} #{40rpx} #{132rpx};
+    padding: 40rpx 160rpx 40rpx 132rpx;
 }
 
 .shop {
-    font-size: #{24rpx};
+    font-size: 24rpx;
     color: #353535;
-    max-width: #{500rpx};
+    max-width: 500rpx;
 }
 
 .shop image {
-    height: #{24rpx};
-    width: #{24rpx};
-    margin-right: #{12rpx};
+    height: 24rpx;
+    width: 24rpx;
+    margin-right: 12rpx;
 }
 
 .goods {
-    height: #{160rpx};
+    height: 160rpx;
     position: relative;
 }
 
 .goods image {
-    height: #{160rpx};
-    width: #{160rpx};
-    border-radius: #{10rpx};
+    height: 160rpx;
+    width: 160rpx;
+    border-radius: 10rpx;
     float: left;
-    margin-right: #{20rpx};
+    margin-right: 20rpx;
 }
 
 .goods-info {
-    font-size: #{24rpx};
+    font-size: 24rpx;
     color: #999999;
 }
 
 .goods-name {
     color: #353535;
-    height: #{70rpx};
+    height: 70rpx;
 }
 
 .goods-price {
     color: #353535;
-    font-size: #{24rpx};
+    font-size: 24rpx;
     position: absolute;
     bottom: 0;
     right: 0;
 }
 
 .total {
-    font-size: #{24rpx};
-    margin-top: #{28rpx};
+    font-size: 24rpx;
+    margin-top: 28rpx;
     color: #999999;
     text-align: right;
 }
 
 .total text {
     color: #353535;
-    font-size: #{28rpx};
+    font-size: 28rpx;
 }
 
 .clerk-btn button {
-    width: #{138rpx};
+    width: 138rpx;
     text-align: center;
-    height: #{48rpx} !important;
-    border-radius: #{24rpx};
-    border: #{1rpx} solid #ff4544;
-    line-height: #{46rpx};
-    margin-top: #{28rpx};
-    font-size: #{24rpx};
+    height: 48rpx !important;
+    border-radius: 24rpx;
+    border: 1rpx solid #ff4544;
+    line-height: 46rpx;
+    margin-top: 28rpx;
+    font-size: 24rpx;
     color: #ff4544;
     background-color: #fff;
 }
@@ -789,7 +791,7 @@ export default {
 }
 
 .clerk-btn-1 {
-    width: #{138rpx};
+    width: 138rpx;
     padding: #{8rpx 0};
     text-align: center;
     color: #ff4544;
@@ -798,10 +800,10 @@ export default {
 }
 
 .search-item {
-    height: #{96rpx};
+    height: 96rpx;
     background-color: #efeff4;
-    padding: 0 #{24rpx};
-    font-size: #{28rpx};
+    padding: 0 24rpx;
+    font-size: 28rpx;
     color: #00c203;
     width: 100%;
     position: fixed;
@@ -811,26 +813,26 @@ export default {
 }
 
 .search-input {
-    height: #{64rpx};
+    height: 64rpx;
     position: relative;
-    width: #{620rpx};
+    width: 620rpx;
 }
 
 .search-input image {
-    height: #{22rpx};
-    width: #{22rpx};
+    height: 22rpx;
+    width: 22rpx;
     position: absolute;
-    top: #{21rpx};
-    left: #{28rpx};
+    top: 21rpx;
+    left: 28rpx;
     z-index: 10;
 }
 
 .search-input input {
-    padding-left: #{62rpx};
+    padding-left: 62rpx;
     background-color: #fff;
-    border-radius: #{32rpx};
-    height: #{64rpx};
-    font-size: #{26rpx};
+    border-radius: 32rpx;
+    height: 64rpx;
+    font-size: 26rpx;
     color: #353535;
 }
 
@@ -841,157 +843,157 @@ export default {
     right: 0;
     height: 100%;
     background-color: #fff;
-    padding: #{120rpx} #{4rpx} #{24rpx};
-    font-size: #{28rpx};
+    padding: 120rpx 4rpx 24rpx;
+    font-size: 28rpx;
     color: #666;
     z-index: 20;
 }
 
 .search-title {
-    padding: 0 #{20rpx};
-    margin-bottom: #{24rpx};
+    padding: 0 20rpx;
+    margin-bottom: 24rpx;
 }
 
 .keyword-item {
-    height: #{64rpx};
-    line-height: #{64rpx};
-    padding: 0 #{20rpx};
+    height: 64rpx;
+    line-height: 64rpx;
+    padding: 0 20rpx;
     background-color: #f7f7f7;
     color: #333;
-    border-radius: #{32rpx};
-    font-size: #{28rpx};
-    margin-left: #{20rpx};
-    margin-bottom: #{20rpx};
+    border-radius: 32rpx;
+    font-size: 28rpx;
+    margin-left: 20rpx;
+    margin-bottom: 20rpx;
     max-width: 90%;
 }
 
 .scan {
     position: fixed;
-    bottom: #{80rpx};
+    bottom: 80rpx;
     right: 0;
     z-index: 30;
-    height: #{116rpx};
-    width: #{112rpx};
+    height: 116rpx;
+    width: 112rpx;
 }
 
 .scan button {
-    height: #{116rpx} !important;
-    width: #{112rpx};
-    border-top-left-radius: #{58rpx};
-    border-bottom-left-radius: #{58rpx};
-    border: #{1rpx} solid #cdcdcd;
+    height: 116rpx !important;
+    width: 112rpx;
+    border-top-left-radius: 58rpx;
+    border-bottom-left-radius: 58rpx;
+    border: 1rpx solid #cdcdcd;
     border-right: 0;
     background-color: rgba(255, 255, 255, 0.8);
-    box-shadow: 0 0 #{10rpx} rgb(239, 239, 239);
+    box-shadow: 0 0 10rpx rgb(239, 239, 239);
     text-align: center;
 }
 
 .scan button image {
-    height: #{64rpx};
-    width: #{64rpx};
-    margin-top: #{26rpx};
+    height: 64rpx;
+    width: 64rpx;
+    margin-top: 26rpx;
 }
 
 .item .card-img {
     position: absolute;
-    top: #{40rpx};
-    left: #{24rpx};
-    width: #{88rpx};
-    height: #{88rpx};
+    top: 40rpx;
+    left: 24rpx;
+    width: 88rpx;
+    height: 88rpx;
     border-radius: 50%;
 }
 
 .platform {
-    font-size: #{24rpx};
+    font-size: 24rpx;
     color: #999999;
-    height: #{24rpx};
-    margin-top: #{20rpx};
-    margin-bottom: #{20rpx};
+    height: 24rpx;
+    margin-top: 20rpx;
+    margin-bottom: 20rpx;
 }
 
 .platform-img {
-    height: #{24rpx};
-    width: #{24rpx};
-    margin-right: #{12rpx};
+    height: 24rpx;
+    width: 24rpx;
+    margin-right: 12rpx;
 }
 
 .card-name {
-    width: #{370rpx};
-    font-size: #{28rpx};
+    width: 370rpx;
+    font-size: 28rpx;
     color: #353535;
 }
 
 .card-clerk {
     position: absolute;
-    right: #{24rpx};
+    right: 24rpx;
     top: 0;
-    height: #{168rpx};
+    height: 168rpx;
 }
 
 .card-clerk .clerked-img {
-    width: #{120rpx};
-    height: #{120rpx};
+    width: 120rpx;
+    height: 120rpx;
 }
 
 .no-tip {
     position: fixed;
-    top: #{400rpx};
+    top: 400rpx;
     left: 0;
     right: 0;
     margin: 0 auto;
     color: #666666;
-    font-size: #{24rpx};
-    width: #{240rpx};
+    font-size: 24rpx;
+    width: 240rpx;
     text-align: center;
 }
 
 .no-tip image {
-    height: #{240rpx};
-    width: #{240rpx};
-    margin-bottom: #{20rpx};
+    height: 240rpx;
+    width: 240rpx;
+    margin-bottom: 20rpx;
 }
 
 .left-status {
-    border-top-left-radius: #{28rpx};
-    border-bottom-left-radius: #{28rpx};
+    border-top-left-radius: 28rpx;
+    border-bottom-left-radius: 28rpx;
 }
 
 .right-status {
-    border-top-right-radius: #{28rpx};
-    border-bottom-right-radius: #{28rpx};
+    border-top-right-radius: 28rpx;
+    border-bottom-right-radius: 28rpx;
 }
 
 .history-img {
-    height: #{34rpx};
-    width: #{28rpx};
+    height: 34rpx;
+    width: 28rpx;
 }
 
 .history-list {
-    max-height: #{420rpx};
+    max-height: 420rpx;
     overflow: hidden;
 }
 
 .item-top {
-    margin-bottom: #{28rpx};
+    margin-bottom: 28rpx;
 }
 
 .item-top .item-status {
-    font-size: #{24rpx};
+    font-size: 24rpx;
     color: #ff4544;
 }
 
 .goods-attr {
-    margin-bottom: #{16rpx};
+    margin-bottom: 16rpx;
 }
 
 .goods-attr text {
-    margin-right: #{18rpx};
+    margin-right: 18rpx;
 }
 
 .refund-text {
-    font-size: #{24rpx};
+    font-size: 24rpx;
     color: #ff4544;
-    margin-top: #{24rpx};
+    margin-top: 24rpx;
     text-align: right;
 }
 

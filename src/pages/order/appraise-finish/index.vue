@@ -9,7 +9,8 @@
                         <view class='btn text-1 main-center cross-center'>返回首页</view>
                     </app-jump-button>
                     <app-jump-button open_type="back">
-                        <view :style="{ 'color': getTheme.color }" class="btn text-2 main-center cross-center">查看订单</view>
+                        <view :style="{ 'color': getTheme.color }" class="btn text-2 main-center cross-center">查看订单
+                        </view>
                     </app-jump-button>
                 </view>
             </view>
@@ -101,7 +102,7 @@ export default {
             width: 200rpx;
             border-radius: 36rpx;
             font-size: 28rpx;
-            border: #{2rpx} solid $uni-weak-color-one;
+            border: 2rpx solid $uni-weak-color-one;
             margin: 0 34rpx;
         }
 
@@ -130,23 +131,23 @@ export default {
     background-color: #F7F7F7;
 
     .recommend-title {
-        margin: #{40rpx} 0 #{32rpx} 0;
+        margin: 40rpx 0 32rpx 0;
         font-size: $uni-font-size-weak-one;
         color: $uni-general-color-two;
         padding-top: 20rpx;
 
         .border {
-            border-top: #{2rpx} solid #bbbbbb;
+            border-top: 2rpx solid #bbbbbb;
             height: 0;
-            width: #{40rpx};
-            margin: 0 #{24rpx};
+            width: 40rpx;
+            margin: 0 24rpx;
         }
 
         image {
-            width: #{24rpx};
-            height: #{24rpx};
+            width: 24rpx;
+            height: 24rpx;
             display: block;
-            margin-right: #{12rpx};
+            margin-right: 12rpx;
         }
     }
 }

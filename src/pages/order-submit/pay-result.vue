@@ -21,7 +21,7 @@
                     class="lottery-plugin" @click="jumpPlugin">
                     <view :style="{ color: result.pay_send_data.send_text_color }" class="cross-center">
                         恭喜你获得{{ result.pay_send_data.send_num }}次{{ result.pay_send_data.give_type !== 'pond' ?
-                            result.pay_send_data.give_type !== 'scratch' ? '': '刮刮卡' :'九宫格' }}抽奖
+                            result.pay_send_data.give_type !== 'scratch' ? '' : '刮刮卡' : '九宫格' }}抽奖
                     </view>
                 </view>
                 <view v-if="showGift" class="gift">
@@ -273,39 +273,39 @@ export default {
 
 <style lang="scss" scoped>
 .return-btn {
-    height: #{72rpx};
-    line-height: #{70rpx};
-    border: #{2rpx} solid;
-    border-radius: #{1000rpx};
-    padding: 0 #{32rpx};
+    height: 72rpx;
+    line-height: 70rpx;
+    border: 2rpx solid;
+    border-radius: 1000rpx;
+    padding: 0 32rpx;
     font-size: $uni-font-size-general-one;
 }
 
 .return-btn:active {
-    box-shadow: inset 0 0 #{100rpx} rgba(0, 0, 0, .15);
+    box-shadow: inset 0 0 100rpx rgba(0, 0, 0, .15);
 }
 
 .return-btn.small {
-    height: #{60rpx};
-    line-height: #{58rpx};
-    padding: 0 #{24rpx};
-    font-size: #{24rpx};
+    height: 60rpx;
+    line-height: 58rpx;
+    padding: 0 24rpx;
+    font-size: 24rpx;
     color: #ffffff;
 }
 
 
 .mb-12 {
-    margin-bottom: #{12rpx};
+    margin-bottom: 12rpx;
 }
 
 .mb-24 {
-    margin-bottom: #{24rpx};
+    margin-bottom: 24rpx;
 }
 
 .pay-result {
     text-align: center;
     background: #fff;
-    padding: #{36rpx};
+    padding: 36rpx;
 
     &.over-page {
         position: absolute;
@@ -314,8 +314,8 @@ export default {
     }
 
     .top-pic {
-        width: #{220rpx};
-        height: #{172rpx};
+        width: 220rpx;
+        height: 172rpx;
     }
 
     .pay-price {
@@ -327,7 +327,7 @@ export default {
     }
 
     .btn-wrap {
-        padding: #{36rpx};
+        padding: 36rpx;
     }
 
     .lottery-plugin {
@@ -350,8 +350,8 @@ export default {
 
     .gift {
         position: relative;
-        padding: #{24rpx};
-        border-radius: #{20rpx};
+        padding: 24rpx;
+        border-radius: 20rpx;
         background: #ffbe6a;
         margin-top: 30rpx;
 
@@ -360,7 +360,7 @@ export default {
             left: 0;
             top: 0;
             width: 100%;
-            height: #{102rpx};
+            height: 102rpx;
             z-index: 0;
         }
 
@@ -368,27 +368,27 @@ export default {
             text-align: center;
             font-weight: bold;
             color: #fff;
-            margin-bottom: #{24rpx};
+            margin-bottom: 24rpx;
         }
 
         .gift-scroll {
-            max-height: #{400rpx};
+            max-height: 400rpx;
         }
 
         .item {
             background: #fff;
-            margin-bottom: #{24rpx};
-            border-radius: #{18rpx};
-            padding: #{18rpx};
-            min-height: #{160rpx};
+            margin-bottom: 24rpx;
+            border-radius: 18rpx;
+            padding: 18rpx;
+            min-height: 160rpx;
 
             >view:nth-of-type(1) {
-                min-width: #{180rpx};
+                min-width: 180rpx;
             }
 
             >view:nth-of-type(2) {
                 text-align: left;
-                margin-left: #{10rpx};
+                margin-left: 10rpx;
             }
         }
 
@@ -412,15 +412,15 @@ export default {
 
         .coupon-price,
         .coupon-discount {
-            font-size: #{48rpx};
+            font-size: 48rpx;
         }
 
         .hongbao-img,
         .integral-img,
         .card-img {
-            width: #{80rpx};
-            height: #{80rpx};
-            border-radius: #{1000rpx};
+            width: 80rpx;
+            height: 80rpx;
+            border-radius: 1000rpx;
         }
 
         .coupon-name,

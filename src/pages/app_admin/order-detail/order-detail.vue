@@ -35,7 +35,8 @@
                 <view @click='toCall(order.mobile)' class="detail-btn box-grow-1">联系收货人</view>
                 <view :class="[`${order.send_type == 2 ? 'line left-line' : 'line'}`]"></view>
                 <view class="detail-btn box-grow-1" @click='copy'>{{ !order.address ? '复制联系方式' : '复制地址' }}</view>
-                <view class="line" v-if="order.send_type == 2" :class="[`${order.address ? 'line right-line' : 'line'}`]">
+                <view class="line" v-if="order.send_type == 2"
+                    :class="[`${order.address ? 'line right-line' : 'line'}`]">
                 </view>
                 <view class="detail-btn box-grow-1" v-if="order.send_type == 2" @click='openMap'>地图导航</view>
             </view>
@@ -119,8 +120,9 @@
                     <image class="goods-img" :src='goods.pic_url'></image>
                     <view class='t-omit goods-name'>{{ goods.name }}</view>
                     <view class="goods-attr t-omit">
-                        <text v-for="attr in goods.attr_list"
-                            :key="item.attr_id">{{ attr.attr_group_name }}:{{ attr.attr_name }}</text>
+                        <text v-for="attr in goods.attr_list" :key="item.attr_id">{{ attr.attr_group_name }}:{{
+                            attr.attr_name
+                            }}</text>
                     </view>
                     <view class="goods-num">x{{ goods.num }}</view>
                     <view class="goods-price">￥{{ goods.total_price }}</view>
@@ -148,13 +150,15 @@
                     <view class='t-omit goods-name'>{{ goods.goods_info.goods_attr.name }}</view>
                     <view class="goods-attr t-omit-two"
                         v-if="order.goods_type === 'goods' || order.goods_type === 'form-goods'">
-                        <text v-for="(attr, index) in goods.attr_list"
-                            :key="index">{{ attr.attr_group_name }}:{{ attr.attr_name }}</text>
+                        <text v-for="(attr, index) in goods.attr_list" :key="index">{{ attr.attr_group_name }}:{{
+                            attr.attr_name
+                            }}</text>
                     </view>
                     <view class="goods-num">x{{ goods.num }}</view>
                     <view class="goods-price">
                         <span
-                            v-if="order.plugin_data && order.plugin_data.exchange_list && order.plugin_data.exchange_list.length">{{ order.plugin_data.exchange_list[dIndex].value }}{{ order.plugin_data.price_name }}+</span>
+                            v-if="order.plugin_data && order.plugin_data.exchange_list && order.plugin_data.exchange_list.length">{{
+                                order.plugin_data.exchange_list[dIndex].value }}{{ order.plugin_data.price_name }}+</span>
                         <span>￥{{ goods.total_original_price }}</span>
                     </view>
                 </view>
@@ -177,7 +181,8 @@
                     v-if="order.sign == 'weekly_buy' && order.plugin_data && order.plugin_data.extra && order.plugin_data.extra.weekly_buy">
                     ￥{{ weeklyExpress }}<text
                         v-if="order.plugin_data.extra.weekly_buy.freight_type == 0 && weeklyExpress > 0"><text
-                            class="total-text">x</text>{{ order.plugin_data.extra.weekly_buy.origin_week_number }}期</text>
+                            class="total-text">x</text>{{ order.plugin_data.extra.weekly_buy.origin_week_number
+                        }}期</text>
                 </view>
                 <view v-else>￥{{ order.express_price }}</view>
             </view>
@@ -213,8 +218,9 @@
             <view class="main-between price-item" style='margin-bottom: 0'>
                 <view class="price-label total-label">订单总价</view>
                 <view class="total-price">
-                    <text
-                        v-if="order.plugin_data && order.plugin_data.exchange_count">{{ order.plugin_data.exchange_count }}{{ order.plugin_data.price_name }}+</text>
+                    <text v-if="order.plugin_data && order.plugin_data.exchange_count">{{
+                        order.plugin_data.exchange_count }}{{
+                            order.plugin_data.price_name }}+</text>
                     <text>￥{{ order.total_pay_price }}</text>
                 </view>
             </view>
@@ -222,7 +228,8 @@
                     v-if="detail.is_refund == 1"> 实际退款 ￥{{ detail.reality_refund_price }}</text></view>
         </view>
         <view class='goods-info' v-if="showForm && status == 2">
-            <view v-for="(goods, idx) in order.detail" :class="['goods-form', `${idx == 0 ? 'more' : ''}`]" :key="goods.id">
+            <view v-for="(goods, idx) in order.detail" :class="['goods-form', `${idx == 0 ? 'more' : ''}`]"
+                :key="goods.id">
                 <view class='goods-title form-title'>表单内容</view>
                 <view v-for="(item, index) in goods.form_data" v-if="item.value != null" :key="index"
                     :class="[`${item.key !== 'img_upload' ? 'dir-left-nowrap' : ''}`, `price-item`]">
@@ -390,8 +397,8 @@
                         <view class='t-omit-two goods-name'>{{ goods.goods_info.goods_attr.name }}</view>
                         <view class="goods-attr t-omit"
                             v-if="order.goods_type === 'goods' || order.goods_type == 'form-goods'">
-                            <text v-for="attr in goods.attr_list"
-                                :key="item.attr_id">{{ attr.attr_group_name }}:{{ attr.attr_name }}</text>
+                            <text v-for="attr in goods.attr_list" :key="item.attr_id">{{ attr.attr_group_name }}:{{
+                                attr.attr_name }}</text>
                         </view>
                         <view class="goods-num">x{{ goods.num }}</view>
                         <view class="goods-price">￥{{ goods.total_original_price }}</view>
@@ -797,46 +804,46 @@ export default {
 
 .goods-form {
     border-top: #{2rpx solid #e2e2e2};
-    margin-top: #{20rpx};
+    margin-top: 20rpx;
 
     .price-label {
-        margin-right: #{10rpx};
+        margin-right: 10rpx;
     }
 }
 
 .goods-form.more {
     border-top: 0;
-    margin-top: #{10rpx};
+    margin-top: 10rpx;
 }
 
 .sc {
     position: relative;
-    margin: #{24rpx};
+    margin: 24rpx;
     background-color: #fff;
-    padding: #{24rpx};
-    border-radius: #{16rpx};
+    padding: 24rpx;
+    border-radius: 16rpx;
 
     .sc-info {
-        padding-right: #{120rpx};
+        padding-right: 120rpx;
         width: 100%;
 
         .sc-icon {
-            height: #{72rpx};
-            width: #{72rpx};
-            margin-right: #{24rpx};
+            height: 72rpx;
+            width: 72rpx;
+            margin-right: 24rpx;
         }
 
         .sc-about {
-            font-size: #{24rpx};
+            font-size: 24rpx;
             color: #999999;
 
             .sc-person {
-                margin-top: #{10rpx};
+                margin-top: 10rpx;
                 color: #666666;
-                font-size: #{28rpx};
+                font-size: 28rpx;
 
                 .sc-name {
-                    margin-right: #{16rpx};
+                    margin-right: 16rpx;
                 }
             }
         }
@@ -847,106 +854,106 @@ export default {
         top: 50%;
         right: 0;
         margin-top: #{-28rpx};
-        height: #{56rpx};
-        width: #{120rpx};
-        border-left: #{2rpx} solid #e2e2e2;
+        height: 56rpx;
+        width: 120rpx;
+        border-left: 2rpx solid #e2e2e2;
 
         image {
-            height: #{40rpx};
-            width: #{40rpx};
+            height: 40rpx;
+            width: 40rpx;
         }
     }
 }
 
 .composition {
     padding: 0;
-    margin-bottom: #{4rpx};
+    margin-bottom: 4rpx;
 
     .composition-item {
         background-color: #fff;
-        margin: #{24rpx};
-        padding: #{24rpx};
+        margin: 24rpx;
+        padding: 24rpx;
         padding-top: 0;
-        border-radius: #{16rpx};
-        margin-bottom: #{20rpx};
+        border-radius: 16rpx;
+        margin-bottom: 20rpx;
 
         .composition-open {
             text-align: center;
             background-color: #fff;
-            height: #{84rpx};
+            height: 84rpx;
 
             .composition-btn {
                 display: inline-block;
-                border: #{2rpx} solid #bbbbbb;
-                font-size: #{24rpx};
+                border: 2rpx solid #bbbbbb;
+                font-size: 24rpx;
                 color: #999999;
-                padding: 0 #{24rpx};
-                margin: #{12rpx} 0 #{16rpx};
-                height: #{56rpx};
-                line-height: #{54rpx};
-                border-radius: #{28rpx};
+                padding: 0 24rpx;
+                margin: 12rpx 0 16rpx;
+                height: 56rpx;
+                line-height: 54rpx;
+                border-radius: 28rpx;
 
                 image {
-                    width: #{22rpx};
-                    height: #{12rpx};
-                    margin-left: #{16rpx};
+                    width: 22rpx;
+                    height: 12rpx;
+                    margin-left: 16rpx;
                 }
             }
         }
 
         .goods-list {
-            padding: 0 #{24rpx};
+            padding: 0 24rpx;
         }
 
         .composition-title {
-            height: #{80rpx};
-            line-height: #{80rpx};
-            font-size: #{24rpx};
+            height: 80rpx;
+            line-height: 80rpx;
+            font-size: 24rpx;
             color: #353535;
-            margin-bottom: #{24rpx};
+            margin-bottom: 24rpx;
         }
     }
 }
 
 .goods {
-    height: #{160rpx};
-    margin-top: #{24rpx};
+    height: 160rpx;
+    margin-top: 24rpx;
     position: relative;
-    font-size: #{24rpx};
+    font-size: 24rpx;
     color: #353535;
-    margin-bottom: #{24rpx};
+    margin-bottom: 24rpx;
 
     .goods-img {
-        height: #{160rpx};
-        width: #{160rpx};
+        height: 160rpx;
+        width: 160rpx;
         float: left;
-        margin-right: #{20rpx};
-        border-radius: #{4rpx};
+        margin-right: 20rpx;
+        border-radius: 4rpx;
     }
 
     .goods-attr {
-        font-size: #{24rpx};
+        font-size: 24rpx;
         color: #999;
         width: 70%;
         position: absolute;
-        top: #{55rpx};
-        left: #{180rpx};
+        top: 55rpx;
+        left: 180rpx;
 
         text {
-            margin-right: #{20rpx};
+            margin-right: 20rpx;
         }
     }
 
     .goods-num {
-        font-size: #{24rpx};
+        font-size: 24rpx;
         color: #999;
         position: absolute;
-        top: #{126rpx};
-        left: #{180rpx};
+        top: 126rpx;
+        left: 180rpx;
     }
 
     .goods-price {
-        font-size: #{24rpx};
+        font-size: 24rpx;
         color: #353535;
         position: absolute;
         bottom: 0;
@@ -955,7 +962,7 @@ export default {
 }
 
 .head-img {
-    height: #{220rpx};
+    height: 220rpx;
     width: 100%;
     position: absolute;
     top: 0;
@@ -964,42 +971,42 @@ export default {
 }
 
 .head-txt {
-    font-size: #{28rpx};
+    font-size: 28rpx;
     color: #fff;
     position: absolute;
-    top: #{45rpx};
-    left: #{48rpx};
-    right: #{48rpx};
-    line-height: #{40rpx};
-    height: #{40rpx};
+    top: 45rpx;
+    left: 48rpx;
+    right: 48rpx;
+    line-height: 40rpx;
+    height: 40rpx;
     z-index: 2;
 }
 
 .status-txt {
-    font-size: #{32rpx};
+    font-size: 32rpx;
 }
 
 .user-info {
     position: relative;
     background-color: #fff;
-    margin: #{140rpx} #{24rpx} 0;
-    border-radius: #{16rpx};
-    padding: #{28rpx} #{24rpx} 0;
+    margin: 140rpx 24rpx 0;
+    border-radius: 16rpx;
+    padding: 28rpx 24rpx 0;
     z-index: 2;
-    font-size: #{26rpx};
+    font-size: 26rpx;
     color: #353535;
 }
 
 .localhost-img {
-    height: #{44rpx};
-    width: #{44rpx};
+    height: 44rpx;
+    width: 44rpx;
     position: absolute;
-    top: #{40rpx};
-    left: #{24rpx};
+    top: 40rpx;
+    left: 24rpx;
 }
 
 .user-text {
-    padding-left: #{68rpx};
+    padding-left: 68rpx;
 
     text {
         max-width: 40%;
@@ -1011,65 +1018,65 @@ export default {
 }
 
 .user-text:last-of-type {
-    margin: #{10rpx} 0 #{28rpx};
+    margin: 10rpx 0 28rpx;
 }
 
 .area {
-    height: #{72rpx};
-    border-top: #{1rpx} solid #e2e2e2;
+    height: 72rpx;
+    border-top: 1rpx solid #e2e2e2;
     position: relative;
 }
 
 .detail-btn {
     // width: 50%;
-    height: #{72rpx};
+    height: 72rpx;
     text-align: center;
-    line-height: #{72rpx};
+    line-height: 72rpx;
     color: #446dfd;
-    font-size: #{24rpx};
+    font-size: 24rpx;
 }
 
 .line {
     position: absolute;
-    top: #{16rpx};
+    top: 16rpx;
     left: 50%;
-    width: #{1rpx};
+    width: 1rpx;
     margin-left: #{-1rpx};
     background-color: #e2e2e2;
-    height: #{40rpx};
+    height: 40rpx;
 }
 
 .line.left-line {
     left: 36%;
-    width: #{2rpx};
+    width: 2rpx;
 }
 
 .line.right-line {
     left: 68%;
-    width: #{2rpx};
+    width: 2rpx;
 }
 
 .logo {
-    height: #{100rpx};
-    width: #{100rpx};
+    height: 100rpx;
+    width: 100rpx;
     float: left;
-    margin-right: #{34rpx};
+    margin-right: 34rpx;
 }
 
 .express {
-    margin: #{24rpx};
+    margin: 24rpx;
     display: block;
     margin-bottom: 0;
-    padding: #{32rpx};
-    padding-left: #{24rpx};
+    padding: 32rpx;
+    padding-left: 24rpx;
     position: relative;
-    font-size: #{32rpx};
+    font-size: 32rpx;
     background-color: #fff;
     color: #353535;
-    border-radius: #{16rpx};
+    border-radius: 16rpx;
 
     .showMore {
-        font-size: #{28rpx};
+        font-size: 28rpx;
     }
 
     .showMore+.to-more {
@@ -1078,103 +1085,103 @@ export default {
 }
 
 .to-more {
-    height: #{24rpx};
-    width: #{12rpx};
+    height: 24rpx;
+    width: 12rpx;
     position: absolute;
-    right: #{24rpx};
+    right: 24rpx;
     top: 50%;
     margin-top: #{-6rpx};
 }
 
 .goods-info {
-    padding: #{24rpx};
+    padding: 24rpx;
     background-color: #fff;
-    margin: #{24rpx};
+    margin: 24rpx;
     margin-bottom: 0;
 }
 
 .goods-info.card-info {
     position: relative;
     z-index: 10;
-    border-top-left-radius: #{16rpx};
-    border-top-right-radius: #{16rpx};
+    border-top-left-radius: 16rpx;
+    border-top-right-radius: 16rpx;
 }
 
 .goods-title {
     color: #353535;
-    font-size: #{24rpx};
+    font-size: 24rpx;
 
     &.form-title {
-        margin-bottom: #{10rpx};
+        margin-bottom: 10rpx;
     }
 }
 
 .price-item {
-    margin-bottom: #{10rpx};
-    font-size: #{24rpx};
+    margin-bottom: 10rpx;
+    font-size: 24rpx;
     color: #353535;
 }
 
 .refund-info {
-    margin-top: #{15rpx};
+    margin-top: 15rpx;
     background-color: #f7f7f7;
-    padding: #{15rpx} #{25rpx};
-    font-size: #{24rpx};
+    padding: 15rpx 25rpx;
+    font-size: 24rpx;
 }
 
 .price-label {
     flex-shrink: 0;
     color: #999;
-    font-size: #{24rpx};
+    font-size: 24rpx;
 }
 
 .total-price {
-    font-size: #{28rpx};
+    font-size: 28rpx;
     color: #446dfd;
     font-weight: bold;
 }
 
 .btn.iphone_x {
-    height: #{146rpx};
-    padding-bottom: #{50rpx};
+    height: 146rpx;
+    padding-bottom: 50rpx;
 }
 
 .btn {
-    height: #{96rpx};
+    height: 96rpx;
     position: fixed;
     bottom: 0;
     width: 100%;
     right: 0;
-    border-top: #{1rpx} solid #e2e2e2;
+    border-top: 1rpx solid #e2e2e2;
     z-index: 10;
-    padding: #{24rpx};
+    padding: 24rpx;
     background-color: #fff;
 }
 
 .bottom-place {
-    height: #{120rpx};
+    height: 120rpx;
 }
 
 .bottom-place.iphone_x {
-    height: #{170rpx};
+    height: 170rpx;
 }
 
 .name {
-    margin-right: #{20rpx};
+    margin-right: 20rpx;
 }
 
 .express-company {
-    margin-top: #{10rpx};
+    margin-top: 10rpx;
 }
 
 .express-number {
     color: #666666;
-    font-size: #{28rpx};
-    margin-top: #{10rpx}
+    font-size: 28rpx;
+    margin-top: 10rpx
 }
 
 .total-label {
-    font-size: #{24rpx};
+    font-size: 24rpx;
     color: #353535;
 }
 
@@ -1182,33 +1189,33 @@ export default {
     .sc {
         margin: 0;
         border-radius: 0;
-        border-top: #{2rpx} solid #e2e2e2;
-        margin-top: #{30rpx};
+        border-top: 2rpx solid #e2e2e2;
+        margin-top: 30rpx;
         padding-right: 0;
     }
 
     .goods-title {
-        margin-bottom: #{24rpx};
+        margin-bottom: 24rpx;
     }
 
     .price-label {
-        margin-right: #{20rpx};
+        margin-right: 20rpx;
     }
 }
 
 .form-img {
-    height: #{120rpx};
-    width: #{120rpx};
-    margin-right: #{10rpx};
-    margin-top: #{10rpx};
+    height: 120rpx;
+    width: 120rpx;
+    margin-right: 10rpx;
+    margin-top: 10rpx;
 }
 
 .goods-name {
-    padding-top: #{5rpx};
+    padding-top: 5rpx;
 }
 
 .address-info {
-    margin-bottom: #{28rpx};
+    margin-bottom: 28rpx;
     word-break: break-all;
 }
 
@@ -1217,7 +1224,7 @@ export default {
     margin: 20rpx 24rpx;
     border-radius: 16rpx;
     background: #fff;
-    padding: #{24rpx} #{20rpx};
+    padding: 24rpx 20rpx;
     margin-bottom: 20rpx;
 
     .city-service {
@@ -1225,33 +1232,33 @@ export default {
         font-size: 28rpx;
 
         .await-man {
-            margin-left: #{12rpx};
-            font-size: #{28rpx};
+            margin-left: 12rpx;
+            font-size: 28rpx;
             color: #666666;
         }
 
         .info-box {
 
             .info-label {
-                margin-bottom: #{10rpx};
+                margin-bottom: 10rpx;
                 color: #999999;
-                font-size: #{28rpx};
+                font-size: 28rpx;
             }
         }
 
         .head {
-            width: #{50rpx};
-            height: #{50rpx};
+            width: 50rpx;
+            height: 50rpx;
             margin-right: 20rpx;
         }
 
         .icon-box {
-            padding: 0 #{30rpx};
-            border-left: #{1rpx} solid #f7f7f7;
+            padding: 0 30rpx;
+            border-left: 1rpx solid #f7f7f7;
 
             .icon {
-                width: #{45rpx};
-                height: #{45rpx};
+                width: 45rpx;
+                height: 45rpx;
             }
         }
     }

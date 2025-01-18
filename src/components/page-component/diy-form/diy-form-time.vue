@@ -240,15 +240,15 @@ export default {
 
         swiper {
             margin-top: 40rpx;
-            height: #{80rpx};
-            width: #{478rpx};
+            height: 80rpx;
+            width: 478rpx;
             background: #DC2325;
             border-radius: 40rpx;
         }
 
         .man-time {
             height: 80rpx;
-            width: #{478rpx};
+            width: 478rpx;
 
             image {
                 width: 64rpx;

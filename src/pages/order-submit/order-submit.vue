@@ -1,379 +1,477 @@
 <template>
     <app-layout>
         <view class="safe-area-inset-bottom">
-          <!-- 地址、商户、配送、商品、优惠、费用信息 -->
-          <view class="page" v-if="previewData">
-            <view v-if="!previewData.hasCity && previewData.show_address !== false && previewData.hasRecipient" class="group">
-              <app-address-bar :address="previewData.address" :has-ziti="previewData.has_ziti" :all-ziti="previewData.allZiti" @address-input="handleAddressInput"></app-address-bar>
-            </view>
-            <template v-for="(mch, mchIndex) in previewData.mch_list">
-              <view v-if="previewData.hasCity && mchIndex === 0" class="group">
-                <app-address-bar :address="mch.city.error ? null : mch.address" :has-city="true" :city="mch.city"></app-address-bar>
-              </view>
-              <view v-if="previewData.hasCity && mchIndex === 1" class="group">
-                <app-address-bar :address="previewData.address" :has-ziti="previewData.has_ziti" :all-ziti="previewData.allZiti" :city="mch.city"></app-address-bar>
-              </view>
-              <view class="weekly-buy-list" v-if="week">
-                <view class="weekly-buy-item main-between cross-center">
-                    <view class="weekly-buy-label">配送周期</view>
-                    <view>{{week.send_week}}</view>
+            <!-- 地址、商户、配送、商品、优惠、费用信息 -->
+            <view class="page" v-if="previewData">
+                <view v-if="!previewData.hasCity && previewData.show_address !== false && previewData.hasRecipient"
+                    class="group">
+                    <app-address-bar :address="previewData.address" :has-ziti="previewData.has_ziti"
+                        :all-ziti="previewData.allZiti" @address-input="handleAddressInput"></app-address-bar>
                 </view>
-                <view class="weekly-buy-item main-between cross-center">
-                    <view class="weekly-buy-label">配送日期</view>
-                    <view class="weekly-buy-time dir-top-nowrap main-center" :class="{'small' : week.week_type > 4}">
-                        <view v-if="week.week_type && week.week_type < 5" class="dir-right-nowrap">
-                            <view>{{week.send_time}}</view>
-                            <image class="clock" src="/static/image/icon/clock.png"></image>
+                <template v-for="(mch, mchIndex) in previewData.mch_list">
+                    <view v-if="previewData.hasCity && mchIndex === 0" class="group">
+                        <app-address-bar :address="mch.city.error ? null : mch.address" :has-city="true"
+                            :city="mch.city"></app-address-bar>
+                    </view>
+                    <view v-if="previewData.hasCity && mchIndex === 1" class="group">
+                        <app-address-bar :address="previewData.address" :has-ziti="previewData.has_ziti"
+                            :all-ziti="previewData.allZiti" :city="mch.city"></app-address-bar>
+                    </view>
+                    <view class="weekly-buy-list" v-if="week">
+                        <view class="weekly-buy-item main-between cross-center">
+                            <view class="weekly-buy-label">配送周期</view>
+                            <view>{{ week.send_week }}</view>
                         </view>
-                        <view @click="showSendTime" class="dir-right-nowrap">
-                            <image v-if="week.week_type && week.week_type > 4" class="arrow" src="./image/arrow.png"></image>
-                            <view>{{week.send_time_tip}}</view>
-                        </view>
-                    </view>
-                </view>
-              </view>
-              <view :key="mchIndex" class="group">
-                <!-- 循环商户列表start -->
-                <view style="padding: 26rpx 32rpx;" v-if="mch.mch.name">
-                  <view class="dir-left-nowrap cross-center" style="padding: 10rpx 0;line-height: 1.2;">
-                    <!-- 商户名start -->
-                    <view class="box-grow-0">
-                      <image src="/static/image/icon/store-black.png" class="title-icon mr-12"></image>
-                    </view>
-                    <view class="box-grow-1 font-bold ellipsis-1">{{mch.mch.name}}</view>
-                    <view v-if="mch.mch.id > 0 &&  mch.delivery && mch.delivery.send_type === 'offline' && mch.store && mch.store.distance != '-m'" class="box-grow-0 dir-left-nowrap cross-center">
-                      <image src="/static/image/icon/location.png" class="mr-12" style="display: block; width: 22rpx;height: 26rpx;"></image>
-                      <view>距您{{mch.store.distance}}</view>
-                    </view>
-                  </view><!-- 商户名end -->
-                  <template v-if="mch.delivery && mch.delivery.send_type === 'offline'">
-                    <!-- 自提门店信息start -->
-                    <view v-if="mch.no_store && mch.no_store === true" :class="[themeTextClass]" :style="{'color': !is_gift ? theme.color : '', 'paddding': '10rpx 0'}">暂无门店，请选择其他配送方式
-                    </view>
-                    <template v-else>
-                      <template v-if="mch.store">
-                        <view v-if="mch.mch.id == 0" class="dir-left-nowrap" style="padding: 10rpx 0;line-height: 1.2;">
-                          <view @click="navigateStore(mchIndex)" class="box-grow-1 dir-left-nowrap cross-center">
-                            <view>
-                              <image src="/static/image/icon/navigation-black.png" class="title-icon mr-12"></image>
+                        <view class="weekly-buy-item main-between cross-center">
+                            <view class="weekly-buy-label">配送日期</view>
+                            <view class="weekly-buy-time dir-top-nowrap main-center"
+                                :class="{ 'small': week.week_type > 4 }">
+                                <view v-if="week.week_type && week.week_type < 5" class="dir-right-nowrap">
+                                    <view>{{ week.send_time }}</view>
+                                    <image class="clock" src="/static/image/icon/clock.png"></image>
+                                </view>
+                                <view @click="showSendTime" class="dir-right-nowrap">
+                                    <image v-if="week.week_type && week.week_type > 4" class="arrow"
+                                        src="./image/arrow.png"></image>
+                                    <view>{{ week.send_time_tip }}</view>
+                                </view>
                             </view>
-                            <view class="font-bold ellipsis-1 mr-12">
-                              {{mch.store.name}}
-                            </view>
-                            <view class="mr-12">
-                              <image src="/static/image/icon/right.png" class="mr-12" style="width: 12rpx; height: 22rpx;"></image>
-                            </view>
-                          </view>
-                          <view v-if="mch.store.distance != '-m' || getLocationFail" class="box-grow-0 dir-left-nowrap cross-center">
-                            <view>
-                              <image src="/static/image/icon/location.png" class="mr-12" style="display: block; width: 22rpx;height: 26rpx;"></image>
-                            </view>
-                            <view v-if="getLocationFail" @click.stop="openLocationSetting" :class="[`${theme}-color`, `${theme}-border`]"  :style="{'color': !is_gift ? theme.color : '', 'border-color': !is_gift ? theme.border : ''}">获取位置
-                            </view>
-                            <view v-else-if="mch.store.distance != '-m'">距您{{mch.store.distance}}</view>
-                          </view>
                         </view>
-                        <view style="padding: 10rpx 0;line-height: 1.2;">
-                          <view class="font-gray ellipsis-2" style="line-height: 30rpx; max-height: 60rpx;">
-                            {{mch.store.address}}
-                          </view>
-                        </view>
-                      </template>
-                      <view v-else class="dir-left-nowrap cross-center" @click="navigateStore(mchIndex)" style="padding: 10rpx 0;">
-                        <view class="box-grow-1 dir-left-nowrap">
-                          <image src="/static/image/icon/navigation-black.png" class="title-icon mr-12"></image>
-                          <view class="mr-12 font-bold">选择门店</view>
-                        </view>
-                        <view class="box-grow-0 dir-left-nowrap cross-center">
-                          <view class="mr-12 font-gray">请选择门店</view>
-                          <image src="/static/image/icon/arrow-right.png" class="mr-12" style="width: 12rpx; height: 22rpx;"></image>
-                        </view>
-                      </view>
-                    </template>
-                  </template><!-- 自提门店信息end -->
-                </view>
-                <view v-if="mch.show_delivery !== false" class="line"></view>
-                <view v-if="mch.show_delivery !== false" style="padding: 18rpx 32rpx;">
-                    <!-- 选择配送方式start -->
-                  <view class="dir-left-nowrap cross-center" style="padding: 18rpx 0;">
-                    <view class="box-grow-0">
-                      <image src="/static/image/icon/delivery.png" class="title-icon mr-12"></image>
                     </view>
-                    <view class="box-grow-1 font-bold">配送方式</view>
-                  </view>
-                  <view class="dir-left-nowrap" style="padding: 18rpx 0;">
-                    <view v-for="(sendType, sendTypeIndex) in mch.delivery.send_type_list" :key="sendTypeIndex" class="send-type"
-                          :style="{'background-color': sendType.value == mch.delivery.send_type && !userTheme ? theme.background : '#f7f7f7'}"
-                          :class="sendType.value == mch.delivery.send_type && userTheme ? `${theme}-background theme-color`: sendType.value == mch.delivery.send_type && !userTheme ? 'theme-color' : 'app-light-gray-back' "
-                          @click="changeSendType(mchIndex,sendType.value)">
-                      {{sendType.name}}
-                    </view>
-                  </view>
-                </view><!-- 选择配送方式end -->
-                <template v-if="mch.delivery && mch.delivery.send_type === 'city' && mch.city">
-                  <!-- 同城配送信息start -->
-                  <view class="line"></view>
-                  <view v-if="mch.city.error" class="dir-left-nowrap cross-center" style="padding: 36rpx 32rpx;">
-                    <view class="box-grow-1">{{mch.city.error}}</view>
-                    <view class="box-grow-0 dir-left-nowrap delivery-coverage-btn" @click="jump(mchIndex)" style="margin: -12rpx 0;">查看配送范围
-                    </view>
-                  </view>
-                  <view v-else style="padding: 36rpx 32rpx;">
-                    <view style="padding: 10rpx 0;">发货地址：{{mch.city.address}}</view>
-                    <view class="dir-left-nowrap cross-center" style="padding: 10rpx 0;">
-                      <view class="box-grow-1">
-                        <view v-if="mch.city.explain">{{mch.city.explain}}</view>
-                      </view>
-                      <view class="box-grow-0 dir-left-nowrap delivery-coverage-btn" @click="jump(mchIndex)">查看配送范围
-                      </view>
-                    </view>
-                  </view>
-                </template><!-- 同城配送信息end -->
-                <view v-if="!mch.pick_up_enable" class="line"></view>
-                <view v-if="!mch.pick_up_enable" style="height: 80rpx;line-height: 80rpx; background: #fff4f3;padding: 0 24rpx;">
-                  <view>以下商品满{{mch.pick_up_price}}元起送</view>
-                </view>
-                <app-submit-goods :theme="theme" v-on:updateList="updateList" :index="mchIndex" :plugin="plugin" :list="mch"></app-submit-goods>
-                <template v-if="(mch.coupon && mch.coupon.enabled) ||
-                                (mch.member_discount > 0 || mch.member_discount < 0) ||
-                                (mch.integral && mch.integral.can_use) ||
-                                mch.temp_vip_discount ||
-                                (mch.insert_rows && mch.insert_rows.length) ||
-                                (mch.full_reduce_discount > 0 || mch.full_reduce_discount < 0)">
-                        <view class="line"></view>
-                        <view style="padding: 20rpx 32rpx;">
-                            <view v-if="mch.member_discount > 0 || mch.member_discount < 0" class="dir-left-nowrap" style="padding: 16rpx 0;">
+                    <view :key="mchIndex" class="group">
+                        <!-- 循环商户列表start -->
+                        <view style="padding: 26rpx 32rpx;" v-if="mch.mch.name">
+                            <view class="dir-left-nowrap cross-center" style="padding: 10rpx 0;line-height: 1.2;">
+                                <!-- 商户名start -->
                                 <view class="box-grow-0">
-                                    <image src="./image/member.png" class="img-tip"></image>
+                                    <image src="/static/image/icon/store-black.png" class="title-icon mr-12"></image>
                                 </view>
-                                <view class="box-grow-1">会员价总优惠</view>
-                                <view class="box-grow-0"  :class="[themeTextClass]" :style="{'color': !is_gift ? theme.color : ''}">
-                                    <template v-if="mch.member_discount>0">-¥{{mch.member_discount}}</template>
-                                    <template v-else-if="mch.member_discount<0">+¥{{0-mch.member_discount}}</template>
-                                    <template v-else>¥0.00</template>
+                                <view class="box-grow-1 font-bold ellipsis-1">{{ mch.mch.name }}</view>
+                                <view
+                                    v-if="mch.mch.id > 0 && mch.delivery && mch.delivery.send_type === 'offline' && mch.store && mch.store.distance != '-m'"
+                                    class="box-grow-0 dir-left-nowrap cross-center">
+                                    <image src="/static/image/icon/location.png" class="mr-12"
+                                        style="display: block; width: 22rpx;height: 26rpx;"></image>
+                                    <view>距您{{ mch.store.distance }}</view>
+                                </view>
+                            </view><!-- 商户名end -->
+                            <template v-if="mch.delivery && mch.delivery.send_type === 'offline'">
+                                <!-- 自提门店信息start -->
+                                <view v-if="mch.no_store && mch.no_store === true" :class="[themeTextClass]"
+                                    :style="{ 'color': !is_gift ? theme.color : '', 'paddding': '10rpx 0' }">
+                                    暂无门店，请选择其他配送方式
+                                </view>
+                                <template v-else>
+                                    <template v-if="mch.store">
+                                        <view v-if="mch.mch.id == 0" class="dir-left-nowrap"
+                                            style="padding: 10rpx 0;line-height: 1.2;">
+                                            <view @click="navigateStore(mchIndex)"
+                                                class="box-grow-1 dir-left-nowrap cross-center">
+                                                <view>
+                                                    <image src="/static/image/icon/navigation-black.png"
+                                                        class="title-icon mr-12"></image>
+                                                </view>
+                                                <view class="font-bold ellipsis-1 mr-12">
+                                                    {{ mch.store.name }}
+                                                </view>
+                                                <view class="mr-12">
+                                                    <image src="/static/image/icon/right.png" class="mr-12"
+                                                        style="width: 12rpx; height: 22rpx;"></image>
+                                                </view>
+                                            </view>
+                                            <view v-if="mch.store.distance != '-m' || getLocationFail"
+                                                class="box-grow-0 dir-left-nowrap cross-center">
+                                                <view>
+                                                    <image src="/static/image/icon/location.png" class="mr-12"
+                                                        style="display: block; width: 22rpx;height: 26rpx;"></image>
+                                                </view>
+                                                <view v-if="getLocationFail" @click.stop="openLocationSetting"
+                                                    :class="[`${theme}-color`, `${theme}-border`]"
+                                                    :style="{ 'color': !is_gift ? theme.color : '', 'border-color': !is_gift ? theme.border : '' }">
+                                                    获取位置
+                                                </view>
+                                                <view v-else-if="mch.store.distance != '-m'">距您{{ mch.store.distance }}
+                                                </view>
+                                            </view>
+                                        </view>
+                                        <view style="padding: 10rpx 0;line-height: 1.2;">
+                                            <view class="font-gray ellipsis-2"
+                                                style="line-height: 30rpx; max-height: 60rpx;">
+                                                {{ mch.store.address }}
+                                            </view>
+                                        </view>
+                                    </template>
+                                    <view v-else class="dir-left-nowrap cross-center" @click="navigateStore(mchIndex)"
+                                        style="padding: 10rpx 0;">
+                                        <view class="box-grow-1 dir-left-nowrap">
+                                            <image src="/static/image/icon/navigation-black.png"
+                                                class="title-icon mr-12"></image>
+                                            <view class="mr-12 font-bold">选择门店</view>
+                                        </view>
+                                        <view class="box-grow-0 dir-left-nowrap cross-center">
+                                            <view class="mr-12 font-gray">请选择门店</view>
+                                            <image src="/static/image/icon/arrow-right.png" class="mr-12"
+                                                style="width: 12rpx; height: 22rpx;"></image>
+                                        </view>
+                                    </view>
+                                </template>
+                            </template><!-- 自提门店信息end -->
+                        </view>
+                        <view v-if="mch.show_delivery !== false" class="line"></view>
+                        <view v-if="mch.show_delivery !== false" style="padding: 18rpx 32rpx;">
+                            <!-- 选择配送方式start -->
+                            <view class="dir-left-nowrap cross-center" style="padding: 18rpx 0;">
+                                <view class="box-grow-0">
+                                    <image src="/static/image/icon/delivery.png" class="title-icon mr-12"></image>
+                                </view>
+                                <view class="box-grow-1 font-bold">配送方式</view>
+                            </view>
+                            <view class="dir-left-nowrap" style="padding: 18rpx 0;">
+                                <view v-for="(sendType, sendTypeIndex) in mch.delivery.send_type_list"
+                                    :key="sendTypeIndex" class="send-type"
+                                    :style="{ 'background-color': sendType.value == mch.delivery.send_type && !userTheme ? theme.background : '#f7f7f7' }"
+                                    :class="sendType.value == mch.delivery.send_type && userTheme ? `${theme}-background theme-color` : sendType.value == mch.delivery.send_type && !userTheme ? 'theme-color' : 'app-light-gray-back'"
+                                    @click="changeSendType(mchIndex, sendType.value)">
+                                    {{ sendType.name }}
                                 </view>
                             </view>
-                            <view v-if="mch.insert_rows && mch.insert_rows.length" :class="[mch.showInsertRows?'show':'',]">
-                              <view class="dir-left-nowrap cross-center" @click="reversalShowInsertRows(mchIndex)" style="padding: 16rpx 0;">
-                                <view class="box-grow-1 dir-left-nowrap cross-center">
+                        </view><!-- 选择配送方式end -->
+                        <template v-if="mch.delivery && mch.delivery.send_type === 'city' && mch.city">
+                            <!-- 同城配送信息start -->
+                            <view class="line"></view>
+                            <view v-if="mch.city.error" class="dir-left-nowrap cross-center"
+                                style="padding: 36rpx 32rpx;">
+                                <view class="box-grow-1">{{ mch.city.error }}</view>
+                                <view class="box-grow-0 dir-left-nowrap delivery-coverage-btn" @click="jump(mchIndex)"
+                                    style="margin: -12rpx 0;">查看配送范围
+                                </view>
+                            </view>
+                            <view v-else style="padding: 36rpx 32rpx;">
+                                <view style="padding: 10rpx 0;">发货地址：{{ mch.city.address }}</view>
+                                <view class="dir-left-nowrap cross-center" style="padding: 10rpx 0;">
+                                    <view class="box-grow-1">
+                                        <view v-if="mch.city.explain">{{ mch.city.explain }}</view>
+                                    </view>
+                                    <view class="box-grow-0 dir-left-nowrap delivery-coverage-btn"
+                                        @click="jump(mchIndex)">查看配送范围
+                                    </view>
+                                </view>
+                            </view>
+                        </template><!-- 同城配送信息end -->
+                        <view v-if="!mch.pick_up_enable" class="line"></view>
+                        <view v-if="!mch.pick_up_enable"
+                            style="height: 80rpx;line-height: 80rpx; background: #fff4f3;padding: 0 24rpx;">
+                            <view>以下商品满{{ mch.pick_up_price }}元起送</view>
+                        </view>
+                        <app-submit-goods :theme="theme" v-on:updateList="updateList" :index="mchIndex" :plugin="plugin"
+                            :list="mch"></app-submit-goods>
+                        <template v-if="(mch.coupon && mch.coupon.enabled) ||
+                            (mch.member_discount > 0 || mch.member_discount < 0) ||
+                            (mch.integral && mch.integral.can_use) ||
+                            mch.temp_vip_discount ||
+                            (mch.insert_rows && mch.insert_rows.length) ||
+                            (mch.full_reduce_discount > 0 || mch.full_reduce_discount < 0)">
+                            <view class="line"></view>
+                            <view style="padding: 20rpx 32rpx;">
+                                <view v-if="mch.member_discount > 0 || mch.member_discount < 0" class="dir-left-nowrap"
+                                    style="padding: 16rpx 0;">
                                     <view class="box-grow-0">
-                                        <image src="./image/activity.png" class="img-tip"></image>
+                                        <image src="./image/member.png" class="img-tip"></image>
                                     </view>
-                                  <view class="mr-12">活动优惠</view>
-                                  <image style="width: 22rpx; height: 12rpx;" class="bottom-icon" src="/static/image/icon/bottom.png"></image>
-                                </view>
-                                <view class="box-grow-0"  :class="[themeTextClass]" :style="{'color': !is_gift ? theme.color : ''}">
-                                  {{mch.insert_total_discount}}
-                                </view>
-                              </view>
-                              <view class="insert-rows">
-                                <view class="font-small more-discount-info">
-                                  <view v-for="(insertRow, insertRowIndex) in mch.insert_rows" :key="insertRowIndex" class="row dir-left-nowrap no-px">
-                                    <view class="box-grow-1" style="color: #999;">{{insertRow.title}}</view>
-                                    <view class="box-grow-0"  :class="[themeTextClass]" :style="{'color': !is_gift ? theme.color : ''}">
-                                      {{insertRow.value}}
+                                    <view class="box-grow-1">会员价总优惠</view>
+                                    <view class="box-grow-0" :class="[themeTextClass]"
+                                        :style="{ 'color': !is_gift ? theme.color : '' }">
+                                        <template v-if="mch.member_discount > 0">-¥{{ mch.member_discount }}</template>
+                                        <template
+                                            v-else-if="mch.member_discount < 0">+¥{{ 0 - mch.member_discount }}</template>
+                                        <template v-else>¥0.00</template>
                                     </view>
-                                  </view>
                                 </view>
-                              </view>
-                            </view>
-                            <view v-if="mch.full_reduce_discount > 0 || mch.full_reduce_discount < 0" class="dir-left-nowrap" style="padding: 16rpx 0;">
-                                <view class="box-grow-0">
-                                    <image src="./image/full_reduce.png" class="img-tip"></image>
-                                </view>
-                                <view class="box-grow-1">满减总优惠</view>
-                                <view class="box-grow-0"  :class="[themeTextClass]" :style="{'color': !is_gift ? theme.color : ''}">
-                                    <template v-if="mch.full_reduce_discount>0">-¥{{mch.full_reduce_discount}}</template>
-                                    <template v-else-if="mch.full_reduce_discount<0">+¥{{0-mch.full_reduce_discount}}</template>
-                                </view>
-                            </view>
-                            <template v-if="mch.coupon && mch.coupon.enabled">
-                                <view @click="showCouponPicker(mchIndex)" style="padding: 16rpx 0;">
-                                    <view class="dir-left-nowrap cross-center">
-										<view class="box-grow-0">
-											<image src="./image/coupon.png" class="img-tip"></image>
-										</view>
-                                        <view class="box-grow-1">优惠券</view>
-                                        <view class="box-grow-0 mr-12" v-if="mch.coupon.use" :class="[themeTextClass]" :style="{'color': !is_gift ? theme.color : ''}">
-                                            -¥{{mch.coupon.coupon_discount}}
+                                <view v-if="mch.insert_rows && mch.insert_rows.length"
+                                    :class="[mch.showInsertRows ? 'show' : '',]">
+                                    <view class="dir-left-nowrap cross-center" @click="reversalShowInsertRows(mchIndex)"
+                                        style="padding: 16rpx 0;">
+                                        <view class="box-grow-1 dir-left-nowrap cross-center">
+                                            <view class="box-grow-0">
+                                                <image src="./image/activity.png" class="img-tip"></image>
+                                            </view>
+                                            <view class="mr-12">活动优惠</view>
+                                            <image style="width: 22rpx; height: 12rpx;" class="bottom-icon"
+                                                src="/static/image/icon/bottom.png"></image>
                                         </view>
-                                        <view class="box-grow-0 mr-12 font-gray" v-else-if="noCouponStatus(mchIndex) || couponLength == 0">
-                                            暂无优惠券可用
+                                        <view class="box-grow-0" :class="[themeTextClass]"
+                                            :style="{ 'color': !is_gift ? theme.color : '' }">
+                                            {{ mch.insert_total_discount }}
                                         </view>
-                                        <view class="box-grow-0 mr-12 show-length" :style="{'background-color':theme.background}" v-else>{{couponLength}}张可用</view>
-                                        <view class="box-grow-0">
-                                            <image src="/static/image/icon/arrow-right.png" style="width: 12rpx; height: 22rpx; margin-bottom: -2rpx;display: block;"></image>
+                                    </view>
+                                    <view class="insert-rows">
+                                        <view class="font-small more-discount-info">
+                                            <view v-for="(insertRow, insertRowIndex) in mch.insert_rows"
+                                                :key="insertRowIndex" class="row dir-left-nowrap no-px">
+                                                <view class="box-grow-1" style="color: #999;">{{ insertRow.title }}</view>
+                                                <view class="box-grow-0" :class="[themeTextClass]"
+                                                    :style="{ 'color': !is_gift ? theme.color : '' }">
+                                                    {{ insertRow.value }}
+                                                </view>
+                                            </view>
                                         </view>
                                     </view>
                                 </view>
-                                <app-bottom-modal :visible.sync="mch.showCouponPicker" title="优惠券">
-                                    <app-coupon-pick :plugin="plugin" :mch-index="mchIndex" @change="loadPreviewData" :no-coupons.sync="mch.noCoupons" :theme="theme" @get="getCouponLength"></app-coupon-pick>
-                                </app-bottom-modal>
-                            </template>
-                            <view v-if="mch.integral && mch.integral.can_use" class="dir-left-nowrap" style="padding: 16rpx 0;">
-								<view class="box-grow-0">
-									<image src="./image/integral.png" class="img-tip"></image>
-								</view>
-                                <view class="box-grow-1 dir-left-nowrap cross-center">
-                                    积分抵扣（使用 {{mch.integral.use_num}}积分）
-                                    <image @click="showIntegralTip" style="width: 36rpx;height: 36rpx; margin: -12rpx 0;" src="/static/image/icon/warning.png"></image>
-                                </view>
-                                <view class="box-grow-0 dir-left-nowrap cross-center">
-                                    <view class="mr-12"  :class="[themeTextClass]" :style="{'color': !is_gift ? theme.color : ''}">
-                                        -¥{{mch.integral.deduction_price}}
+                                <view v-if="mch.full_reduce_discount > 0 || mch.full_reduce_discount < 0"
+                                    class="dir-left-nowrap" style="padding: 16rpx 0;">
+                                    <view class="box-grow-0">
+                                        <image src="./image/full_reduce.png" class="img-tip"></image>
                                     </view>
-                                    <view style="margin: -6rpx 0">
-                                        <app-submit-checkbox :round="true" :theme="theme" :value="mch.integral.use" border-color="#999999" @input="changeIntegral(mchIndex)"></app-submit-checkbox>
+                                    <view class="box-grow-1">满减总优惠</view>
+                                    <view class="box-grow-0" :class="[themeTextClass]"
+                                        :style="{ 'color': !is_gift ? theme.color : '' }">
+                                        <template
+                                            v-if="mch.full_reduce_discount > 0">-¥{{ mch.full_reduce_discount }}</template>
+                                        <template
+                                            v-else-if="mch.full_reduce_discount < 0">+¥{{ 0 - mch.full_reduce_discount }}</template>
                                     </view>
                                 </view>
+                                <template v-if="mch.coupon && mch.coupon.enabled">
+                                    <view @click="showCouponPicker(mchIndex)" style="padding: 16rpx 0;">
+                                        <view class="dir-left-nowrap cross-center">
+                                            <view class="box-grow-0">
+                                                <image src="./image/coupon.png" class="img-tip"></image>
+                                            </view>
+                                            <view class="box-grow-1">优惠券</view>
+                                            <view class="box-grow-0 mr-12" v-if="mch.coupon.use"
+                                                :class="[themeTextClass]"
+                                                :style="{ 'color': !is_gift ? theme.color : '' }">
+                                                -¥{{ mch.coupon.coupon_discount }}
+                                            </view>
+                                            <view class="box-grow-0 mr-12 font-gray"
+                                                v-else-if="noCouponStatus(mchIndex) || couponLength == 0">
+                                                暂无优惠券可用
+                                            </view>
+                                            <view class="box-grow-0 mr-12 show-length"
+                                                :style="{ 'background-color': theme.background }" v-else>
+                                                {{ couponLength }}张可用</view>
+                                            <view class="box-grow-0">
+                                                <image src="/static/image/icon/arrow-right.png"
+                                                    style="width: 12rpx; height: 22rpx; margin-bottom: -2rpx;display: block;">
+                                                </image>
+                                            </view>
+                                        </view>
+                                    </view>
+                                    <app-bottom-modal :visible.sync="mch.showCouponPicker" title="优惠券">
+                                        <app-coupon-pick :plugin="plugin" :mch-index="mchIndex"
+                                            @change="loadPreviewData" :no-coupons.sync="mch.noCoupons" :theme="theme"
+                                            @get="getCouponLength"></app-coupon-pick>
+                                    </app-bottom-modal>
+                                </template>
+                                <view v-if="mch.integral && mch.integral.can_use" class="dir-left-nowrap"
+                                    style="padding: 16rpx 0;">
+                                    <view class="box-grow-0">
+                                        <image src="./image/integral.png" class="img-tip"></image>
+                                    </view>
+                                    <view class="box-grow-1 dir-left-nowrap cross-center">
+                                        积分抵扣（使用 {{ mch.integral.use_num }}积分）
+                                        <image @click="showIntegralTip"
+                                            style="width: 36rpx;height: 36rpx; margin: -12rpx 0;"
+                                            src="/static/image/icon/warning.png"></image>
+                                    </view>
+                                    <view class="box-grow-0 dir-left-nowrap cross-center">
+                                        <view class="mr-12" :class="[themeTextClass]"
+                                            :style="{ 'color': !is_gift ? theme.color : '' }">
+                                            -¥{{ mch.integral.deduction_price }}
+                                        </view>
+                                        <view style="margin: -6rpx 0">
+                                            <app-submit-checkbox :round="true" :theme="theme" :value="mch.integral.use"
+                                                border-color="#999999"
+                                                @input="changeIntegral(mchIndex)"></app-submit-checkbox>
+                                        </view>
+                                    </view>
+                                </view>
+                                <view v-if="mch.temp_vip_discount" style="padding: 16rpx 0;">
+                                    <view :style="{
+                                        backgroundImage: `url(${appImg.order_submit.svip_bg})`,
+                                    }" class="svip dir-left-nowrap cross-center">
+                                        <view class="box-grow-1">
+                                            <view v-if="mch.vip_card_detail">SVIP用户，本单优惠
+                                                <text style="color: #ff4544;">{{ mch.temp_vip_discount }}</text>
+                                                元
+                                            </view>
+                                            <template v-else>
+                                                <view style="margin-bottom: 10rpx;">现在开卡，本单立减
+                                                    <text style="color: #ff4544;">{{ mch.temp_vip_discount }}
+                                                    </text>
+                                                    元
+                                                </view>
+                                                <view @click="navigateVipCardPrivilege"
+                                                    class="dir-left-nowrap cross-center">
+                                                    <view style="margin-right: 10rpx; font-size: 22rpx;">查看权益</view>
+                                                    <image src="/static/image/icon/order-submit/arrow-right-b.png"
+                                                        style="width: 12rpx;height: 22rpx; display: block;"></image>
+                                                </view>
+                                            </template>
+                                        </view>
+                                        <view class="box-grow-0 dir-left-nowrap cross-center"
+                                            style="padding: 12rpx 22rpx 12rpx 0;" @click="navigateSvip(mchIndex)">
+                                            <view class="vip-card-name" style="margin-right: 10rpx; line-height: 1.05;">
+                                                <template
+                                                    v-if="mch.vip_card_detail">{{ mch.vip_card_detail.name }}</template>
+                                                <template v-else>请选择</template>
+                                            </view>
+                                            <image src="/static/image/icon/order-submit/arrow-right-a.png"
+                                                style="width: 12rpx;height: 22rpx; display: block;"></image>
+                                        </view>
+                                    </view>
+                                </view>
                             </view>
-                            <view v-if="mch.temp_vip_discount" style="padding: 16rpx 0;">
-                                <view :style="{
-                            backgroundImage: `url(${appImg.order_submit.svip_bg})`,
-                            }" class="svip dir-left-nowrap cross-center">
-                        <view class="box-grow-1">
-                          <view v-if="mch.vip_card_detail">SVIP用户，本单优惠
-                            <text style="color: #ff4544;">{{mch.temp_vip_discount}}</text>
-                            元
-                          </view>
-                          <template v-else>
-                            <view style="margin-bottom: 10rpx;">现在开卡，本单立减
-                              <text style="color: #ff4544;">{{mch.temp_vip_discount}}
-                              </text>
-                              元
+                        </template>
+                        <template v-if="mch.show_express_price !== false">
+                            <!-- 运费信息start -->
+                            <view class="line"></view>
+                            <view class="dir-left-nowrap cross-center"
+                                :class="plugin == 'weekly_buy' ? 'weekly-express' : ''"
+                                style="height: 84rpx; padding: 0 32rpx;">
+                                <view class="box-grow-1">运费</view>
+                                <view class="box-grow-0" :class="[themeTextClass]"
+                                    :style="{ 'color': !is_gift ? theme.color : '', 'text-align': 'right' }">
+                                    <template v-if="mch.express_price_origin && mch.express_price_desc">
+                                        <view :style="{ 'color': theme.color }">￥{{ mch.express_price_origin }}</view>
+                                        <view class="express-price-desc" :style="{ 'color': theme.color }">
+                                            {{ mch.express_price_desc }}
+                                        </view>
+                                    </template>
+                                    <template
+                                        v-else-if="plugin == 'weekly_buy' && mch.goods_list && mch.goods_list.length > 0 && mch.goods_list[0].plugin">￥{{ mch.single_express_price }}<text
+                                            v-if="mch.freight_type == 0 && mch.single_express_price > 0"><text
+                                                class="total-text">x</text>{{ mch.goods_list[0].plugin.week_number }}期</text></template>
+                                    <template v-else>￥{{ mch.express_price }}</template>
+                                </view>
                             </view>
-                            <view @click="navigateVipCardPrivilege" class="dir-left-nowrap cross-center">
-                              <view style="margin-right: 10rpx; font-size: 22rpx;">查看权益</view>
-                              <image src="/static/image/icon/order-submit/arrow-right-b.png" style="width: 12rpx;height: 22rpx; display: block;"></image>
+                        </template><!-- 运费信息end -->
+                        <template v-if="
+                            !(mch.order_form && mch.order_form.status == '1')
+                            && mch.show_remark !== false
+                            && mch.has_goods_form !== true">
+                            <view class="line"></view>
+                            <view class="row" style="padding-top: 0;padding-bottom: 0;">
+                                <app-input @input="inputRemark(mchIndex)" v-model="mch.remark" placeholder="买家留言"
+                                    padding-left="0" height="100"></app-input>
                             </view>
-                          </template>
+                        </template>
+                        <view class="line"></view>
+                        <view class="dir-right-nowrap cross-center" style="height: 84rpx; padding: 0 32rpx;">
+                            <view class="box-grow-0 dir-left-nowrap">
+                                <view>小计：</view>
+                                <view :class="[themeTextClass]" :style="{ 'color': !is_gift ? theme.color : '' }">
+                                    ¥{{ mch.total_price }}</view>
+                            </view>
+                            <view class="box-grow-0 font-gray mr-12">共{{ mch.goods_count }}件</view>
                         </view>
-                        <view class="box-grow-0 dir-left-nowrap cross-center" style="padding: 12rpx 22rpx 12rpx 0;" @click="navigateSvip(mchIndex)">
-                          <view class="vip-card-name" style="margin-right: 10rpx; line-height: 1.05;">
-                            <template v-if="mch.vip_card_detail">{{mch.vip_card_detail.name}}</template>
-                            <template v-else>请选择</template>
-                          </view>
-                          <image src="/static/image/icon/order-submit/arrow-right-a.png" style="width: 12rpx;height: 22rpx; display: block;"></image>
-                        </view>
-                      </view>
-                    </view>
-                  </view>
+                    </view><!-- 循环商户列表end -->
                 </template>
-                <template v-if="mch.show_express_price !== false">
-                  <!-- 运费信息start -->
-                   <view class="line"></view>
-                  <view class="dir-left-nowrap cross-center" :class="plugin == 'weekly_buy' ? 'weekly-express': ''" style="height: 84rpx; padding: 0 32rpx;">
-                    <view class="box-grow-1">运费</view>
-                    <view class="box-grow-0"  :class="[themeTextClass]" :style="{'color': !is_gift ? theme.color : '','text-align':'right'}">
-                      <template v-if="mch.express_price_origin && mch.express_price_desc">
-                        <view :style="{'color': theme.color}">￥{{mch.express_price_origin}}</view>
-                        <view class="express-price-desc" :style="{'color': theme.color}">{{mch.express_price_desc}}
+                <view v-for="(mch, mchIndex) in previewData.mch_list" :key="mchIndex">
+                    <view v-if="mch.order_form && mch.order_form.status == '1'" class="group">
+                        <view style="padding: 0 12rpx">
+                            <app-diy-form :title="mch.order_form.name" :list="mch.order_form.value"
+                                @input="handleOrderFormInput" @validate="handleOrderFormValidate" :sign="mchIndex"
+                                label-position="top" :show-scroll-btn="mch.order_form.show_scroll"></app-diy-form>
                         </view>
-                      </template>
-                      <template v-else-if="plugin == 'weekly_buy' && mch.goods_list && mch.goods_list.length > 0 && mch.goods_list[0].plugin">￥{{mch.single_express_price}}<text v-if="mch.freight_type == 0 && mch.single_express_price > 0"><text class="total-text">x</text>{{mch.goods_list[0].plugin.week_number}}期</text></template>
-                      <template v-else>￥{{mch.express_price}}</template>
                     </view>
-                  </view>
-                </template><!-- 运费信息end -->
-                <template v-if="
-                    !(mch.order_form && mch.order_form.status == '1')
-                    && mch.show_remark !== false
-                    && mch.has_goods_form !== true">
-                  <view class="line"></view>
-                  <view class="row" style="padding-top: 0;padding-bottom: 0;">
-                    <app-input @input="inputRemark(mchIndex)" v-model="mch.remark" placeholder="买家留言" padding-left="0" height="100"></app-input>
-                  </view>
-                </template>
-                <view class="line"></view>
-                <view class="dir-right-nowrap cross-center" style="height: 84rpx; padding: 0 32rpx;">
-                  <view class="box-grow-0 dir-left-nowrap">
-                    <view>小计：</view>
-                    <view :class="[themeTextClass]" :style="{'color': !is_gift ? theme.color : ''}">¥{{mch.total_price}}</view>
-                  </view>
-                  <view class="box-grow-0 font-gray mr-12">共{{mch.goods_count}}件</view>
-                </view>
-              </view><!-- 循环商户列表end -->
-            </template>
-            <view v-for="(mch, mchIndex) in previewData.mch_list" :key="mchIndex">
-              <view v-if="mch.order_form && mch.order_form.status == '1'" class="group">
-                <view style="padding: 0 12rpx">
-                  <app-diy-form :title="mch.order_form.name" :list="mch.order_form.value" @input="handleOrderFormInput" @validate="handleOrderFormValidate" :sign="mchIndex" label-position="top" :show-scroll-btn="mch.order_form.show_scroll"></app-diy-form>
-                </view>
-              </view>
-              <template v-if="mch.has_goods_form">
-                <view v-for="(goodsItem, goodsIndex) in mch.goods_list" :key="goodsIndex" v-if="goodsItem.form && !goodsItem.form.same_form" class="group goods-form">
-                  <view style="padding: 36rpx 32rpx;" class="font-bold">{{goodsItem.form.name}}</view>
-                  <view class="line"></view>
-                  <view class="row goods-list" v-if="mch.diff_goods_form_count !== 1 || previewData.mch_list.length > 1">
-                    <view v-for="(subGoodsItem, subGoodsIndex) in mch.goods_list" :key="subGoodsIndex" v-if="subGoodsItem.form && subGoodsItem.form.id == goodsItem.form.id" class="dir-left-nowrap goods-item">
-                      <view class="box-grow-0">
-                        <image class="goods-image" :src="subGoodsItem.goods_attr.pic_url ? subGoodsItem.goods_attr.pic_url : subGoodsItem.cover_pic"></image>
-                      </view>
-                      <view class="box-grow-1">
-                        <view class="goods-name ellipsis-2">
-                          {{subGoodsItem.name}}
-                        </view>
-                        <view class="dir-left-wrap">
-                          <view v-for="(attrItem,attrIndex) in subGoodsItem.attr_list" :key="attrIndex" class="mr-12 font-gray font-small">
-                            {{attrItem.attr_group_name}}:{{attrItem.attr_name}}
-                          </view>
-                        </view>
-                        <view class="dir-left-nowrap">
-                          <view class="box-grow-1 font-gray font-small">×{{subGoodsItem.num}}</view>
-                          <view class="box-grow-0">
-                            <view class="font-small" style="text-align: right" :style="{'color': theme.color}">
-                              <text v-for="(customCurrency,customCurrencyIndex) in subGoodsItem.custom_currency" :key="customCurrencyIndex">
-                                {{customCurrency}}+
-                              </text>
-                              ￥{{subGoodsItem.total_original_price}}
+                    <template v-if="mch.has_goods_form">
+                        <view v-for="(goodsItem, goodsIndex) in mch.goods_list" :key="goodsIndex"
+                            v-if="goodsItem.form && !goodsItem.form.same_form" class="group goods-form">
+                            <view style="padding: 36rpx 32rpx;" class="font-bold">{{ goodsItem.form.name }}</view>
+                            <view class="line"></view>
+                            <view class="row goods-list"
+                                v-if="mch.diff_goods_form_count !== 1 || previewData.mch_list.length > 1">
+                                <view v-for="(subGoodsItem, subGoodsIndex) in mch.goods_list" :key="subGoodsIndex"
+                                    v-if="subGoodsItem.form && subGoodsItem.form.id == goodsItem.form.id"
+                                    class="dir-left-nowrap goods-item">
+                                    <view class="box-grow-0">
+                                        <image class="goods-image"
+                                            :src="subGoodsItem.goods_attr.pic_url ? subGoodsItem.goods_attr.pic_url : subGoodsItem.cover_pic">
+                                        </image>
+                                    </view>
+                                    <view class="box-grow-1">
+                                        <view class="goods-name ellipsis-2">
+                                            {{ subGoodsItem.name }}
+                                        </view>
+                                        <view class="dir-left-wrap">
+                                            <view v-for="(attrItem, attrIndex) in subGoodsItem.attr_list"
+                                                :key="attrIndex" class="mr-12 font-gray font-small">
+                                                {{ attrItem.attr_group_name }}:{{ attrItem.attr_name }}
+                                            </view>
+                                        </view>
+                                        <view class="dir-left-nowrap">
+                                            <view class="box-grow-1 font-gray font-small">×{{ subGoodsItem.num }}</view>
+                                            <view class="box-grow-0">
+                                                <view class="font-small" style="text-align: right"
+                                                    :style="{ 'color': theme.color }">
+                                                    <text
+                                                        v-for="(customCurrency, customCurrencyIndex) in subGoodsItem.custom_currency"
+                                                        :key="customCurrencyIndex">
+                                                        {{ customCurrency }}+
+                                                    </text>
+                                                    ￥{{ subGoodsItem.total_original_price }}
+                                                </view>
+                                                <view v-for="(discount, discountIndex) in subGoodsItem.discounts"
+                                                    :key="discountIndex" style="text-align: right"
+                                                    :style="{ 'color': theme.color }">
+                                                    {{ discount.name }}: {{ discount.value }}
+                                                </view>
+                                            </view>
+                                        </view>
+                                    </view>
+                                </view>
                             </view>
-                            <view v-for="(discount,discountIndex) in subGoodsItem.discounts" :key="discountIndex" style="text-align: right" :style="{'color': theme.color}">
-                              {{discount.name}}: {{discount.value}}
+                            <view style="padding: 0 12rpx">
+                                <app-diy-form :showRequiredIcon="true" :list="goodsItem.form.value"
+                                    @input="handleGoodsFormInput" @validate="handleGoodsFormValidate"
+                                    label-position="top" :label-fs28="true"
+                                    :sign="`${mchIndex},${goodsIndex},${goodsItem.form.id}`"></app-diy-form>
                             </view>
-                          </view>
                         </view>
-                      </view>
-                    </view>
-                  </view>
-                  <view style="padding: 0 12rpx">
-                    <app-diy-form :showRequiredIcon="true" :list="goodsItem.form.value" @input="handleGoodsFormInput" @validate="handleGoodsFormValidate" label-position="top" :label-fs28="true" :sign="`${mchIndex},${goodsIndex},${goodsItem.form.id}`"></app-diy-form>
-                  </view>
+                    </template>
                 </view>
-              </template>
             </view>
-          </view>
-		  <view class="full-tip" v-if="previewData.next_full_reduce"></view>
+            <view class="full-tip" v-if="previewData.next_full_reduce"></view>
         </view>
         <!-- 结算底栏 -->
         <view class="submit-bar u-bottom-fixed dir-top-nowrap safe-area-inset-bottom" v-if="previewData">
-			<view class="full-tip full-tip-show" v-if="previewData.next_full_reduce">
-				还差<span class="full-tip-text">{{previewData.next_full_reduce.diff}}</span>元<span class="full-tip-text">{{previewData.next_full_reduce.text}}</span>
-			</view>
+            <view class="full-tip full-tip-show" v-if="previewData.next_full_reduce">
+                还差<span class="full-tip-text">{{ previewData.next_full_reduce.diff }}</span>元<span
+                    class="full-tip-text">{{ previewData.next_full_reduce.text }}</span>
+            </view>
             <view class="bd-bottom dir-left-nowrap">
                 <view class="box-grow-1 cross-center u-submit-bar-height">
                     <view class="price-info">
-                        <view :class="[themeTextClass]" :style="{'color': !is_gift ? theme.color : '','font-size': '26rpx'}">
-                            {{totalTitle}}:
+                        <view :class="[themeTextClass]"
+                            :style="{ 'color': !is_gift ? theme.color : '', 'font-size': '26rpx' }">
+                            {{ totalTitle }}:
                             <text v-for="(custom_currency, ccIndex) in previewData.custom_currency_all" :key="ccIndex">
-                                {{custom_currency}}+
+                                {{ custom_currency }}+
                             </text>
                             <template v-if="previewData.vip_card_discount_total_price">
-                                ￥<text style="font-size: 52rpx;font-family: Alibaba;">{{previewData.vip_card_discount_total_price}}</text>
+                                ￥<text
+                                    style="font-size: 52rpx;font-family: Alibaba;">{{ previewData.vip_card_discount_total_price }}</text>
                             </template>
-                            <template v-else>￥<text style="font-size: 52rpx;font-family: Alibaba;">{{previewData.total_price}}</text></template>
+                            <template v-else>￥<text
+                                    style="font-size: 52rpx;font-family: Alibaba;">{{ previewData.total_price }}</text></template>
                         </view>
-                        <view v-if="previewData.vip_card_price > 0"  :class="[themeTextClass]" :style="{'color': !is_gift ? theme.color : '','font-size': '20rpx'}">包含SVIP费用:
-                            ¥{{previewData.vip_card_price}}
+                        <view v-if="previewData.vip_card_price > 0" :class="[themeTextClass]"
+                            :style="{ 'color': !is_gift ? theme.color : '', 'font-size': '20rpx' }">包含SVIP费用:
+                            ¥{{ previewData.vip_card_price }}
                         </view>
                     </view>
                 </view>
                 <template v-if="previewData.address_enable && previewData.price_enable">
-                    <view @click="subscribe" class="submit-btn u-submit-bar-height box-grow-0 main-center cross-center" :class="[ submitLock? ' lock' : '', themeBgClass]" :style="{'background-color': !is_gift ? theme.background : ''}">
+                    <view @click="subscribe" class="submit-btn u-submit-bar-height box-grow-0 main-center cross-center"
+                        :class="[submitLock ? ' lock' : '', themeBgClass]"
+                        :style="{ 'background-color': !is_gift ? theme.background : '' }">
                         <view style="background-color: transparent;color:#ffffff; text-align: center;">提交订单</view>
                     </view>
                 </template>
                 <template v-else>
-                    <view class="submit-btn u-submit-bar-height box-grow-0 main-center cross-center disabled" :class="[themeTextClass]" :style="{'color': !is_gift ? theme.color : ''}">
+                    <view class="submit-btn u-submit-bar-height box-grow-0 main-center cross-center disabled"
+                        :class="[themeTextClass]" :style="{ 'color': !is_gift ? theme.color : '' }">
                         <view style="background-color: transparent;color: #ffffff; text-align: center;">提交订单</view>
                     </view>
                 </template>
@@ -382,18 +480,22 @@
         <view v-if="showWeeklyBuySend" class="weekly-dialog main-center cross-center">
             <view class="weekly-dialog-content dir-top-nowrap main-center">
                 <view class="weekly-dialog-title">配送日期</view>
-                <view class="weekly-dialog-text" v-if="week.week_type == 5 && week.week_val">{{week.week_val.week_val}}</view>
-                <view class="weekly-dialog-item dir-left-wrap" v-if="week.week_type == 6">
-                    <view v-for="item in dateList" :key="item.day" :class="item.active ? 'active' : ''" :style="{'background-color': item.active ? getTheme.background : ''}">{{item.day}}</view>
+                <view class="weekly-dialog-text" v-if="week.week_type == 5 && week.week_val">{{ week.week_val.week_val }}
                 </view>
-                <view class="weekly-dialog-btn" @click="showWeeklyBuySend = false" :style="{'background-color': getTheme.background}">我知道了</view>
+                <view class="weekly-dialog-item dir-left-wrap" v-if="week.week_type == 6">
+                    <view v-for="item in dateList" :key="item.day" :class="item.active ? 'active' : ''"
+                        :style="{ 'background-color': item.active ? getTheme.background : '' }">{{ item.day }}</view>
+                </view>
+                <view class="weekly-dialog-btn" @click="showWeeklyBuySend = false"
+                    :style="{ 'background-color': getTheme.background }">我知道了</view>
             </view>
         </view>
-        <app-close v-if="showClose && mchList.length > 0" :toBack="true" :mch_list="mchList" @update="getMall"></app-close>
+        <app-close v-if="showClose && mchList.length > 0" :toBack="true" :mch_list="mchList"
+            @update="getMall"></app-close>
     </app-layout>
 </template>
 <script>
-import {mapGetters, mapState} from 'vuex';
+import { mapGetters, mapState } from 'vuex';
 import AppDiyForm from "../../components/page-component/app-diy-form/app-diy-form.vue";
 import appSubmitGoods from './app-submit-goods.vue';
 import AppCouponPick from "./app-coupon-pick";
@@ -467,11 +569,12 @@ export default {
             }
         },
     },
-    onLoad(options) { this.$commonLoad.onload(options);
+    onLoad(options) {
+        this.$commonLoad.onload(options);
         let mchList = JSON.parse(options.mch_list);
         let list = [];
-        for(let item of mchList) {
-            if(item.mch_id > 0) {
+        for (let item of mchList) {
+            if (item.mch_id > 0) {
                 list.push(item.mch_id)
             }
         }
@@ -514,7 +617,7 @@ export default {
     },
     onShow() {
         this.showClose = false;
-        setTimeout(()=>{
+        setTimeout(() => {
             this.showClose = true;
             // #ifdef H5
             document.getElementsByClassName('uni-page-head__title')[0].innerHTML = '确认订单';
@@ -544,41 +647,41 @@ export default {
             this.couponLength = e;
         },
         showSendTime() {
-            for(let i = 1;i < 32;i++) {
+            for (let i = 1; i < 32; i++) {
                 let para = {
                     day: i,
                     active: false
                 }
-                for(let item of this.week.type_list) {
-                    if(item == i) {
+                for (let item of this.week.type_list) {
+                    if (item == i) {
                         para.active = true;
                     }
                 }
                 this.dateList.push(para);
             }
-            setTimeout(()=>{
+            setTimeout(() => {
                 this.showWeeklyBuySend = true;
             })
         },
         getMall(e) {
             console.log(e)
-            if(e != undefined) {
-              this.is_open = e && e.is_open == 1 ? true : false;
-              if(this.is_open) {
+            if (e != undefined) {
+                this.is_open = e && e.is_open == 1 ? true : false;
+                if (this.is_open) {
 
-                  if (this.submitLock) return;
-                  // #ifdef MP-BAIDU
-                  setTimeout(() => {
-                      this.loadPreviewData();
-                  }, 50);
-                  // #endif
-                  // #ifndef MP-BAIDU
-                  this.loadPreviewData();
-                  // #endif
-              }
+                    if (this.submitLock) return;
+                    // #ifdef MP-BAIDU
+                    setTimeout(() => {
+                        this.loadPreviewData();
+                    }, 50);
+                    // #endif
+                    // #ifndef MP-BAIDU
+                    this.loadPreviewData();
+                    // #endif
+                }
             }
         },
-        
+
         noCouponStatus(mchIndex) {
             const mchNoCouponStatusList = this.$store.getters['orderSubmit/getMchNoCouponStatusList'];
             if (mchNoCouponStatusList[mchIndex])
@@ -606,7 +709,7 @@ export default {
                 this.totalTitle = options.total_title;
             }
         },
-        handleOrderFormInput({data, sign}) {
+        handleOrderFormInput({ data, sign }) {
             const result = [];
             for (let i in data) {
                 result[i] = {
@@ -620,7 +723,7 @@ export default {
             formData.list[sign].order_form = result;
             this.$store.commit('orderSubmit/mutSetFormData', formData);
         },
-        handleOrderFormValidate({result, sign}) {
+        handleOrderFormValidate({ result, sign }) {
             const formData = this.$store.state.orderSubmit.formData;
             formData.list[sign].order_form_validate_result = result;
             this.$store.commit('orderSubmit/mutSetFormData', formData);
@@ -665,7 +768,7 @@ export default {
             this.$store.commit('orderSubmit/mutSetFormData', {
                 list: list,
                 address_id: 0,
-				send_type: options.send_type || ''
+                send_type: options.send_type || ''
             });
         },
         bookStorage(type, store_id = '') {
@@ -704,13 +807,13 @@ export default {
                         response.data.mch_list[i].noCoupons = false;
                         response.data.mch_list[i].showInsertRows = false;
                     }
-      					if (typeof response.data.address !== 'object') {
-      						let addressBuff = new Buffer(response.data.address, 'base64')
-      						let address = addressBuff.toString('utf8');
-      						response.data.address = JSON.parse(address);
-      					}
+                    if (typeof response.data.address !== 'object') {
+                        let addressBuff = new Buffer(response.data.address, 'base64')
+                        let address = addressBuff.toString('utf8');
+                        response.data.address = JSON.parse(address);
+                    }
                     this.previewData = response.data;
-                    if(response.data.mch_list.length > 0 && response.data.mch_list[0].goods_list.length > 0 && response.data.mch_list[0].goods_list[0].sign == 'weekly_buy') {
+                    if (response.data.mch_list.length > 0 && response.data.mch_list[0].goods_list.length > 0 && response.data.mch_list[0].goods_list[0].sign == 'weekly_buy') {
                         this.week = response.data.mch_list[0].goods_list[0].plugin;
                     }
                     this.setDiyFormScrollStatus();
@@ -970,7 +1073,7 @@ export default {
                         }, 1000);
                     } else {
                         uni.hideLoading();
-                        this.pay(response.data,token);
+                        this.pay(response.data, token);
                     }
                 } else {
                     this.submitLock = false;
@@ -1127,7 +1230,7 @@ export default {
                 this.submit();
             });
         },
-        handleGoodsFormInput({data, sign}) {
+        handleGoodsFormInput({ data, sign }) {
             const signArr = sign.split(',');
             const mchIndex = parseInt(signArr[0]);
             const goodsIndex = parseInt(signArr[1]);
@@ -1145,7 +1248,7 @@ export default {
             formData.list[mchIndex].goods_list[goodsIndex].form_data = result;
             this.$store.commit('orderSubmit/mutSetFormData', formData);
         },
-        handleGoodsFormValidate({result, sign}) {
+        handleGoodsFormValidate({ result, sign }) {
             if (!sign) return;
             const signArr = sign.split(',');
             const mchIndex = parseInt(signArr[0]);
@@ -1200,18 +1303,20 @@ export default {
 }
 </script>
 <style scoped lang="scss">
-$submitBarHeight: #{110rpx};
+$submitBarHeight: 110rpx;
 $borderColor: $uni-weak-color-one;
-$xWidth: #{24rpx};
-$yWidth: #{24rpx};
+$xWidth: 24rpx;
+$yWidth: 24rpx;
+
 .weekly-dialog {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0,0,0,.3);
+    background-color: rgba(0, 0, 0, .3);
     z-index: 1024;
+
     .weekly-dialog-content {
         width: 560rpx;
         border-radius: 16rpx;
@@ -1219,14 +1324,17 @@ $yWidth: #{24rpx};
         background-color: #fff;
         font-size: 28rpx;
         font-weight: 600;
+
         .weekly-dialog-title {
             font-size: 36rpx;
             color: #333;
             margin: 40rpx 0;
             text-align: center;
         }
+
         .weekly-dialog-item {
             padding: 0 22rpx;
+
             view {
                 width: 52rpx;
                 height: 52rpx;
@@ -1237,17 +1345,20 @@ $yWidth: #{24rpx};
                 color: #333333;
                 background-color: #fff;
                 margin: 12.5rpx 17rpx;
+
                 &.active {
                     color: #fff;
                 }
             }
         }
+
         .weekly-dialog-text {
             font-size: 30rpx;
             font-weight: 400;
             margin-bottom: 12.5rpx;
             text-align: center;
         }
+
         .weekly-dialog-btn {
             width: 400rpx;
             height: 80rpx;
@@ -1259,6 +1370,7 @@ $yWidth: #{24rpx};
         }
     }
 }
+
 .weekly-express {
     .total-text {
         font-size: 20rpx;
@@ -1268,13 +1380,13 @@ $yWidth: #{24rpx};
 
 .page {
     padding-bottom: $submitBarHeight;
-    font-size: #{28rpx};
+    font-size: 28rpx;
     line-height: 1;
     color: #353535;
 }
 
 .u-submit-bar-height {
-  height: 82upx;
+    height: 82upx;
 }
 
 .weekly-buy-list {
@@ -1284,53 +1396,62 @@ $yWidth: #{24rpx};
     font-size: 26rpx;
     color: #333333;
     padding: 0 24rpx;
+
     .weekly-buy-item {
         min-height: 88rpx;
+
         .weekly-buy-label {
             font-size: 28rpx;
             font-weight: 600;
         }
+
         .weekly-buy-time {
             text-align: right;
-            
+
             color: #FF812D;
             font-size: 24rpx;
+
             &.small {
                 height: 88rpx;
+
                 >view:first-of-type {
                     margin-bottom: 0;
                 }
             }
+
             >view:first-of-type {
                 margin-bottom: 12rpx;
             }
+
             .clock {
                 width: 22rpx;
                 height: 22rpx;
                 margin-right: 11rpx;
             }
+
             .arrow {
                 width: 19rpx;
                 height: 28rpx;
                 margin-left: 16rpx;
             }
         }
+
         &:first-of-type {
-            border-bottom: 2rpx solid rgba(0,0,0,.1);
+            border-bottom: 2rpx solid rgba(0, 0, 0, .1);
         }
     }
 }
 
 .group {
-    margin: #{20rpx} #{26rpx};
+    margin: 20rpx 26rpx;
     background: #fff;
-    border-radius: #{16rpx};
+    border-radius: 16rpx;
     overflow: hidden;
-    box-shadow: 0 0 #{5rpx} rgba(0, 0, 0, 0.025);
+    box-shadow: 0 0 5rpx rgba(0, 0, 0, 0.025);
 }
 
 .row {
-    padding: #{12rpx} #{32rpx};
+    padding: 12rpx 32rpx;
 }
 
 .row.no-px {
@@ -1342,7 +1463,7 @@ $yWidth: #{24rpx};
     height: 0;
     width: 100%;
     background: #e2e2e2;
-    border-bottom: #{1rpx} solid #e2e2e2;
+    border-bottom: 1rpx solid #e2e2e2;
 }
 
 .font-bold {
@@ -1350,7 +1471,7 @@ $yWidth: #{24rpx};
 }
 
 .font-small {
-    font-size: #{24rpx};
+    font-size: 24rpx;
 }
 
 .font-gray {
@@ -1358,13 +1479,13 @@ $yWidth: #{24rpx};
 }
 
 .title-icon {
-    width: #{28rpx};
-    height: #{25rpx};
+    width: 28rpx;
+    height: 25rpx;
     display: block;
 }
 
 .mr-12 {
-    margin-right: #{12rpx};
+    margin-right: 12rpx;
 }
 
 .ellipsis-1 {
@@ -1385,13 +1506,13 @@ $yWidth: #{24rpx};
 .send-type {
     display: inline-block;
     padding: 0 0;
-    height: #{56rpx};
-    line-height: #{56rpx};
-    width: #{190rpx};
+    height: 56rpx;
+    line-height: 56rpx;
+    width: 190rpx;
     text-align: center;
-    border-radius: #{100rpx};
-    margin: 0 #{32rpx} 0 0;
-    font-size: #{28rpx};
+    border-radius: 100rpx;
+    margin: 0 32rpx 0 0;
+    font-size: 28rpx;
 }
 
 .send-type:last-child {
@@ -1400,21 +1521,21 @@ $yWidth: #{24rpx};
 
 .delivery-coverage-btn {
     display: inline-block;
-    padding: 0 #{20rpx};
-    height: #{56rpx};
-    line-height: #{54rpx};
+    padding: 0 20rpx;
+    height: 56rpx;
+    line-height: 54rpx;
     text-align: center;
-    border-radius: #{100rpx};
-    font-size: #{24rpx};
-    border: #{1rpx} solid #e5e5e5;
+    border-radius: 100rpx;
+    font-size: 24rpx;
+    border: 1rpx solid #e5e5e5;
     color: #666;
 }
 
 .more-discount-info {
     background: #f7f7f7;
-    padding: #{6rpx} #{14rpx};
+    padding: 6rpx 14rpx;
     position: relative;
-    border-radius: #{8rpx};
+    border-radius: 8rpx;
 }
 
 .more-discount-info:before {
@@ -1423,9 +1544,9 @@ $yWidth: #{24rpx};
     width: 0;
     height: 0;
     position: absolute;
-    right: #{30rpx};
-    top: -#{39rpx};
-    border: #{20rpx} solid transparent;
+    right: 30rpx;
+    top: -39rpx;
+    border: 20rpx solid transparent;
     border-bottom-color: #f7f7f7;
 }
 
@@ -1437,13 +1558,13 @@ $yWidth: #{24rpx};
     visibility: hidden;
 
     view {
-        font-size: #{24rpx};
+        font-size: 24rpx;
     }
 }
 
 .show .insert-rows {
     height: auto;
-    padding: #{24rpx} 0;
+    padding: 24rpx 0;
     visibility: visible;
 }
 
@@ -1458,42 +1579,42 @@ $yWidth: #{24rpx};
         color: #e4cdbb;
     }
 
-    height: #{120rpx};
+    height: 120rpx;
     background-size: 100% 100%;
     background-color: #3c352e;
-    padding-left: #{110rpx};
-    border-radius: #{12rpx};
+    padding-left: 110rpx;
+    border-radius: 12rpx;
 
     .vip-card-name {
-        max-width: #{90rpx};
+        max-width: 90rpx;
         overflow: hidden;
         white-space: nowrap;
         text-overflow: ellipsis;
-        font-size: #{24rpx};
+        font-size: 24rpx;
         color: #f3be94;
     }
 }
 
 .goods-form {
     .goods-list {
-        padding-top: #{12rpx};
-        padding-bottom: #{12rpx};
+        padding-top: 12rpx;
+        padding-bottom: 12rpx;
     }
 
     .goods-item {
-        margin: #{12rpx} 0;
+        margin: 12rpx 0;
     }
 
     .goods-image {
-        width: #{200rpx};
-        height: #{200rpx};
-        margin-right: #{24rpx};
+        width: 200rpx;
+        height: 200rpx;
+        margin-right: 24rpx;
     }
 
     .goods-name {
-        line-height: #{35rpx};
-        height: #{70rpx};
-        margin-bottom: #{32rpx};
+        line-height: 35rpx;
+        height: 70rpx;
+        margin-bottom: 32rpx;
     }
 }
 
@@ -1502,7 +1623,7 @@ $yWidth: #{24rpx};
 
 .submit-bar {
     //background: #fff;
-    //border-top: #{1rpx} solid $uni-weak-color-two;
+    //border-top: 1rpx solid $uni-weak-color-two;
     //position: fixed;
     //left: 0;
     //bottom: 0;
@@ -1513,7 +1634,7 @@ $yWidth: #{24rpx};
         padding: 0 0;
 
         >view {
-            margin: #{16rpx} 0;
+            margin: 16rpx 0;
         }
     }
 
@@ -1524,11 +1645,11 @@ $yWidth: #{24rpx};
     }
 
     .submit-btn:active {
-        box-shadow: inset 0 0 #{500rpx} rgba(0, 0, 0, .15);
+        box-shadow: inset 0 0 500rpx rgba(0, 0, 0, .15);
     }
 
     .submit-btn.lock {
-        box-shadow: inset 0 0 #{500rpx} rgba(255, 255, 255, 0.35);
+        box-shadow: inset 0 0 500rpx rgba(255, 255, 255, 0.35);
     }
 
     .submit-btn.disabled {
@@ -1549,38 +1670,42 @@ $yWidth: #{24rpx};
     background-color: #ffffff;
     box-shadow: 0 -1rpx 20rpx -15rpx #353535;
 }
+
 .bd-bottom {
     width: 750upx;
     height: 110upx;
     padding: 14upx 24upx;
 }
+
 .full-tip {
-	width: 750upx;
-	height: 58upx;
-	line-height: 58upx;
+    width: 750upx;
+    height: 58upx;
+    line-height: 58upx;
 }
+
 .full-tip-show {
-	background-color: #ffecec;
-	font-size: #{24rpx};
-	text-align: center;
-	
-	.full-tip-text {
-		color: #FF4544;
-	}
+    background-color: #ffecec;
+    font-size: 24rpx;
+    text-align: center;
+
+    .full-tip-text {
+        color: #FF4544;
+    }
 }
 
 .img-tip {
-	width: #{28rpx};
-	height: #{28rpx};
-	margin-right: #{10rpx};
+    width: 28rpx;
+    height: 28rpx;
+    margin-right: 10rpx;
     display: block;
 }
+
 .show-length {
-    height: #{39rpx};
-    line-height: #{39rpx};
-    padding: 0 #{16rpx};
+    height: 39rpx;
+    line-height: 39rpx;
+    padding: 0 16rpx;
     border-radius: #{19.5rpx};
     color: #fff;
-    font-size: #{24rpx};
+    font-size: 24rpx;
 }
 </style>

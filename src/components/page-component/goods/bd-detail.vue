@@ -1,17 +1,16 @@
 <template>
-    <view class="bd-detail">
+    <view class="bd-detail" :style="{ 'background-color': getTheme.secondary_text }">
         <view class="detail" v-if="newDetail">
-            <image src="/static/image/icon/goods-detail.png"></image>
-            <app-rich-text
-                :image-prop="imageProp"
-                :content="newDetail"
-            ></app-rich-text>
+            <!-- <image src="/static/image/icon/goods-detail.png"></image> -->
+            <app-rich-text :background="getTheme.secondary_text" :image-prop="imageProp"
+                :content="newDetail"></app-rich-text>
         </view>
     </view>
 </template>
 
 <script>
 import appRichText from "../../basic-component/app-rich/parse";
+import { mapGetters } from "vuex";
 
 export default {
     name: "bd-detail",
@@ -31,7 +30,7 @@ export default {
     created() {
         this.$store.dispatch('gConfig/setImageWidth', 48);
     },
-    data(){
+    data() {
         return {
             imageProp: {
                 mode: 'aspectFit',
@@ -51,21 +50,24 @@ export default {
             }
             return detail;
         },
+        ...mapGetters('mallConfig', {
+            getTheme: 'getTheme',
+        }),
     }
 }
 </script>
 
 <style scoped lang="scss">
-
 .bd-detail {
     width: 702upx;
     padding: 20upx 0;
-    background-color: #ffffff;
+    //background-color: #ffffff;
     border-radius: 15upx;
     margin: 24upx 24upx 0 24upx;
+
     image {
         width: 100%;
-        height: #{80rpx};
+        height: 80rpx;
         display: block;
     }
 }

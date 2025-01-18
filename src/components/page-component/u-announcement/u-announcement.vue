@@ -222,8 +222,8 @@ export default {
 }
 
 .app-top-image {
-    height: #{150rpx};
-    width: #{600rpx};
+    height: 150rpx;
+    width: 600rpx;
     background-repeat: no-repeat;
     background-size: cover;
 }

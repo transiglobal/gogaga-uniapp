@@ -440,7 +440,7 @@ page {
 <style scoped lang="scss">
 .recharge {
     background: #FFFFFF;
-    padding: #{40rpx} #{24rpx} 0;
+    padding: 40rpx 24rpx 0;
     min-height: 100vh;
 
     .btn .app-view .app-secondary {
@@ -448,94 +448,94 @@ page {
     }
 
     .account {
-        font-size: #{24rpx};
-        border-left: #{6rpx} solid #ff4544;
-        padding-left: #{24rpx};
+        font-size: 24rpx;
+        border-left: 6rpx solid #ff4544;
+        padding-left: 24rpx;
         color: #666666;
         margin-bottom: #{32}rpx;
     }
 
     .account.top {
-        margin-top: #{30rpx};
-        margin-bottom: #{16rpx};
+        margin-top: 30rpx;
+        margin-bottom: 16rpx;
     }
 
     .r-scroll {
         background: #f7f7f7;
         max-height: 70vh;
         width: 100%;
-        padding: 0 #{24rpx};
+        padding: 0 24rpx;
 
         .account {
-            margin-top: #{14rpx};
+            margin-top: 14rpx;
         }
 
         .account:first-of-type {
-            margin-top: #{30rpx};
+            margin-top: 30rpx;
         }
     }
 
     .display-box {
         width: 100%;
         background: #FFFFFF;
-        border-radius: #{15rpx};
-        padding: #{56rpx} 0;
-        margin-bottom: #{24rpx};
+        border-radius: 15rpx;
+        padding: 56rpx 0;
+        margin-bottom: 24rpx;
 
 
         .left {
-            width: #{168rpx};
+            width: 168rpx;
 
             image {
                 display: block;
-                height: #{72rpx};
-                width: #{72rpx};
+                height: 72rpx;
+                width: 72rpx;
             }
 
             .c-zhe,
             .c-price {
-                font-size: #{40rpx};
+                font-size: 40rpx;
             }
 
             .c-span {
                 color: #999999;
-                font-size: #{20rpx};
+                font-size: 20rpx;
             }
 
             .c-zhe:after {
                 content: '折';
-                font-size: #{24rpx};
+                font-size: 24rpx;
             }
 
             .c-price:before {
                 content: '￥';
-                font-size: #{24rpx};
+                font-size: 24rpx;
             }
 
             .c-image {
                 display: block;
                 border-radius: 50%;
-                height: #{88rpx};
-                width: #{88rpx};
+                height: 88rpx;
+                width: 88rpx;
             }
 
             view {
-                padding: 0 #{15rpx};
-                margin-top: #{10rpx};
-                font-size: #{20rpx};
+                padding: 0 15rpx;
+                margin-top: 10rpx;
+                font-size: 20rpx;
                 color: #353535
             }
         }
 
         .line {
             width: 1px;
-            height: #{40rpx};
+            height: 40rpx;
             background: #e2e2e2;
         }
 
         .text {
-            margin: 0 #{20rpx};
-            font-size: #{26rpx};
+            margin: 0 20rpx;
+            font-size: 26rpx;
             color: #353535;
             width: 100%;
             -webkit-line-clamp: 4;
@@ -544,46 +544,46 @@ page {
 
     .bg {
         background-repeat: no-repeat;
-        background-size: #{702rpx} #{160rpx};
-        height: #{160rpx};
-        width: #{702rpx};
+        background-size: 702rpx 160rpx;
+        height: 160rpx;
+        width: 702rpx;
         color: #666666;
 
         .image {
-            width: #{72rpx};
-            height: #{72rpx};
-            margin-left: #{40rpx};
+            width: 72rpx;
+            height: 72rpx;
+            margin-left: 40rpx;
         }
 
         .balance-text {
-            font-size: #{42rpx};
-            margin-left: #{20rpx}
+            font-size: 42rpx;
+            margin-left: 20rpx
         }
 
         .balance-price {
-            font-size: #{46rpx};
-            margin-right: #{56rpx};
+            font-size: 46rpx;
+            margin-right: 56rpx;
         }
     }
 
     .amount-text {
-        font-size: #{24rpx};
+        font-size: 24rpx;
         color: #999999;
-        margin-top: #{56rpx};
+        margin-top: 56rpx;
     }
 
     .re {
         .header {
             >view:first-child {
-                margin-top: #{24rpx};
-                margin-bottom: #{32rpx};
+                margin-top: 24rpx;
+                margin-bottom: 32rpx;
             }
 
             >view:last-child {
-                padding-top: #{12rpx};
-                padding-bottom: #{12rpx};
-                margin-top: #{12rpx};
-                margin-bottom: #{20rpx};
+                padding-top: 12rpx;
+                padding-bottom: 12rpx;
+                margin-top: 12rpx;
+                margin-bottom: 20rpx;
             }
 
             .h-right {
@@ -591,13 +591,13 @@ page {
 
                 view {
                     color: #666666;
-                    font-size: #{24rpx};
-                    margin-right: #{12rpx};
+                    font-size: 24rpx;
+                    margin-right: 12rpx;
                 }
 
                 image {
-                    height: #{14rpx};
-                    width: #{14rpx};
+                    height: 14rpx;
+                    width: 14rpx;
                     display: block;
                 }
             }
@@ -605,21 +605,21 @@ page {
 
         .box {
             .box-item {
-                margin-bottom: #{24rpx};
-                width: #{702rpx};
+                margin-bottom: 24rpx;
+                width: 702rpx;
                 background: #ffffff;
-                border-radius: #{15rpx};
+                border-radius: 15rpx;
                 border-width: 1px;
                 border-style: solid;
                 border-color: #e2e2e2;
 
 
                 .box-left {
-                    font-size: #{32rpx};
+                    font-size: 32rpx;
                     color: #353535;
-                    width: #{210rpx};
-                    height: #{59rpx};
-                    line-height: #{59rpx};
+                    width: 210rpx;
+                    height: 59rpx;
+                    line-height: 59rpx;
                     text-align: center;
                     border-right-width: 1px;
                     border-right-style: dashed;
@@ -627,28 +627,28 @@ page {
                 }
 
                 .box-right {
-                    padding: #{30rpx} #{26rpx};
-                    min-height: #{130rpx};
+                    padding: 30rpx 26rpx;
+                    min-height: 130rpx;
 
                     .box-re {
                         margin-right: auto;
-                        font-size: #{24rpx};
+                        font-size: 24rpx;
                         color: #999999;
 
                         text {
-                            margin-right: #{12rpx};
+                            margin-right: 12rpx;
                         }
 
                         image {
-                            height: #{22rpx};
-                            width: #{12rpx};
+                            height: 22rpx;
+                            width: 12rpx;
                             display: block;
                         }
                     }
 
                     .box-text {
-                        padding-top: #{6rpx};
-                        font-size: #{26rpx};
+                        padding-top: 6rpx;
+                        font-size: 26rpx;
                         color: #353535;
 
                         .end:after {
@@ -678,21 +678,21 @@ page {
         margin: 0 #{-12rpx};
 
         .box {
-            height: #{183rpx};
-            width: #{339rpx};
-            margin: #{24rpx} #{12rpx} 0 #{12rpx};
+            height: 183rpx;
+            width: 339rpx;
+            margin: 24rpx 12rpx 0 12rpx;
             padding: 0 24rpx;
             border: #{1px} solid #cccccc;
-            border-radius: #{16rpx};
+            border-radius: 16rpx;
 
             .price {
-                font-size: #{32rpx};
+                font-size: 32rpx;
                 font-weight: bold;
                 color: #666666;
             }
 
             .send {
-                font-size: #{24rpx};
+                font-size: 24rpx;
                 color: #999999;
             }
 
@@ -724,13 +724,13 @@ page {
     }
 
     .input {
-        margin-top: #{40rpx};
-        border-radius: #{14rpx};
+        margin-top: 40rpx;
+        border-radius: 14rpx;
 
         input {
             color: #666666;
-            height: #{88rpx};
-            padding: 0 #{12rpx};
+            height: 88rpx;
+            padding: 0 12rpx;
         }
     }
 
@@ -743,10 +743,10 @@ page {
     }
 
     .btn-image {
-        width: #{150rpx};
-        height: #{156rpx};
+        width: 150rpx;
+        height: 156rpx;
         position: fixed;
-        right: #{24rpx};
+        right: 24rpx;
 
         image {
             width: 100%;
@@ -756,7 +756,7 @@ page {
     }
 
     .btn {
-        width: calc(100% - #{48rpx});
+        width: calc(100% - 48rpx);
         position: fixed;
         bottom: 0;
         background: #FFFFFF;

@@ -65,8 +65,8 @@ export default {
     width: 80%;
     min-height: 20%;
     position: absolute;
-    border-radius: #{10rpx};
-    box-shadow: 0 0 #{2rpx} #000000;
+    border-radius: 10rpx;
+    box-shadow: 0 0 2rpx #000000;
     left: 50%;
     top: 50%;
     transform: translate(-50%, -90%);
@@ -74,8 +74,8 @@ export default {
 
 .app-buttons {
     width: 100%;
-    height: #{100rpx};
-    border: #{1rpx} solid #dddddd;
+    height: 100rpx;
+    border: 1rpx solid #dddddd;
 }
 
 .app-button {
@@ -83,7 +83,7 @@ export default {
 }
 
 .button-border {
-    border-left: #{1rpx} solid #dddddd;
+    border-left: 1rpx solid #dddddd;
     color: blue;
 }
 
@@ -98,24 +98,24 @@ export default {
     width: 100%;
     height: 100%;
     text-align: center;
-    line-height: #{100rpx};
+    line-height: 100rpx;
     background-color: #ffffff;
 }
 
 .app-title {
     font-weight: bold;
-    font-size: #{39rpx};
+    font-size: 39rpx;
     text-align: center;
-    height: #{70rpx};
-    line-height: #{70rpx};
-    margin-top: #{30rpx};
+    height: 70rpx;
+    line-height: 70rpx;
+    margin-top: 30rpx;
 }
 
 .app-content {
-    padding-left: #{20rpx};
-    padding-right: #{20rpx};
+    padding-left: 20rpx;
+    padding-right: 20rpx;
     text-align: center;
-    margin-bottom: #{30rpx};
-    font-size: #{38rpx};
+    margin-bottom: 30rpx;
+    font-size: 38rpx;
 }
 </style>

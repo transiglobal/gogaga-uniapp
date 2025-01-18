@@ -17,7 +17,8 @@
             </view>
             <view v-if="id > 0 && detail.store && detail.store.address" class='address-info'>
                 <image src='./../image/address.png'></image>
-                <view>{{ detail.store.name ? detail.store.name : '' }} {{ detail.store.mobile ? detail.store.mobile : '' }}
+                <view>{{ detail.store.name ? detail.store.name : '' }} {{ detail.store.mobile ? detail.store.mobile : ''
+                    }}
                 </view>
                 <view class="address">{{ detail.store.address }}</view>
             </view>
@@ -54,8 +55,8 @@
                 <view class='goods-info'>
                     <view class='goods-name t-omit-two'>{{ goods.goods.goodsWarehouse.name }}</view>
                     <view class="goods-attr t-omit-two">
-                        <text v-for="attr in goods.attr_list"
-                            :key="attr.id">{{ attr.attr_group_name }}:{{ attr.attr_name }}</text>
+                        <text v-for="attr in goods.attr_list" :key="attr.id">{{ attr.attr_group_name }}:{{
+                            attr.attr_name }}</text>
                     </view>
                     <view>x{{ goods.num }}</view>
                 </view>
@@ -335,112 +336,112 @@ export default {
 <style scoped lang="scss">
 .status {
     position: relative;
-    padding-top: #{140rpx};
+    padding-top: 140rpx;
 }
 
 .status-price {
-    margin-top: #{4rpx};
+    margin-top: 4rpx;
 }
 
 .status-bg {
     position: absolute;
     top: 0;
     left: 0;
-    height: #{220rpx};
+    height: 220rpx;
     width: 100%;
     z-index: 0;
 }
 
 .status-text {
-    font-size: #{32rpx};
+    font-size: 32rpx;
     color: #fff;
     position: absolute;
-    top: #{42rpx};
-    left: #{48rpx};
+    top: 42rpx;
+    left: 48rpx;
 }
 
 .address-info {
-    width: #{702rpx};
+    width: 702rpx;
     margin: 0 auto;
-    font-size: #{26rpx};
+    font-size: 26rpx;
     color: #353535;
     background-color: #fff;
-    border-radius: #{16rpx};
+    border-radius: 16rpx;
     position: relative;
-    padding: #{28rpx} #{24rpx} #{28rpx} #{92rpx};
+    padding: 28rpx 24rpx 28rpx 92rpx;
 }
 
 .address-info image {
     position: absolute;
-    top: #{40rpx};
-    left: #{24rpx};
-    height: #{44rpx};
-    width: #{44rpx};
+    top: 40rpx;
+    left: 24rpx;
+    height: 44rpx;
+    width: 44rpx;
 }
 
 .address {
-    margin-top: #{8rpx};
+    margin-top: 8rpx;
 }
 
 .order-info {
-    margin: #{24rpx} #{38rpx};
-    padding: #{28rpx} #{24rpx};
+    margin: 24rpx 38rpx;
+    padding: 28rpx 24rpx;
     background-color: #fff;
-    border-radius: #{16rpx};
+    border-radius: 16rpx;
 }
 
 .goods {
-    height: #{160rpx};
+    height: 160rpx;
     position: relative;
-    margin-bottom: #{20rpx};
+    margin-bottom: 20rpx;
 }
 
 .goods image {
-    height: #{160rpx};
-    width: #{160rpx};
-    border-radius: #{10rpx};
+    height: 160rpx;
+    width: 160rpx;
+    border-radius: 10rpx;
     float: left;
-    margin-right: #{20rpx};
+    margin-right: 20rpx;
 }
 
 .goods-info {
-    font-size: #{24rpx};
+    font-size: 24rpx;
     color: #999999;
 }
 
 .goods-name {
     color: #353535;
-    height: #{70rpx};
+    height: 70rpx;
 }
 
 .goods-price {
     color: #353535;
-    font-size: #{24rpx};
+    font-size: 24rpx;
     position: absolute;
     bottom: 0;
     right: 0;
 }
 
 .total {
-    font-size: #{24rpx};
-    margin-top: #{28rpx};
+    font-size: 24rpx;
+    margin-top: 28rpx;
     color: #999999;
     text-align: right;
 }
 
 .price-item {
-    margin-top: #{10rpx};
-    font-size: #{24rpx};
+    margin-top: 10rpx;
+    font-size: 24rpx;
     color: #353535;
 }
 
 .price-item:first-of-type {
-    margin-top: #{24rpx};
+    margin-top: 24rpx;
 }
 
 .price-label {
     color: #999;
-    font-size: #{24rpx};
+    font-size: 24rpx;
 
     text {
         color: #353535;
@@ -448,28 +449,28 @@ export default {
 }
 
 .price-label.total-label {
-    font-size: #{24rpx};
+    font-size: 24rpx;
     color: #353535;
 }
 
 .total-price {
-    font-size: #{28rpx};
+    font-size: 28rpx;
     color: #ff4544;
     font-weight: bold;
 }
 
 .info-title {
-    font-size: #{24rpx};
+    font-size: 24rpx;
     color: #353535;
-    margin-bottom: #{20rpx};
+    margin-bottom: 20rpx;
 }
 
 .status-info {
     position: absolute;
-    right: #{48rpx};
-    top: #{42rpx};
+    right: 48rpx;
+    top: 42rpx;
     color: #fff;
-    font-size: #{24rpx};
+    font-size: 24rpx;
     text-align: right;
 }
 
@@ -487,13 +488,13 @@ export default {
 }
 
 .to-clerk button {
-    width: #{702rpx};
+    width: 702rpx;
     margin: 0 auto;
-    font-size: #{32rpx};
+    font-size: 32rpx;
     color: #fff;
-    height: #{88rpx};
-    line-height: #{88rpx};
-    border-radius: #{44rpx};
+    height: 88rpx;
+    line-height: 88rpx;
+    border-radius: 44rpx;
     background-color: #ff4544;
     text-align: center;
 }
@@ -501,38 +502,38 @@ export default {
 .card-info {
     width: 90%;
     margin: 0 auto;
-    border-radius: #{15rpx};
+    border-radius: 15rpx;
     background-color: #fff;
     position: relative;
-    padding: #{40rpx} #{24rpx};
-    margin-bottom: #{20rpx};
+    padding: 40rpx 24rpx;
+    margin-bottom: 20rpx;
 
     .platform {
-        font-size: #{24rpx};
+        font-size: 24rpx;
         color: #999999;
-        height: #{24rpx};
-        margin-top: #{20rpx};
-        margin-bottom: #{10rpx};
+        height: 24rpx;
+        margin-top: 20rpx;
+        margin-bottom: 10rpx;
     }
 
     .platform-img {
-        height: #{24rpx};
-        width: #{24rpx};
-        margin-right: #{12rpx};
+        height: 24rpx;
+        width: 24rpx;
+        margin-right: 12rpx;
     }
 }
 
 .card-img {
-    height: #{88rpx};
-    width: #{88rpx};
-    margin-right: #{20rpx};
-    border-radius: #{44rpx};
+    height: 88rpx;
+    width: 88rpx;
+    margin-right: 20rpx;
+    border-radius: 44rpx;
 }
 
 .card-name {
-    font-size: #{32rpx};
+    font-size: 32rpx;
     color: #353535;
-    width: #{546rpx};
+    width: 546rpx;
 }
 
 .info-label {
@@ -541,15 +542,15 @@ export default {
 
 .card-other {
     text-align: left;
-    font-size: #{28rpx};
-    margin-top: #{40rpx};
+    font-size: 28rpx;
+    margin-top: 40rpx;
     color: #353535;
-    border-top: #{1rpx} solid #e2e2e2;
+    border-top: 1rpx solid #e2e2e2;
 }
 
 .other-label {
     color: #999999;
-    margin: #{30rpx} 0 #{22rpx};
+    margin: 30rpx 0 22rpx;
 }
 
 .bg {
@@ -564,21 +565,21 @@ export default {
 
 .dialog {
     position: fixed;
-    top: #{400rpx};
+    top: 400rpx;
     left: 0;
     right: 0;
-    height: #{300rpx};
-    width: #{640rpx};
+    height: 300rpx;
+    width: 640rpx;
     margin: 0 auto;
     z-index: 21;
     background-color: #fff;
     border-radius: 10px;
     text-align: center;
-    font-size: #{30rpx};
+    font-size: 30rpx;
 }
 
 .dialog-title {
-    margin: #{40rpx} auto #{35rpx};
+    margin: 40rpx auto 35rpx;
 }
 
 .dialog-msg {
@@ -586,10 +587,10 @@ export default {
 }
 
 .dialog-btn {
-    height: #{88rpx};
-    width: #{640rpx};
-    border-top: #{1rpx} solid #e2e2e2;
-    line-height: #{88rpx};
+    height: 88rpx;
+    width: 640rpx;
+    border-top: 1rpx solid #e2e2e2;
+    line-height: 88rpx;
     position: absolute;
     bottom: 0;
     left: 0;
@@ -601,9 +602,9 @@ export default {
 }
 
 .line {
-    height: #{44rpx};
-    margin-top: #{22rpx};
-    width: #{1rpx};
+    height: 44rpx;
+    margin-top: 22rpx;
+    width: 1rpx;
     background-color: #e2e2e2;
 }
 
@@ -612,11 +613,11 @@ export default {
 }
 
 .goods-attr {
-    margin-bottom: #{16rpx};
+    margin-bottom: 16rpx;
 }
 
 .goods-attr text {
-    margin-right: #{18rpx};
+    margin-right: 18rpx;
 }
 
 .history-button {

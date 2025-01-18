@@ -840,8 +840,8 @@ export default {
         color: #999999;
 
         image {
-            width: #{12rpx};
-            height: #{22rpx};
+            width: 12rpx;
+            height: 22rpx;
         }
     }
 }

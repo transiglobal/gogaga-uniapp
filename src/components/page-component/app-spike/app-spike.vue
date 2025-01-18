@@ -36,11 +36,11 @@
                                 borderColor: buttonColor,
                                 backgroundColor: buyBtnStyle === 1 || buyBtnStyle === 3 ? buttonColor : 'white',
                             }" :class="{
-                                            'app-filling': buyBtnStyle === 1,
-                                            'app-line': buyBtnStyle === 2,
-                                            'app-fillet-fill': buyBtnStyle === 3,
-                                            'app-rounded-line': buyBtnStyle === 4
-                                        }">{{ buyBtnText }}</button>
+                                'app-filling': buyBtnStyle === 1,
+                                'app-line': buyBtnStyle === 2,
+                                'app-fillet-fill': buyBtnStyle === 3,
+                                'app-rounded-line': buyBtnStyle === 4
+                            }">{{ buyBtnText }}</button>
                         </view>
                     </view>
                 </app-jump-button>
@@ -83,11 +83,11 @@
                             borderColor: buttonColor,
                             backgroundColor: buyBtnStyle === 1 || buyBtnStyle === 3 ? buttonColor : 'white',
                         }" :class="{
-                                    'app-filling': buyBtnStyle === 1,
-                                    'app-line': buyBtnStyle === 2,
-                                    'app-fillet-fill': buyBtnStyle === 3,
-                                    'app-rounded-line': buyBtnStyle === 4
-                                }" v-if="showBuyBtn && goodsStyle !== 3 && goodsStyle !== 4">{{ buyBtnText }}</button>
+                            'app-filling': buyBtnStyle === 1,
+                            'app-line': buyBtnStyle === 2,
+                            'app-fillet-fill': buyBtnStyle === 3,
+                            'app-rounded-line': buyBtnStyle === 4
+                        }" v-if="showBuyBtn && goodsStyle !== 3 && goodsStyle !== 4">{{ buyBtnText }}</button>
                     </view>
                 </app-jump-button>
             </view>
@@ -126,11 +126,11 @@
                             borderColor: buttonColor,
                             backgroundColor: buyBtnStyle === 1 || buyBtnStyle === 3 ? buttonColor : 'white',
                         }" :class="{
-                                    'app-filling': buyBtnStyle === 1,
-                                    'app-line': buyBtnStyle === 2,
-                                    'app-fillet-fill': buyBtnStyle === 3,
-                                    'app-rounded-line': buyBtnStyle === 4
-                                }" v-if="showBuyBtn && goodsStyle !== 3 && goodsStyle !== 4">
+                            'app-filling': buyBtnStyle === 1,
+                            'app-line': buyBtnStyle === 2,
+                            'app-fillet-fill': buyBtnStyle === 3,
+                            'app-rounded-line': buyBtnStyle === 4
+                        }" v-if="showBuyBtn && goodsStyle !== 3 && goodsStyle !== 4">
                             {{ buyBtnText }}
                         </button>
                     </view>
@@ -314,40 +314,40 @@ export default {
     width: $screen-width;
 
     .app-item {
-        margin-top: #{15rpx};
-        width: #{702rpx};
-        margin-left: #{24rpx};
-        margin-right: #{24rpx};
-        height: #{200rpx};
-        border-bottom-right-radius: #{20rpx};
-        border-top-right-radius: #{20rpx};
+        margin-top: 15rpx;
+        width: 702rpx;
+        margin-left: 24rpx;
+        margin-right: 24rpx;
+        height: 200rpx;
+        border-bottom-right-radius: 20rpx;
+        border-top-right-radius: 20rpx;
         position: relative;
-        padding-right: #{24rpx};
-        border: #{1rpx} solid transparent;
+        padding-right: 24rpx;
+        border: 1rpx solid transparent;
 
         .app-icon {
             position: absolute;
             top: 0;
             left: 0;
-            width: #{65rpx};
-            height: #{55rpx};
+            width: 65rpx;
+            height: 55rpx;
         }
 
         .app-image {
-            width: #{199rpx};
-            height: #{199rpx};
-            margin-right: #{33rpx};
+            width: 199rpx;
+            height: 199rpx;
+            margin-right: 33rpx;
         }
 
         .app-name-padding {
-            padding-top: #{81rpx};
+            padding-top: 81rpx;
         }
 
         .app-content {
-            width: #{446rpx};
-            height: #{200rpx};
-            border-bottom-right-radius: #{20rpx};
-            border-top-right-radius: #{20rpx};
+            width: 446rpx;
+            height: 200rpx;
+            border-bottom-right-radius: 20rpx;
+            border-top-right-radius: 20rpx;
 
             .app-name {
                 word-break: break-all;
@@ -356,86 +356,86 @@ export default {
                 -webkit-box-orient: vertical;
                 -webkit-line-clamp: 2;
                 overflow: hidden;
-                font-size: #{28rpx};
+                font-size: 28rpx;
                 color: #353535;
                 /* #ifndef MP-WEIXIN */
-                line-height: #{30rpx};
+                line-height: 30rpx;
                 /* #endif */
                 /* #ifdef MP-WEIXIN */
-                line-height: #{28rpx};
+                line-height: 28rpx;
                 /* #endif */
-                height: #{58rpx};
+                height: 58rpx;
                 width: #{702-199-33rpx};
-                margin-top: #{23rpx};
+                margin-top: 23rpx;
 
                 .app-spike-name {
                     display: inline-block;
-                    font-size: #{22rpx};
-                    width: #{64rpx};
-                    height: #{28rpx};
-                    line-height: #{28rpx};
-                    margin-right: #{8rpx};
+                    font-size: 22rpx;
+                    width: 64rpx;
+                    height: 28rpx;
+                    line-height: 28rpx;
+                    margin-right: 8rpx;
                     color: #ff4544;
                     background-color: #feeeee;
-                    border-radius: #{14rpx};
+                    border-radius: 14rpx;
                 }
             }
 
             .app-icon-margin {
-                margin-bottom: #{51rpx};
+                margin-bottom: 51rpx;
             }
 
             .app-icon-v {
-                width: #{446rpx};
-                height: #{35rpx};
-                line-height: #{35rpx};
-                margin-top: #{16rpx};
+                width: 446rpx;
+                height: 35rpx;
+                line-height: 35rpx;
+                margin-top: 16rpx;
 
                 .app-icon-time {
-                    width: #{24rpx};
-                    height: #{24rpx};
+                    width: 24rpx;
+                    height: 24rpx;
                     background-size: 100% 100%;
                     background-repeat: no-repeat;
                     background-image: url("../../../static/image/icon/time.png");
-                    margin-right: #{12rpx};
+                    margin-right: 12rpx;
                 }
 
                 .app-text {
-                    font-size: #{24rpx};
+                    font-size: 24rpx;
                     color: #999999;
-                    margin-right: #{12rpx};
+                    margin-right: 12rpx;
                 }
             }
 
             .app-price-button {
-                margin-top: #{3rpx};
-                width: #{446rpx};
-                height: #{48rpx};
+                margin-top: 3rpx;
+                width: 446rpx;
+                height: 48rpx;
 
                 .app-price {
-                    height: #{68rpx};
-                    padding-top: #{10rpx};
+                    height: 68rpx;
+                    padding-top: 10rpx;
 
                     .app-original-price {
                         text-decoration: line-through;
-                        font-size: #{22rpx};
+                        font-size: 22rpx;
                         color: #999999;
                     }
 
                     .app-new-price {
-                        font-size: #{28rpx};
+                        font-size: 28rpx;
                         color: #ff4544;
                     }
                 }
 
                 .app-button {
                     display: inline-block;
-                    height: #{48rpx};
-                    line-height: #{48rpx};
-                    padding: 0 #{20rpx};
-                    font-size: #{28rpx};
+                    height: 48rpx;
+                    line-height: 48rpx;
+                    padding: 0 20rpx;
+                    font-size: 28rpx;
                     margin: 0;
-                    border: #{1rpx} solid #ff4544;
+                    border: 1rpx solid #ff4544;
                 }
 
                 .app-button:after {
@@ -455,13 +455,13 @@ export default {
                 .app-fillet-fill {
                     background-color: #ff4544;
                     color: white;
-                    border-radius: #{20rpx};
+                    border-radius: 20rpx;
                 }
 
                 .app-rounded-line {
                     background-color: white;
                     color: #ff4544;
-                    border-radius: #{20rpx};
+                    border-radius: 20rpx;
                 }
             }
         }
@@ -469,56 +469,56 @@ export default {
 }
 
 .app-one-per-line {
-    width: #{750rpx};
-    padding: #{2rpx} #{24rpx};
+    width: 750rpx;
+    padding: 2rpx 24rpx;
 
     .app-item {
-        width: #{702rpx};
+        width: 702rpx;
         position: relative;
-        border: #{1rpx} solid transparent;
-        margin-top: #{24rpx};
-        border-bottom-right-radius: #{10rpx};
-        border-bottom-left-radius: #{10rpx};
+        border: 1rpx solid transparent;
+        margin-top: 24rpx;
+        border-bottom-right-radius: 10rpx;
+        border-bottom-left-radius: 10rpx;
         overflow: hidden;
 
         .app-icon {
             position: absolute;
             top: 0;
             left: 0;
-            width: #{65rpx};
-            height: #{55rpx};
+            width: 65rpx;
+            height: 55rpx;
         }
 
         .app-image {
-            width: #{702rpx};
+            width: 702rpx;
         }
 
         .app-spike-view {
-            height: #{80rpx};
-            width: #{702rpx};
+            height: 80rpx;
+            width: 702rpx;
             position: absolute;
             left: 50%;
             transform: translate(-50%, -100%);
             background: linear-gradient(to right, #ff4544, #ff8b8b);
             color: white;
-            padding: 0 #{24rpx};
+            padding: 0 24rpx;
 
             .app-spike-name {
-                font-size: #{32rpx};
+                font-size: 32rpx;
             }
 
             .app-right-spike {
-                line-height: #{32rpx};
+                line-height: 32rpx;
 
                 .app-text {
-                    font-size: #{24rpx};
-                    margin-right: #{12rpx};
+                    font-size: 24rpx;
+                    margin-right: 12rpx;
                 }
             }
         }
 
         .app-view-square {
-            top: #{702rpx};
+            top: 702rpx;
         }
 
         .app-view-rectangle {
@@ -526,7 +526,7 @@ export default {
         }
 
         .app-image-square {
-            height: #{702rpx};
+            height: 702rpx;
         }
 
         .app-image-rectangle {
@@ -540,10 +540,10 @@ export default {
             -webkit-box-orient: vertical;
             -webkit-line-clamp: 1;
             overflow: hidden;
-            width: #{702rpx};
-            padding: 0 #{24rpx};
-            margin-top: #{28rpx};
-            font-size: #{26rpx};
+            width: 702rpx;
+            padding: 0 24rpx;
+            margin-top: 28rpx;
+            font-size: 26rpx;
             color: #353535;
         }
 
@@ -552,37 +552,37 @@ export default {
         }
 
         .app-price-button {
-            width: #{702rpx};
-            padding: 0 #{24rpx};
-            height: #{48rpx};
-            margin-top: #{36rpx};
-            margin-bottom: #{24rpx};
+            width: 702rpx;
+            padding: 0 24rpx;
+            height: 48rpx;
+            margin-top: 36rpx;
+            margin-bottom: 24rpx;
 
             .app-group-price {
                 .app-new-price {
-                    font-size: #{24rpx};
+                    font-size: 24rpx;
                     color: #ff4544;
                 }
 
                 .app-original-price {
-                    font-size: #{22rpx};
+                    font-size: 22rpx;
                     color: #999999;
                     text-decoration: line-through;
                 }
             }
 
             .app-margin-no-name {
-                margin-top: #{92rpx};
+                margin-top: 92rpx;
             }
 
             .app-button {
-                height: #{48rpx};
-                padding: 0 #{20rpx};
-                font-size: #{26rpx};
-                line-height: #{48rpx};
+                height: 48rpx;
+                padding: 0 20rpx;
+                font-size: 26rpx;
+                line-height: 48rpx;
                 margin: 0;
                 border-radius: 0;
-                border: #{1rpx} solid #ff4544;
+                border: 1rpx solid #ff4544;
             }
 
             .app-button:after {
@@ -602,64 +602,64 @@ export default {
             .app-fillet-fill {
                 background-color: #ff4544;
                 color: white;
-                border-radius: #{20rpx};
+                border-radius: 20rpx;
             }
 
             .app-rounded-line {
                 background-color: white;
                 color: #ff4544;
-                border-radius: #{20rpx};
+                border-radius: 20rpx;
             }
         }
     }
 }
 
 .app-two-per-line {
-    width: #{750rpx};
-    padding: #{2rpx} #{24rpx};
+    width: 750rpx;
+    padding: 2rpx 24rpx;
 
     .app-item {
-        width: #{346rpx};
-        height: #{534rpx};
-        border-bottom-left-radius: #{10rpx};
-        border-bottom-right-radius: #{10rpx};
-        border: #{1rpx} solid transparent;
+        width: 346rpx;
+        height: 534rpx;
+        border-bottom-left-radius: 10rpx;
+        border-bottom-right-radius: 10rpx;
+        border: 1rpx solid transparent;
         overflow: hidden;
         position: relative;
-        margin-top: #{24rpx};
-        margin-bottom: #{24rpx};
-        padding-bottom: #{24rpx};
+        margin-top: 24rpx;
+        margin-bottom: 24rpx;
+        padding-bottom: 24rpx;
 
         .app-icon {
             position: absolute;
             top: 0;
             left: 0;
-            width: #{65rpx};
-            height: #{55rpx};
+            width: 65rpx;
+            height: 55rpx;
         }
 
         .app-image {
-            width: #{346rpx};
-            height: #{346rpx};
+            width: 346rpx;
+            height: 346rpx;
         }
 
         .app-spike-view {
-            width: #{346rpx};
-            height: #{44rpx};
+            width: 346rpx;
+            height: 44rpx;
             position: absolute;
-            top: #{346rpx};
+            top: 346rpx;
             left: 50%;
             transform: translate(-50%, -100%);
             background: linear-gradient(to right, #ff4544, #ff8b8b);
 
             .app-text {
-                font-size: #{24rpx};
-                margin-right: #{6rpx};
+                font-size: 24rpx;
+                margin-right: 6rpx;
                 color: white;
             }
 
             ::v-deep text {
-                line-height: #{47rpx};
+                line-height: 47rpx;
             }
         }
 
@@ -670,24 +670,24 @@ export default {
             -webkit-box-orient: vertical;
             -webkit-line-clamp: 2;
             overflow: hidden;
-            margin-top: #{24rpx};
-            padding: 0 #{24rpx};
-            font-size: #{25rpx};
-            width: #{346rpx};
-            height: #{49rpx};
-            line-height: #{25rpx};
+            margin-top: 24rpx;
+            padding: 0 24rpx;
+            font-size: 25rpx;
+            width: 346rpx;
+            height: 49rpx;
+            line-height: 25rpx;
             color: #353535;
 
             .app-spike-name {
                 display: inline-block;
                 color: #ff4544;
-                font-size: #{20rpx};
-                height: #{26rpx};
-                line-height: #{26rpx};
-                width: #{64rpx};
+                font-size: 20rpx;
+                height: 26rpx;
+                line-height: 26rpx;
+                width: 64rpx;
                 text-align: center;
                 background-color: #feeeee;
-                margin-right: #{12rpx};
+                margin-right: 12rpx;
             }
         }
 
@@ -696,22 +696,22 @@ export default {
         }
 
         .app-group-price-button {
-            width: #{346rpx};
-            padding: 0 #{24rpx};
+            width: 346rpx;
+            padding: 0 24rpx;
             height: #{36+48rpx};
             position: relative;
 
             .app-group-price {
                 height: #{36+48rpx};
-                padding-top: #{36rpx};
+                padding-top: 36rpx;
 
                 .app-new-price {
-                    font-size: #{22rpx};
+                    font-size: 22rpx;
                     color: #ff4544;
                 }
 
                 .app-original-price {
-                    font-size: #{18rpx};
+                    font-size: 18rpx;
                     color: #999999;
                     text-decoration: line-through;
                 }
@@ -720,16 +720,16 @@ export default {
 
             .app-button {
                 display: inline-block;
-                margin: #{36rpx} 0 0 0;
-                padding: 0 #{10rpx};
-                min-width: #{120rpx};
-                height: #{48rpx};
-                font-size: #{26rpx};
-                line-height: #{48rpx};
+                margin: 36rpx 0 0 0;
+                padding: 0 10rpx;
+                min-width: 120rpx;
+                height: 48rpx;
+                font-size: 26rpx;
+                line-height: 48rpx;
                 border-radius: 0;
-                border: #{1rpx} solid #ff4544;
+                border: 1rpx solid #ff4544;
                 position: absolute;
-                right: #{24rpx};
+                right: 24rpx;
             }
 
             .app-button:after {
@@ -749,19 +749,19 @@ export default {
             .app-fillet-fill {
                 background-color: #ff4544;
                 color: white;
-                border-radius: #{20rpx};
+                border-radius: 20rpx;
             }
 
             .app-rounded-line {
                 background-color: white;
                 color: #ff4544;
-                border-radius: #{20rpx};
+                border-radius: 20rpx;
             }
         }
     }
 
     .app-item-margin {
-        margin-right: #{10rpx};
+        margin-right: 10rpx;
     }
 }
 </style>

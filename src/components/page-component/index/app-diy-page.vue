@@ -82,22 +82,25 @@
                                             style="margin-bottom: 12rpx" scroll-with-animation
                                             :scroll-left="temp.data.scrollLeft"
                                             v-bind:class="[theme, 'u-scroll-view', 'dir-left-nowrap']">
-                                            <text :id="`scroll-${catIndex}`"
-                                                v-for="(catItem, catIndex) in temp.data.catList" v-bind:key="catIndex"
-                                                v-bind:class="[
-                                                    temp.data.catStyle === 2 && temp.data.activeCurrent === catIndex ?
-                                                        'u-active-current-round' :
-                                                        temp.data.catStyle === 1 && temp.data.activeCurrent === catIndex ?
-                                                            'u-active-current' : 'u-default-text',
-                                                    temp.data.catStyle === 2 ? 'u-current-round' : '',
-                                                    'u-nav-item'
-                                                ]"
-                                                v-bind:style="temp.data.catStyle === 2 && temp.data.activeCurrent === catIndex ? `background-color: ${temp.data.tagColor ? temp.data.tagColor : theme.background};color: ${temp.data.catSelectedColor};`
-                                                    : temp.data.catStyle === 1 && temp.data.activeCurrent === catIndex ? `color: ${temp.data.catSelectedColor ? temp.data.catSelectedColor : theme.color};border-color: ${temp.data.tagColor ? temp.data.tagColor : theme.border}`
-                                                        : temp.data.catStyle === 1 ? `color: ${temp.data.catUnselectedColor}` : `color: ${temp.data.catUnselectedColor}`"
-                                                v-on:click="changeTopNav(catIndex, temp.data)">
-                                                {{ catItem.menuName }}
-                                            </text>
+                                            <view
+                                                style="display: flex; justify-content: space-between;align-items: center;border-bottom: 1px solid #696969; position:fixed;width:94%;z-index:9;">
+                                                <view :id="`scroll-${catIndex}`"
+                                                    v-for="(catItem, catIndex) in temp.data.catList"
+                                                    v-bind:key="catIndex" v-bind:class="[
+                                                        temp.data.catStyle === 2 && temp.data.activeCurrent === catIndex ?
+                                                            'u-active-current-round' :
+                                                            temp.data.catStyle === 1 && temp.data.activeCurrent === catIndex ?
+                                                                'u-active-current' : 'u-default-text',
+                                                        temp.data.catStyle === 2 ? 'u-current-round' : '',
+                                                        'u-nav-item'
+                                                    ]"
+                                                    v-bind:style="temp.data.catStyle === 2 && temp.data.activeCurrent === catIndex ? `background-color: ${temp.data.tagColor ? temp.data.tagColor : theme.background};color: ${temp.data.catSelectedColor};`
+                                                        : temp.data.catStyle === 1 && temp.data.activeCurrent === catIndex ? `color: ${temp.data.catSelectedColor ? temp.data.catSelectedColor : theme.color};border-color: ${temp.data.tagColor ? temp.data.tagColor : theme.border}`
+                                                            : temp.data.catStyle === 1 ? `color: ${temp.data.catUnselectedColor}` : `color: ${temp.data.catUnselectedColor}`"
+                                                    v-on:click="changeTopNav(catIndex, temp.data)">
+                                                    {{ catItem.menuName }}
+                                                </view>
+                                            </view>
                                         </scroll-view>
                                     </template>
                                     <app-diy-list :list="temp.data.list" :temp="temp" :theme="theme"></app-diy-list>
@@ -196,6 +199,7 @@
                             </view>
                         </template>
 
+                        <!-- 公告 -->
                         <template v-else-if="temp.id === 'notice'">
                             <u-announcement v-bind:bgColor="temp.data.background" v-bind:btn-color="temp.data.btnColor"
                                 v-bind:btn-height="temp.data.btnHeight" v-bind:btn-radius="`${temp.data.btnRadius}rpx`"
@@ -205,6 +209,7 @@
                                 v-bind:name="temp.data.name" v-bind:textColor="temp.data.textColor"></u-announcement>
                         </template>
 
+                        <!-- 图文导航 -->
                         <template v-else-if="temp.id === 'nav'">
                             <!-- 新数据 -->
                             <template v-if="temp.data.modeType">
@@ -348,7 +353,9 @@
                         </template>
 
                         <template v-else-if="temp.id === 'empty'">
-                            <app-empty v-bind:height="temp.data.height"
+                            <app-empty v-bind:height="temp.data.height" :marginLeft="temp.data.marginLeft"
+                                :marginRight="temp.data.marginRight" :marginTop="temp.data.marginTop"
+                                :marginBottom="temp.data.marginBottom"
                                 v-bind:background-color="temp.data.background"></app-empty>
                         </template>
 
@@ -812,10 +819,12 @@ export default {
         cloneData(data) {
             return JSON.parse(JSON.stringify(data));
         },
-        // 切换分类
+        // 切换顶部分类
         changeTopNav(index, item) {
+            console.log("changeTopNav item", item);
             item.activeCurrent = index;
             item.list = item.catList[index].goodsList;
+            console.log("changeNav item.list", item.list);
             this.$forceUpdate();
             /////////
             let left = 0;
@@ -829,6 +838,7 @@ export default {
             }
             item.scrollLeft = left - uni.upx2px(750 / 2 - 40) || 0;
         },
+        //切换分类
         changeNav(index) {
             this.nav_active = index;
             this.mp_link_top = false;
@@ -924,7 +934,7 @@ export default {
 }
 
 .vip-card {
-    padding: 0 #{24rpx};
+    padding: 0 24rpx;
 }
 
 //#ifdef MP-ALIPAY
@@ -955,8 +965,9 @@ export default {
     display: inline-block;
     padding-top: 22upx;
     padding-bottom: 7upx;
-    font-size: 32upx;
-    margin-right: 52upx;
+    font-size: 28upx;
+    margin-right: 30upx;
+    margin-left: 30upx;
     white-space: nowrap;
     border-bottom: 4upx solid transparent;
 }
@@ -985,17 +996,17 @@ export default {
         background-color: #ffffff;
         width: 100%;
         height: #{44px};
-        padding: 0 #{30rpx};
+        padding: 0 30rpx;
         overflow-x: auto;
-        border-bottom: #{1rpx} solid #e2e2e2;
+        border-bottom: 1rpx solid #e2e2e2;
 
         .nav-bar-one {
             width: auto;
-            margin-right: #{30rpx};
-            padding: 0 #{15rpx};
+            margin-right: 30rpx;
+            padding: 0 15rpx;
 
             &.active {
-                border-bottom: #{4rpx} solid;
+                border-bottom: 4rpx solid;
             }
         }
 
@@ -1021,7 +1032,7 @@ export default {
     }
 
     &.mp_link_top {
-        margin-top: #{168rpx};
+        margin-top: 168rpx;
     }
 }
 

@@ -7,8 +7,7 @@
                         <text v-for="(item, index) in list" :key="index" :style="{
                             borderBottomColor: tabCurrentIndex === index ? tagColor : 'transparent',
                             color: tabCurrentIndex === index ? catSelectedColor : catUnselectedColor
-                        }" class="app-nav-item"
-                            @click="tabClick(index)">
+                        }" class="app-nav-item" @click="tabClick(index)">
                             {{ item.name }}
                         </text>
                         <view class="box-grow-0" style="width: 1px;height: 1px"></view>
@@ -288,19 +287,19 @@ export default {
 
     .app-nav-item {
         display: inline-block;
-        height: #{88rpx};
-        line-height: #{88rpx};
-        font-size: #{32rpx};
+        height: 88rpx;
+        line-height: 88rpx;
+        font-size: 32rpx;
         color: #353535;
-        margin-left: #{30rpx};
-        margin-right: #{30rpx};
-        border-bottom: #{4rpx} solid;
+        margin-left: 30rpx;
+        margin-right: 30rpx;
+        border-bottom: 4rpx solid;
         white-space: nowrap;
     }
 
     .auto-tab {
-        height: #{88rpx};
-        width: #{750rpx};
+        height: 88rpx;
+        width: 750rpx;
 
         >view {
             //position: absolute;
@@ -369,7 +368,7 @@ export default {
         padding: 0 24rpx 12rpx;
 
         .w-goods-box {
-            padding: 22rpx 0 #{25rpx};
+            padding: 22rpx 0 25rpx;
             background: white;
             margin-top: 12rpx;
             margin-bottom: 20rpx;

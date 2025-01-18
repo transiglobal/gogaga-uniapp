@@ -219,16 +219,16 @@ export default {
 
 .card-list {
     width: 100%;
-    padding-top: #{10rpx};
+    padding-top: 10rpx;
     background-color: #f7f7f7;
 }
 
 .card-item {
-    height: #{180rpx};
-    margin: #{20rpx};
+    height: 180rpx;
+    margin: 20rpx;
     background-color: #fff;
     color: #353535;
-    font-size: #{30rpx};
+    font-size: 30rpx;
     border-radius: 16rpx;
 
     .name {
@@ -236,30 +236,30 @@ export default {
         margin-left: 35rpx;
 
         .is_send {
-            width: #{80rpx};
-            height: #{40rpx};
+            width: 80rpx;
+            height: 40rpx;
             color: #ff4544;
-            font-size: #{20rpx};
+            font-size: 20rpx;
             background-color: #ffecec;
             text-align: center;
-            line-height: #{40rpx};
+            line-height: 40rpx;
             margin: #{16rpx 0 20rpx 0};
         }
     }
 
     .card-img {
-        height: #{88rpx};
-        width: #{88rpx};
+        height: 88rpx;
+        width: 88rpx;
         border-radius: 50%;
         margin-left: 24rpx;
     }
 
     .right-box {
-        margin: #{65rpx} #{35rpx};
+        margin: 65rpx 35rpx;
 
         .card-qr {
-            height: #{50rpx};
-            width: #{50rpx};
+            height: 50rpx;
+            width: 50rpx;
         }
 
         span {
@@ -284,31 +284,31 @@ export default {
 .look-qr {
     position: absolute;
     background-color: #fff;
-    width: #{550rpx};
-    height: #{700rpx};
+    width: 550rpx;
+    height: 700rpx;
     left: 50%;
     margin-left: #{-275rpx};
     top: 20%;
-    border-radius: #{10rpx};
+    border-radius: 10rpx;
     text-align: center;
-    padding: #{50rpx};
-    font-size: #{34rpx};
+    padding: 50rpx;
+    font-size: 34rpx;
     color: #353535;
 }
 
 .look-qr image {
-    margin-top: #{25rpx};
-    height: #{450rpx};
-    width: #{450rpx};
+    margin-top: 25rpx;
+    height: 450rpx;
+    width: 450rpx;
 }
 
 .look-qr button {
-    margin: #{15rpx} auto 0;
-    height: #{60rpx};
-    line-height: #{60rpx};
+    margin: 15rpx auto 0;
+    height: 60rpx;
+    line-height: 60rpx;
     color: #fff;
-    font-size: #{28rpx};
-    width: #{200rpx};
+    font-size: 28rpx;
+    width: 200rpx;
     background-color: #ff4544;
 }
 </style>

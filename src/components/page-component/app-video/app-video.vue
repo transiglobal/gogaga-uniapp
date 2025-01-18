@@ -1,22 +1,18 @@
 <template>
     <view :style="[styleA]">
-        <view class="app-video app-content" :style="{width: calcWidth, height: height}" @click.stop="preventD"
-              id="video">
+        <view class="app-video app-content" :style="{ width: calcWidth, height: height }" @click.stop="preventD"
+            id="video">
             <view class="app-video app-image" @click.stop="play" v-if="!start">
                 <image :style="[styleB]" :src="picUrl" class="app-image" style="width: 100%;height:100%"></image>
                 <view class="app-play app-image">
                     <icon class="app-play-icon" type></icon>
                 </view>
             </view>
-            <video id="myVideo"
-                   @fullscreenchange="fullscreenChange"
-                   v-else
-                   class="app-video video"
-                   @loadedmetadata="getInfo"
-                   :show-mute-btn="true"
-                   :style="[Object.assign({width: calcWidth, height: height},styleB)]"
-                   :autoplay="start" show-center-play-btn @error="error" :muted="hasAuto ? start : false"
-                   :loop="hasCycle" :src="url"></video>
+            <video id="myVideo" @fullscreenchange="fullscreenChange" v-else class="app-video video"
+                @loadedmetadata="getInfo" :show-mute-btn="true"
+                :style="[Object.assign({ width: calcWidth, height: height }, styleB)]" :autoplay="start"
+                show-center-play-btn @error="error" :muted="hasAuto ? start : false" :loop="hasCycle"
+                :src="url"></video>
         </view>
     </view>
 </template>
@@ -76,12 +72,12 @@ export default {
                 return `422rpx`;
             }
         },
-		videoPlay: {
-			type: Boolean,
-			default() {
-				return true;
-			}
-		}
+        videoPlay: {
+            type: Boolean,
+            default() {
+                return true;
+            }
+        }
     },
     methods: {
         getInfo(e) {
@@ -183,13 +179,13 @@ export default {
             },
             immediate: true
         },
-		videoPlay: {
-			handler() {
-				if (this.start) {
-					event.trigger(this.$const.EVENT_VIDEO_END);
-				}
-			}
-		}
+        videoPlay: {
+            handler() {
+                if (this.start) {
+                    event.trigger(this.$const.EVENT_VIDEO_END);
+                }
+            }
+        }
     }
 }
 </script>
@@ -197,8 +193,9 @@ export default {
 <style scoped lang="scss">
 .app-content {
     position: relative;
-	z-index: 1000;
+    z-index: 1000;
 }
+
 .app-video {
     height: 100%;
     width: 100%
@@ -214,8 +211,8 @@ export default {
 }
 
 .app-play-icon {
-    width: #{130rpx};
-    height: #{130rpx};
+    width: 130rpx;
+    height: 130rpx;
     background-image: url("../../../static/image/icon/play.png");
     background-size: 100% 100%;
     position: absolute;

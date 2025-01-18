@@ -2,13 +2,8 @@
     <app-layout>
         <view class="cross-center store-head">
             <view v-if="toSearch" class="search-content">
-                <input class="input"
-                       :value="keyword"
-                       @input="bindInput"
-                       @confirm="bindConfirm"
-                       @blur="beSearch"
-                       confirm-type="search"
-                       :focus="getFocus"/>
+                <input class="input" :value="keyword" @input="bindInput" @confirm="bindConfirm" @blur="beSearch"
+                    confirm-type="search" :focus="getFocus" />
                 <view v-if="keyword.length" @click="cancelPrint" class="main-center cross-center close-word">
                     <icon class="icon-close" type></icon>
                 </view>
@@ -29,7 +24,7 @@ import appShop from "../../components/page-component/app-shop/app-shop.vue";
 
 export default {
     name: "store",
-    components: {appShop},
+    components: { appShop },
     data() {
         return {
             getFocus: false,
@@ -47,7 +42,8 @@ export default {
         }
     },
 
-    onLoad(options) { this.$commonLoad.onload(options);
+    onLoad(options) {
+        this.$commonLoad.onload(options);
         const self = this;
         if (options.book_id) {
             self.url = self.$api.book.store_list;
@@ -55,7 +51,7 @@ export default {
         } else if (options.card_id) {
             self.url = self.$api.card.store;
             self.card_id = options.card_id
-        }else {
+        } else {
             self.url = self.$api.store.list;
             self.goods_id = 0
         }
@@ -162,203 +158,203 @@ export default {
     },
     // #endif
     onReachBottom: function () {
+        const self = this;
+        if (self.args || self.load)
+            return;
+        self.load = true;
+        let page = self.page + 1;
+        let para = {
+            page: page,
+            longitude: self.longitude,
+            latitude: self.latitude,
+            keyword: self.keyword,
+        }
+        if (self.goods_id > 0) {
+            para.goods_id = self.goods_id
+        }
+        if (self.card_id > 0) {
+            para.card_id = self.card_id
+        }
+        self.$request({
+            url: self.url,
+            data: para
+        }).then(info => {
+            if (info.code === 0) {
+                [self.page, self.args, self.list] = [page, info.data.list.length === 0, self.list.concat(self.forMatter(info.data.list))];
+            }
+            self.load = false;
+        });
+    },
+
+    methods: {
+        t(func) {
+            // #ifdef MP-ALIPAY  || H5
+            func();
+            // #endif
+
+            // #ifndef MP-ALIPAY || H5
+            const scope = 'scope.userLocation';
+            uni.authorize({
+                scope,
+                success(res) {
+                    func();
+                },
+                fail(e) {
+                    uni.showModal({
+                        title: '提示',
+                        content: '您好,请先授权地理位置权限',
+                        showCancel: false,
+                        success(res) {
+                            if (res.confirm) {
+                                uni.openSetting({
+                                    success(settingdata) {
+                                        if (settingdata.authSetting[scope]) {
+                                            func();
+                                        }
+                                    }
+                                })
+                            }
+                        }
+                    })
+                }
+            });
+            // #endif
+        },
+        /*
+         * update
+         */
+        forMatter(list) {
+            list.forEach((v, k) => {
+                v.pic_url = v.cover_url;
+                let array = [];
+                for (let i = 0; i < v.score; i++) {
+                    array.push(i);
+                }
+                v.score = array
+            })
+            return list;
+        },
+        //搜索
+        bindConfirm: function (e) {
+            this.loadData();
+        },
+
+        beSearch: function (e) {
+            if (this.keyword.length === 0) {
+                this.toSearch = !this.toSearch;
+                this.getFocus = this.toSearch;
+            }
+        },
+
+        cancelPrint() {
+            this.keyword = '';
+            this.toSearch = false;
+            this.loadData();
+        },
+
+        bindInput: function (e) {
+            this.keyword = e.detail.value;
+        },
+
+        loadData: function () {
             const self = this;
-            if (self.args || self.load)
-                return;
-            self.load = true;
-            let page = self.page + 1;
+
+            self.$showLoading();
             let para = {
-                page: page,
                 longitude: self.longitude,
                 latitude: self.latitude,
                 keyword: self.keyword,
             }
-            if(self.goods_id > 0) {
+            if (self.goods_id > 0) {
                 para.goods_id = self.goods_id
             }
-            if(self.card_id > 0) {
+            if (self.card_id > 0) {
                 para.card_id = self.card_id
             }
             self.$request({
                 url: self.url,
-                data: para
+                data: para,
             }).then(info => {
+                self.$hideLoading();
                 if (info.code === 0) {
-                    [self.page, self.args, self.list] = [page, info.data.list.length === 0, self.list.concat(self.forMatter(info.data.list))];
+                    self.list = self.forMatter(info.data.list);
                 }
-                self.load = false;
-            });
+            }).catch(() => {
+                self.$hideLoading();
+            })
         },
-
-        methods: {
-            t(func) {
-                // #ifdef MP-ALIPAY  || H5
-                func();
-                // #endif
-
-                // #ifndef MP-ALIPAY || H5
-                const scope = 'scope.userLocation';
-                uni.authorize({
-                    scope,
-                    success(res) {
-                        func();
-                    },
-                    fail(e) {
-                        uni.showModal({
-                            title: '提示',
-                            content: '您好,请先授权地理位置权限',
-                            showCancel: false,
-                            success(res) {
-                                if (res.confirm) {
-                                    uni.openSetting({
-                                        success(settingdata) {
-                                            if (settingdata.authSetting[scope]) {
-                                                func();
-                                            }
-                                        }
-                                    })
-                                }
-                            }
-                        })
-                    }
-                });
-                // #endif
-            },
-            /*
-             * update
-             */
-            forMatter(list) {
-                list.forEach((v, k) => {
-                    v.pic_url = v.cover_url;
-                    let array = [];
-                    for (let i = 0; i < v.score; i++) {
-                        array.push(i);
-                    }
-                    v.score = array
-                })
-                return list;
-            },
-            //搜索
-            bindConfirm: function (e) {
-                this.loadData();
-            },
-
-            beSearch: function (e) {
-                if (this.keyword.length === 0) {
-                    this.toSearch = !this.toSearch;
-                    this.getFocus = this.toSearch;
-                }
-            },
-
-            cancelPrint() {
-                this.keyword = '';
-                this.toSearch = false;
-                this.loadData();
-            },
-
-            bindInput: function (e) {
-                this.keyword = e.detail.value;
-            },
-
-            loadData: function () {
-                const self = this;
-
-                self.$showLoading();
-                let para = {
-                    longitude: self.longitude,
-                    latitude: self.latitude,
-                    keyword: self.keyword,
-                }
-                if(self.goods_id > 0) {
-                    para.goods_id = self.goods_id
-                }
-                if(self.card_id > 0) {
-                    para.card_id = self.card_id
-                }
-                self.$request({
-                    url: self.url,
-                    data: para,
-                }).then(info => {
-                    self.$hideLoading();
-                    if (info.code === 0) {
-                        self.list = self.forMatter(info.data.list);
-                    }
-                }).catch(() => {
-                    self.$hideLoading();
-                })
-            },
-        }
     }
+}
 </script>
 
 <style scoped lang="scss">
-    .store-head {
-        height: #{88rpx};
+.store-head {
+    height: 88rpx;
+    width: 100%;
+
+    .search-content {
+        height: 56rpx;
+        border-radius: 28rpx;
+        background: #fff;
+        position: relative;
         width: 100%;
+        margin: 0 24rpx;
+        padding-left: 24rpx;
 
-        .search-content {
-            height: #{56rpx};
-            border-radius: #{28rpx};
-            background: #fff;
-            position: relative;
-            width: 100%;
-            margin: 0 #{24rpx};
-            padding-left: #{24rpx};
+        .input {
+            height: 56rpx;
+            border-radius: 28rpx;
+            color: #353535;
+            width: 90%;
+            background-color: #ffffff;
+        }
 
-            .input {
-                height: #{56rpx};
-                border-radius: #{28rpx};
-                color: #353535;
-                width: 90%;
-                background-color: #ffffff;
-            }
+        .icon-search {
+            background-image: url("../../static/image/icon/icon-search.png");
+            height: 24rpx;
+            width: 24rpx;
+            background-size: 100% auto;
+            margin-right: 10rpx;
+            background-repeat: no-repeat;
+        }
 
-            .icon-search {
-                background-image: url("../../static/image/icon/icon-search.png");
-                height: #{24rpx};
-                width: #{24rpx};
-                background-size: 100% auto;
-                margin-right: #{10rpx};
+        .close-word {
+            height: 56rpx;
+            width: 70rpx;
+            position: absolute;
+            right: 0;
+            top: 0;
+            z-index: 20;
+
+            .icon-close {
+                background-image: url("../../static/image/icon/icon-close.png");
                 background-repeat: no-repeat;
+                background-size: 100% auto;
+                height: 25rpx;
+                width: 25rpx;
             }
-
-            .close-word {
-                height: #{56rpx};
-                width: #{70rpx};
-                position: absolute;
-                right: 0;
-                top: 0;
-                z-index: 20;
-
-                .icon-close {
-                    background-image: url("../../static/image/icon/icon-close.png");
-                    background-repeat: no-repeat;
-                    background-size: 100% auto;
-                    height: #{25rpx};
-                    width: #{25rpx};
-                }
-            }
-        }
-
-        .search-text {
-            color: #b2b2b2;
-            font-size: #{24rpx};
-            margin: 0 #{5rpx};
-        }
-
-        .store-search {
-            background-color: #ddd;
-            border-radius: 0 #{10rpx} #{10rpx} 0;
-            padding: 0 #{20rpx};
-        }
-
-        .store-icon {
-            margin-bottom: #{10rpx};
-            margin-right: #{10rpx};
         }
     }
 
-    .shop-list {
-        background: #FFFFFF;
+    .search-text {
+        color: #b2b2b2;
+        font-size: 24rpx;
+        margin: 0 5rpx;
     }
+
+    .store-search {
+        background-color: #ddd;
+        border-radius: 0 10rpx 10rpx 0;
+        padding: 0 20rpx;
+    }
+
+    .store-icon {
+        margin-bottom: 10rpx;
+        margin-right: 10rpx;
+    }
+}
+
+.shop-list {
+    background: #FFFFFF;
+}
 </style>

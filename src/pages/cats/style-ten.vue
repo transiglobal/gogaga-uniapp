@@ -101,8 +101,8 @@ export default {
 }
 
 .advert_pic {
-    width: #{500rpx};
-    height: #{184rpx};
+    width: 500rpx;
+    height: 184rpx;
     margin: #{20upx 24upx 20upx 0};
 }
 

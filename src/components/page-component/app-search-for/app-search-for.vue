@@ -1,10 +1,12 @@
 <template>
-    <view class="app-view" :style="{backgroundColor: newData.background}">
+    <view class="app-view" :style="{ backgroundColor: newData.background }">
         <view class="jump dir-left-nowrap main-center cross-center" @click="jump_route()">
-            <view class="input main-center" :style="{backgroundColor: newData.color, borderRadius: `${newData.radius}rpx`,color: `${newData.textColor}`}">
-                <view class="app-text-search dir-left-nowrap cross-center" :style="{color: `${newData.textColor}`}" :class="[`${newData.textPosition === 'center' ? 'main-center' : 'main-left'}`]">
+            <view class="input main-center"
+                :style="{ backgroundColor: newData.color, borderRadius: `${newData.radius}rpx`, color: `${newData.textColor}` }">
+                <view class="app-text-search dir-left-nowrap cross-center" :style="{ color: `${newData.textColor}` }"
+                    :class="[`${newData.textPosition === 'center' ? 'main-center' : 'main-left'}`]">
                     <view class="app-icon"></view>
-                    <text>{{newData.placeholder}}</text>
+                    <text>{{ newData.placeholder }}</text>
                 </view>
             </view>
         </view>
@@ -25,7 +27,7 @@ export default {
         },
         value: {
             type: Object,
-            default: function() {
+            default: function () {
                 return {
                     background: `#efeff4`,
                     color: '#ffffff',
@@ -52,9 +54,9 @@ export default {
     },
     methods: {
         jump_route() {
-            console.log(this.p,111);
+            console.log(this.p, 111);
             let url = '/pages/search/search';
-            if(this.p) {
+            if (this.p) {
                 url += this.p
             }
             uni.navigateTo({
@@ -70,34 +72,38 @@ export default {
     width: 100%;
     height: 100%;
 }
+
 .app-view {
-    height: #{88rpx};
-    width: #{750rpx};
+    height: 88rpx;
+    width: 750rpx;
     position: relative;
     border-radius: 0;
     border: none;
 }
+
 .app-text-search {
     z-index: 1000;
-    width: #{704rpx};
-    height: #{58rpx};
-    line-height: #{58rpx};
+    width: 704rpx;
+    height: 58rpx;
+    line-height: 58rpx;
 }
+
 .app-text-search text {
-    font-size: #{26rpx};
+    font-size: 26rpx;
 }
+
 .app-icon {
-    margin-right: #{12rpx};
-    margin-left: #{12rpx};
-    width: #{25rpx};
-    height: #{25rpx};
+    margin-right: 12rpx;
+    margin-left: 12rpx;
+    width: 25rpx;
+    height: 25rpx;
     background-size: 100% 100%;
     background-image: url("../../../static/image/icon/search.png");
 }
 
 .input {
-    height: #{58rpx};
-    width: #{704rpx};
-    border: #{1rpx} solid #dcdfe6;
+    height: 58rpx;
+    width: 704rpx;
+    border: 1rpx solid #dcdfe6;
 }
 </style>

@@ -1,97 +1,52 @@
 <template>
-	<app-layout>
+    <app-layout>
         <view v-if="!goods || !getTheme" class="u-goods-detail"></view>
-		<view class="goods" v-if="goods && getTheme.color">
-			<view class="page-width">
-				<app-goods-banner
-					v-bind:picList="goods.pic_url"
-					v-bind:videoUrl="goods.video_url"
-					v-bind:isCart="false"
-                    v-bind:goods_id="goods_id"
-					sign="gift"
-                    v-bind:share="goods.share"
-				></app-goods-banner>
-			</view>
-            <bd-info
-                :theme="getTheme"
-                :name="goods.name"
-                :is-negotiable="goods.is_negotiable"
-                :subtitle="goods.subtitle"
-                :level-show="goods.level_show"
-                :price="goods.price"
-                :original-price="goods.original_price"
-                :price-max="goods.price_max"
-                :price-min="goods.price_min"
-                :price-member-max="goods.price_member_max"
-                :price-member-min="goods.price_member_min"
-                :discount='discount'
-                :is-vip-card-user="is_vip_card_user"
-                :sales="goods.sales"
-                :unit="goods.unit"
-                :is-sales="goods.is_sales"
-                :is-vip="is_vip"
-                :flash-sale="flash_sale"
-                :goods-id="goods.id"
-                :extra-quick-share="goods.extra_quick_share"
-                :has-poster-nav="true"
-                v-bind:goods="goods"
-                :is-show-share="false"
-                @share="hShareAppMessage"
-				:limit-buy="goods.limit_buy"
-				:min-number="goods.min_number"
-            >
+        <view class="goods" v-if="goods && getTheme.color">
+            <view class="page-width">
+                <app-goods-banner v-bind:picList="goods.pic_url" v-bind:videoUrl="goods.video_url" v-bind:isCart="false"
+                    v-bind:goods_id="goods_id" sign="gift" v-bind:share="goods.share"></app-goods-banner>
+            </view>
+            <bd-info :theme="getTheme" :name="goods.name" :is-negotiable="goods.is_negotiable"
+                :subtitle="goods.subtitle" :level-show="goods.level_show" :price="goods.price"
+                :original-price="goods.original_price" :price-max="goods.price_max" :price-min="goods.price_min"
+                :price-member-max="goods.price_member_max" :price-member-min="goods.price_member_min"
+                :discount='discount' :is-vip-card-user="is_vip_card_user" :sales="goods.sales" :unit="goods.unit"
+                :is-sales="goods.is_sales" :is-vip="is_vip" :flash-sale="flash_sale" :goods-id="goods.id"
+                :extra-quick-share="goods.extra_quick_share" :has-poster-nav="true" v-bind:goods="goods"
+                :is-show-share="false" @share="hShareAppMessage" :limit-buy="goods.limit_buy"
+                :min-number="goods.min_number">
                 <!--  #ifdef H5 -->
                 <button slot="share" @click="hShareAppMessage" class="bd-share" open-type="share">
-                <!--  #endif -->
-                <!--  #ifdef MP -->
-                <button slot="share" class="bd-share" open-type="share">
-                <!--  #endif -->
+                    <!--  #endif -->
+                    <!--  #ifdef MP -->
+                    <button slot="share" class="bd-share" open-type="share">
+                        <!--  #endif -->
                         <image src="/plugins/gift/image/begging-gift.png"></image>
-                <!--  #ifdef MP -->
-                </button>
-                <!--  #endif -->
-                <!--  #ifdef H5 -->
+                        <!--  #ifdef MP -->
+                    </button>
+                    <!--  #endif -->
+                    <!--  #ifdef H5 -->
                 </button>
                 <!--  #endif -->
             </bd-info>
             <bd-coupon @change="setCoupon" :theme="getTheme" :coupons="goods.goods_coupon_center"></bd-coupon>
-            <bd-xbc
-                :coAttr="is_open"
-                :attr-list="selectAttr.attr_list"
-                :type="goods.type"
-                :guarantee-title="goods.guarantee_title"
-                :guarantee-pic="goods.guarantee_pic"
-                :param_content="goods.param_content"
-                :param_name="goods.param_name"
-                :services="goods.services"
-                :attr-groups="goods.attr_groups"
-                :goods-stock="goods.goods_stock"
-                @openAttr="clickAttr"
-            ></bd-xbc>
-            <bd-hc
-                :integral="goods.goods_marketing_award&&goods.goods_marketing_award.integral"
-                :coupon="goods.goods_marketing_award&&goods.goods_marketing_award.coupon"
+            <bd-xbc :coAttr="is_open" :attr-list="selectAttr.attr_list" :type="goods.type"
+                :guarantee-title="goods.guarantee_title" :guarantee-pic="goods.guarantee_pic"
+                :param_content="goods.param_content" :param_name="goods.param_name" :services="goods.services"
+                :attr-groups="goods.attr_groups" :goods-stock="goods.goods_stock" @openAttr="clickAttr"></bd-xbc>
+            <bd-hc :integral="goods.goods_marketing_award && goods.goods_marketing_award.integral"
+                :coupon="goods.goods_marketing_award && goods.goods_marketing_award.coupon"
                 :card="goods.goods_marketing_award && goods.goods_marketing_award.card"
-                :balance="goods.goods_marketing_award&&goods.goods_marketing_award.balance"
-                :theme="getTheme"
-            ></bd-hc>
-            <bd-kb
-                :limit="goods.goods_marketing && goods.goods_marketing.limit"
-                :express="goods.express"
+                :balance="goods.goods_marketing_award && goods.goods_marketing_award.balance" :theme="getTheme"></bd-hc>
+            <bd-kb :limit="goods.goods_marketing && goods.goods_marketing.limit" :express="goods.express"
                 :shipping="goods.goods_marketing && goods.goods_marketing.shipping"
-                :pickup="goods.goods_marketing && goods.goods_marketing.pickup"
-            ></bd-kb>
+                :pickup="goods.goods_marketing && goods.goods_marketing.pickup"></bd-kb>
             <bd-comments :goods-id="goods.id"></bd-comments>
             <bd-detail :detail="goods.detail"></bd-detail>
-			<!-- 相关推荐 -->
-			<view class="app-recommend" v-if="goods_list.length > 0">
-                <app-goods-recommend :comment-style="comment_style"
-                                     :goods-list="goods_list"
-                                     :sureCart="true"
-                                     :newList="true"
-                                     :showSales="true"
-                                     :theme="getTheme"
-                ></app-goods-recommend>
+            <!-- 相关推荐 -->
+            <view class="app-recommend" v-if="goods_list.length > 0">
+                <app-goods-recommend :comment-style="comment_style" :goods-list="goods_list" :sureCart="true"
+                    :newList="true" :showSales="true" :theme="getTheme"></app-goods-recommend>
             </view>
             <!-- 底部空格 -->
             <view class="safe-area-inset-bottom">
@@ -100,37 +55,17 @@
             <!-- 底部按钮 -->
             <view v-if="is_open == 1" class="safe-area-inset-bottom u-bottom-fixed">
                 <view v-if="full_reduce">
-                    <app-goods-full-reduce
-                        :theme="getTheme"
-                        :full_reduce="full_reduce"
-                        sign="gift"
-                    >
+                    <app-goods-full-reduce :theme="getTheme" :full_reduce="full_reduce" sign="gift">
                     </app-goods-full-reduce>
                 </view>
-                <bottom-button
-                    :name="goods.name"
-                    :url="webUrl"
-                    v-bind:theme="getTheme"
-                    v-bind:attr_bool="attr_bool"
-                    v-bind:goods_stock="goods.goods_stock"
-                    v-on:attrSwitch="clickAttr"
-                    v-bind:join_disabled="join_disabled"
-                ></bottom-button>
+                <bottom-button :name="goods.name" :url="webUrl" v-bind:theme="getTheme" v-bind:attr_bool="attr_bool"
+                    v-bind:goods_stock="goods.goods_stock" v-on:attrSwitch="clickAttr"
+                    v-bind:join_disabled="join_disabled"></bottom-button>
             </view>
             <!--快捷导航-->
             <app-quick-navigation></app-quick-navigation>
-            <u-attr
-                v-model="attrShow"
-                :theme="getTheme"
-                :is_show_left="false"
-                :checked="selectAttr"
-                @check="onAttr"
-                :rightFunc="true"
-                @rightFunc="pay"
-                v-bind:goods="goods"
-                sign="gift"
-                rightText="加入礼包"
-            >
+            <u-attr v-model="attrShow" :theme="getTheme" :is_show_left="false" :checked="selectAttr" @check="onAttr"
+                :rightFunc="true" @rightFunc="pay" v-bind:goods="goods" sign="gift" rightText="加入礼包">
             </u-attr>
         </view>
         <app-close v-if="showClose" :modal="false" @update="getMall"></app-close>
@@ -138,7 +73,7 @@
 </template>
 
 <script>
-import {mapState,mapGetters} from 'vuex';
+import { mapState, mapGetters } from 'vuex';
 import appGoodsBanner from '../../../components/page-component/goods/app-goods-banner.vue';
 import appGoodsRecommend from "@/components/page-component/app-goods-recommend/app-goods-recommend.vue";
 import bottomButton from '../components/goods/bottom-button.vue';
@@ -191,7 +126,8 @@ export default {
             discount: null
         }
     },
-    onLoad(options) { this.$commonLoad.onload(options);
+    onLoad(options) {
+        this.$commonLoad.onload(options);
         this.webUrl = '/plugins/gift/goods/goods?id=' + options.id;
         this.goods_id = options.id;
         if (options.mch_id) {
@@ -228,7 +164,7 @@ export default {
         // 分享朋友圈beta
         return this.$shareTimeline({
             title: this.ask_gift,
-			imageUrl: this.goods.pic_url[0].pic_url,
+            imageUrl: this.goods.pic_url[0].pic_url,
             query: {
                 id: this.goods_id,
                 is_share: 1,
@@ -264,7 +200,7 @@ export default {
         clickAttr() {
             this.attrShow = true;
         },
-        onAttr({item}) {
+        onAttr({ item }) {
             // if (!item && !item.attr_list) return;
             this.selectAttr = item;
             let attr_str = ``;
@@ -318,11 +254,11 @@ export default {
                         }
                     }
                 }
-        } catch (e) {
-            this.$utils.hideLoading();
-            throw new Error(e);
-        }
-    },
+            } catch (e) {
+                this.$utils.hideLoading();
+                throw new Error(e);
+            }
+        },
         // 请求配置
         async requestConfig() {
             this.$utils.showLoading();
@@ -423,7 +359,7 @@ export default {
     computed: {
         ...mapState('gift', {
             theme: state => state.theme,
-			theme_id: state => state.theme_id
+            theme_id: state => state.theme_id
         }),
         ...mapState('mallConfig', {
             mall: state => state.mall
@@ -443,7 +379,7 @@ export default {
         bdDetail,
         bdComments,
         appClose,
-		'app-quick-navigation': appQuickNavigation
+        'app-quick-navigation': appQuickNavigation
     },
 }
 </script>
@@ -457,7 +393,7 @@ export default {
     background-color: #f7f7f7;
 
     .goods-subtitle {
-        padding: 0 #{24rpx};
+        padding: 0 24rpx;
         font-size: 24rpx;
         background-color: #ffffff;
         color: #999999;
@@ -470,9 +406,7 @@ export default {
     }
 
     /*详情 评价*/
-    .detailed-evaluation {
-
-    }
+    .detailed-evaluation {}
 
     /*超级会员卡*/
     .vip-card {
@@ -491,8 +425,7 @@ export default {
     }
 
     /*空格*/
-    .empty {
-    }
+    .empty {}
 
     .u-bottom-height-0 {
         height: 110upx;

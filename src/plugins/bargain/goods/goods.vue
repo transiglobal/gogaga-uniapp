@@ -2,57 +2,49 @@
     <app-layout>
         <view v-if="!bargain" class="u-goods-detail"></view>
         <template v-if="bargain">
-            <app-goods-banner :pic-list="bargain.pic_url" :share="bargain.share"
-                              :goods_id="bargain.goods_id"
-                              sign="bargain"
-                              :video-url="bargain.video_url"></app-goods-banner>
+            <app-goods-banner :pic-list="bargain.pic_url" :share="bargain.share" :goods_id="bargain.goods_id"
+                sign="bargain" :video-url="bargain.video_url"></app-goods-banner>
             <view v-if="begin_list || end_list" class="main-center cross-center time-bg">
-                <app-plugin-time-bar
-                    :theme="getTheme"
-                    :day="begin_list ? begin_list.d : end_list.d"
-                    :hour="begin_list ? begin_list.h : end_list.h"
-                    :minute="begin_list ? begin_list.m : end_list.m"
-                    :second="begin_list ? begin_list.s : end_list.s"
-                    :start_begin="begin_list ? '距活动开始' : '距活动结束'"
-                >
+                <app-plugin-time-bar :theme="getTheme" :day="begin_list ? begin_list.d : end_list.d"
+                    :hour="begin_list ? begin_list.h : end_list.h" :minute="begin_list ? begin_list.m : end_list.m"
+                    :second="begin_list ? begin_list.s : end_list.s" :start_begin="begin_list ? '距活动开始' : '距活动结束'">
                 </app-plugin-time-bar>
             </view>
             <view class="goods" v-if="bargain">
-                <view class="t-omit-three name">{{bargain.name}}</view>
+                <view class="t-omit-three name">{{ bargain.name }}</view>
                 <view v-if="bargain.subtitle" class="goods-subtitle">
-                    <view class="t-omit-three">{{bargain.subtitle}}</view>
+                    <view class="t-omit-three">{{ bargain.subtitle }}</view>
                 </view>
                 <view class="dir-left-nowrap cross-center">
                     <view class="detail box-grow-1 dir-top-nowrap">
                         <view class="box-grow-0 dir-left-nowrap cross-bottom end">
                             <view>最低</view>
-                            <view :style="{'color': getTheme.color,'font-family': 'Alibaba'}">￥</view>
-                            <view class="price" :style="{'color': getTheme.color,'font-family': 'Alibaba'}">{{bargain.min_price}}</view>
-                            <view class="del" v-if="isUnderlinePirce == 1">原价{{bargain.price}}</view>
+                            <view :style="{ 'color': getTheme.color, 'font-family': 'Alibaba' }">￥</view>
+                            <view class="price" :style="{ 'color': getTheme.color, 'font-family': 'Alibaba' }">
+                                {{ bargain.min_price }}</view>
+                            <view class="del" v-if="isUnderlinePirce == 1">原价{{ bargain.price }}</view>
                         </view>
                         <view class="box-grow-0 num dir-left-nowrap">
-                            <view>库存:{{bargain.stock}}{{bargain.unit}}</view>
-                            <view>已有{{bargain.join_num}}人参与砍价</view>
+                            <view>库存:{{ bargain.stock }}{{ bargain.unit }}</view>
+                            <view>已有{{ bargain.join_num }}人参与砍价</view>
                         </view>
                     </view>
-                    <view @click="shareClick" :style="{'background-color': getTheme.background}" class="share dir-left-nowrap main-center cross-center box-grow-0">
+                    <view @click="shareClick" :style="{ 'background-color': getTheme.background }"
+                        class="share dir-left-nowrap main-center cross-center box-grow-0">
                         <image class="bd-icon box-grow-0" src="/static/image/icon/icon-share-white.png"></image>
                         <view class="box-grow-0">分享</view>
                     </view>
                     <view>
-                        <app-share-qr-code :url="poster + `&goods_id=` + goods_id"
-                                           v-model="shareShow"
-                                           :has-poster-nav="true"
-                                           :poster-config="poster_config + `&goods_id=` + goods_id"
-                                           :poster-generate="poster_generate + `&goods_id=` + goods_id"
-                                           :goods="bargain"
-                                           @share="shareMessage"
-                        ></app-share-qr-code>
+                        <app-share-qr-code :url="poster + `&goods_id=` + goods_id" v-model="shareShow"
+                            :has-poster-nav="true" :poster-config="poster_config + `&goods_id=` + goods_id"
+                            :poster-generate="poster_generate + `&goods_id=` + goods_id" :goods="bargain"
+                            @share="shareMessage"></app-share-qr-code>
                     </view>
                 </view>
-				<view>
-					<bd-info-extra :theme="getTheme" :goods="bargain" :unit="bargain.unit" :min-number="0" :limit-buy="bargain.limit_buy"></bd-info-extra>
-				</view>
+                <view>
+                    <bd-info-extra :theme="getTheme" :goods="bargain" :unit="bargain.unit" :min-number="0"
+                        :limit-buy="bargain.limit_buy"></bd-info-extra>
+                </view>
             </view>
             <view class="attr-box">
                 <view class="attr dir-left-nowrap">
@@ -61,32 +53,20 @@
                     </view>
                     <view class="box-grow-1 right dir-left-wrap">
                         <view class="attr-item" v-for="(item, index) in bargain.select_attr_group" :key="index">
-                            {{item.attr_group_name + ':' + item.attr_name}}
+                            {{ item.attr_group_name + ':' + item.attr_name }}
                         </view>
                     </view>
                 </view>
             </view>
             <bd-coupon @change="setCoupon" :theme="getTheme" :coupons="bargain.goods_coupon_center"></bd-coupon>
-            <bd-xbc
-                :guarantee-title="bargain.guarantee_title"
-                :guarantee-pic="bargain.guarantee_pic"
-                :param_content="bargain.param_content"
-                :param_name="bargain.param_name"
-                :services="bargain.service"
-            ></bd-xbc>
-            <bd-hc
-                :integral="bargain.goods_marketing_award.integral"
-                :coupon="bargain.goods_marketing_award.coupon"
-                :card="bargain.goods_marketing_award.card"
-                :balance="bargain.goods_marketing_award.balance"
-                :theme="getTheme"
-            ></bd-hc>
-            <bd-kb
-                :limit="bargain.goods_marketing.limit"
-                :express="bargain.express"
-                :shipping="bargain.goods_marketing.shipping"
-                :pickup="bargain.goods_marketing.pickup"
-            ></bd-kb>
+            <bd-xbc :guarantee-title="bargain.guarantee_title" :guarantee-pic="bargain.guarantee_pic"
+                :param_content="bargain.param_content" :param_name="bargain.param_name"
+                :services="bargain.service"></bd-xbc>
+            <bd-hc :integral="bargain.goods_marketing_award.integral" :coupon="bargain.goods_marketing_award.coupon"
+                :card="bargain.goods_marketing_award.card" :balance="bargain.goods_marketing_award.balance"
+                :theme="getTheme"></bd-hc>
+            <bd-kb :limit="bargain.goods_marketing.limit" :express="bargain.express"
+                :shipping="bargain.goods_marketing.shipping" :pickup="bargain.goods_marketing.pickup"></bd-kb>
             <app-limit-model v-model="show" :show-data="showData"></app-limit-model>
             <view class="activity goods-margin" v-if="bargain.bargain_info">
                 <view class="dir-left-nowrap cross-center">
@@ -102,8 +82,8 @@
                             </view>
                         </view>
 
-                        <view v-if="bargain.bargain_info.now_price == bargain.bargain_info.min_price"
-                              class="yellow">已砍至最低价，赶快优惠购买吧！
+                        <view v-if="bargain.bargain_info.now_price == bargain.bargain_info.min_price" class="yellow">
+                            已砍至最低价，赶快优惠购买吧！
                         </view>
                         <view class="yellow" v-else>快让你的好友助你一臂之力！</view>
                     </view>
@@ -112,16 +92,15 @@
                     <view class="current">当前价￥{{ bargain.bargain_info.now_price }}</view>
                 </view>
                 <view class='progress-box'>
-                    <view class='progress-view' :style="{width:bargain.bargain_info.bargain_price_per+'%'}"></view>
+                    <view class='progress-view' :style="{ width: bargain.bargain_info.bargain_price_per + '%' }"></view>
                 </view>
                 <view class='dir-left-nowrap price'>
                     <view class='box-grow-1'>原价￥{{ bargain.bargain_info.price }}</view>
                     <view class='box-grow-0'>底价￥{{ bargain.bargain_info.min_price }}</view>
                 </view>
                 <view class='info'>
-                    <scroll-view class="user-scroll" scroll-y scroll-into-view="user"
-                                 scroll-with-animation="true">
-                        <block v-for="(v,k) in bargain.bargain_info.list" :key="k">
+                    <scroll-view class="user-scroll" scroll-y scroll-into-view="user" scroll-with-animation="true">
+                        <block v-for="(v, k) in bargain.bargain_info.list" :key="k">
                             <view class="item dir-left-nowrap cross-center">
                                 <image class='box-grow-0' :src="v.avatar" load-lazy></image>
                                 <view class="box-grow-1 dir-left-nowrap cross-center">
@@ -140,10 +119,10 @@
                 <view>砍价流程</view>
             </view>
             <view class="circuit-value dir-left-nowrap main-center">
-                <block v-for="(v,k) in circuit" :key="k">
+                <block v-for="(v, k) in circuit" :key="k">
                     <view class="cross-center dir-top-nowrap">
                         <image :src="v.url" :class="v.name ? 'icon-circuit-i' : 'icon-circuit-j'"></image>
-                        <view class="box-grow-0 name">{{v.name}}</view>
+                        <view class="box-grow-0 name">{{ v.name }}</view>
                     </view>
                 </block>
             </view>
@@ -152,8 +131,8 @@
                 <view>活动说明</view>
             </view>
             <view class="activity-time">
-                <view>本活动开始时间{{bargain.begin_time}}</view>
-                <view>本活动结束时间{{bargain.end_time}}</view>
+                <view>本活动开始时间{{ bargain.begin_time }}</view>
+                <view>本活动结束时间{{ bargain.end_time }}</view>
             </view>
             <view class="circuit-label goods-margin dir-left-nowrap cross-center">
                 <icon class="icon-circuit" type></icon>
@@ -171,18 +150,28 @@
                 <view class="bargain-goods-bottom main-center cross-center">
                     <block v-if="bargain.bargain_info">
                         <block v-if="bargain.bargain_info.min_price < bargain.bargain_info.now_price">
-                            <view @click="submit" class="btn shop" :style="{'background-color': getTheme.background_s,'color': getTheme.secondary_text}">立即购买</view>
-                            <view @click="bargainFriend" class="btn friend" :class="getTheme.key === 'a' ? 'default-friend' : ''"
-                                  :style="{'background-color': getTheme.key != 'a' ? getTheme.background : '','color': getTheme.key != 'a' ? getTheme.main_text : '#ffffff'}">找人帮砍</view>
+                            <view @click="submit" class="btn shop"
+                                :style="{ 'background-color': getTheme.background_s, 'color': getTheme.secondary_text }">
+                                立即购买</view>
+                            <view @click="bargainFriend" class="btn friend"
+                                :class="getTheme.key === 'a' ? 'default-friend' : ''"
+                                :style="{ 'background-color': getTheme.key != 'a' ? getTheme.background : '', 'color': getTheme.key != 'a' ? getTheme.main_text : '#ffffff' }">
+                                找人帮砍</view>
                         </block>
-                        <view v-else @click="submit" class="btn" :class="getTheme.key === 'a' ? 'default-btn' : ''" :style="{'background-color': getTheme.key != 'a' ? getTheme.background : '','color': getTheme.main_text}">立即购买</view>
+                        <view v-else @click="submit" class="btn" :class="getTheme.key === 'a' ? 'default-btn' : ''"
+                            :style="{ 'background-color': getTheme.key != 'a' ? getTheme.background : '', 'color': getTheme.main_text }">
+                            立即购买</view>
                     </block>
                     <block v-else>
                         <view v-if="bargain.stock == 0" class="btn" style="background: #CDCDCD;color: #fff;">已售罄</view>
-                        <view v-else-if="compareTime === 'no-start'" class="btn" style="background: #CDCDCD;color: #fff;">未开始
+                        <view v-else-if="compareTime === 'no-start'" class="btn"
+                            style="background: #CDCDCD;color: #fff;">未开始
                         </view>
-                        <view v-else-if="compareTime === 'end'" class="btn" style="background: #CDCDCD;color: #fff;">已结束</view>
-                        <view v-else @click="subscribe" class="btn" :class="getTheme.key === 'a' ? 'default-btn' : ''" :style="{'background-color': getTheme.key != 'a' ? getTheme.background : '','color': getTheme.main_text}">立即砍价
+                        <view v-else-if="compareTime === 'end'" class="btn" style="background: #CDCDCD;color: #fff;">已结束
+                        </view>
+                        <view v-else @click="subscribe" class="btn" :class="getTheme.key === 'a' ? 'default-btn' : ''"
+                            :style="{ 'background-color': getTheme.key != 'a' ? getTheme.background : '', 'color': getTheme.main_text }">
+                            立即砍价
                         </view>
                     </block>
                 </view>
@@ -196,7 +185,7 @@
 
 <script>
 
-import {mapGetters, mapState} from 'vuex';
+import { mapGetters, mapState } from 'vuex';
 import appQuickNavigation from "../../../components/page-component/app-quick-navigation/app-quick-navigation";
 import appRichText from "../../../components/basic-component/app-rich/parse.vue";
 import appGoodsBanner from "../../../components/page-component/goods/app-goods-banner.vue";
@@ -247,7 +236,7 @@ export default {
         }),
         compareTime() {
             if (this.bargain) {
-                let {begin_time, end_time} = this.bargain;
+                let { begin_time, end_time } = this.bargain;
 
                 function getStamp(time = '') {
                     if (time) {
@@ -320,8 +309,9 @@ export default {
             poster_config: this.$api.bargain.poster_config,
             poster_generate: this.$api.bargain.poster_generate,
         }
-        },
-    onLoad(options) { this.$commonLoad.onload(options);
+    },
+    onLoad(options) {
+        this.$commonLoad.onload(options);
         // #ifdef MP-WEIXIN
         wx.showShareMenu({
             menus: ['shareAppMessage', 'shareTimeline']
@@ -358,7 +348,7 @@ export default {
                     func();
                 }, 1000);
             } else {
-                uni.showToast({icon: 'none', title: info.msg});
+                uni.showToast({ icon: 'none', title: info.msg });
                 uni.navigateBack();
             }
         }).catch(() => {
@@ -368,7 +358,7 @@ export default {
 
     onShow() {
         this.showClose = false;
-        setTimeout(()=>{
+        setTimeout(() => {
             this.showClose = true;
         })
     },
@@ -392,7 +382,7 @@ export default {
     },
     // #endif
     methods: {
-        shareMessage(s = false){
+        shareMessage(s = false) {
             return this.$shareAppMessage({
                 title: this.bargain.goods.app_share_title ? this.bargain.goods.app_share_title : this.bargain.name,
                 path: '/plugins/bargain/goods/goods',
@@ -407,7 +397,7 @@ export default {
             this.is_open = e.is_open == 1 ? true : false;
         },
         bargainFriend() {
-            uni.navigateTo({url: '/plugins/bargain/activity/activity?id=' + this.bargain.bargain_info.bargain_order_id});
+            uni.navigateTo({ url: '/plugins/bargain/activity/activity?id=' + this.bargain.bargain_info.bargain_order_id });
         },
         setTimeStart: function (e) {
             let time = e.replace(/-/g, '/');
@@ -432,13 +422,13 @@ export default {
 
         subscribe: function () {
             const self = this;
-			if (typeof this.bargain.limit_buy !== 'undefined' && this.bargain.limit_buy.status == 1 && this.bargain.limit_buy.rest_number < 1) {
-				this.$tips.showToast({
-					title: this.bargain.limit_buy.text,
-					icon: 'none'
-				});
-				return false;
-			}
+            if (typeof this.bargain.limit_buy !== 'undefined' && this.bargain.limit_buy.status == 1 && this.bargain.limit_buy.rest_number < 1) {
+                this.$tips.showToast({
+                    title: this.bargain.limit_buy.text,
+                    icon: 'none'
+                });
+                return false;
+            }
             this.$subscribe(this.bargain.template_message).then(res => {
                 self.save();
             }).catch(() => {
@@ -463,7 +453,7 @@ export default {
                         this.showData = info.data;
                         this.show = true;
                     } else {
-                        uni.showToast({icon: 'none', title: info.msg});
+                        uni.showToast({ icon: 'none', title: info.msg });
                     }
                 }
             }).catch(e => {
@@ -494,7 +484,7 @@ export default {
                     })
                 } else {
                     self.$hideLoading();
-                    uni.showToast({icon: 'none', title: info.msg});
+                    uni.showToast({ icon: 'none', title: info.msg });
                 }
             }).catch(e => {
                 self.$hideLoading();
@@ -534,354 +524,365 @@ export default {
 </script>
 
 <style scoped lang="scss">
-    .time-bg {
-        width: 100%;
-        height: #{88rpx};
-        .icon-time {
-            position: relative;
-            height: 100%;
-            width: #{710rpx};
-            background-repeat: no-repeat;
-            background-size: 100% auto;
-        }
+.time-bg {
+    width: 100%;
+    height: 88rpx;
 
-        .time-desc {
-            position: absolute;
-            font-size: #{26rpx};
-            left: 0;
-            right: 0;
-            margin: 0 auto;
-            color: #353535;
-        }
-
-        .time-box {
-            height: #{42rpx};
-            color: #fff;
-            width: #{46rpx};
-            line-height: #{42rpx};
-            text-align: center;
-            background-color: #666;
-            border-radius: #{4rpx};
-            margin: 0 #{10rpx};
-        }
+    .icon-time {
+        position: relative;
+        height: 100%;
+        width: 710rpx;
+        background-repeat: no-repeat;
+        background-size: 100% auto;
     }
 
-    .activity {
-        font-size: #{28rpx};
+    .time-desc {
+        position: absolute;
+        font-size: 26rpx;
+        left: 0;
+        right: 0;
+        margin: 0 auto;
         color: #353535;
-        padding: #{24rpx};
-        background: #FFFFFF;
-        width: 702upx;
-        border-radius: 15upx 15upx 0 0;
-        margin: 24upx 24upx 0 24upx;
-        .user-img {
-            height: #{96rpx};
-            width: #{96rpx};
-            display: block;
-            margin-right: #{34rpx};
-        }
-
-        .yellow {
-            color: #ff8c40;
-        }
-
-        .current {
-            margin-top: #{20rpx};
-            font-size: #{38rpx};
-            color: #ff4544;
-        }
-
-        .progress-box {
-            width: 100%;
-            height: #{40rpx};
-            border-radius: #{20rpx};
-            border: #{1px} solid #ff5c5c;
-            overflow: hidden;
-            margin-top: #{28rpx};
-            margin-bottom: #{16rpx};
-        }
-
-        .progress-view {
-            width: 50%;
-            height: 100%;
-            border-radius: #{20rpx};
-            background-color: #ff9f9f;
-        }
-
-        .price {
-            font-size: #{26rpx};
-            color: #666666;
-            padding-bottom: #{20rpx};
-        }
     }
 
-    .goods {
-        width: 702upx;
-        border-radius: 15upx 15upx 0 0;
-        margin: 24upx 24upx 0 24upx;
-        background: #FFFFFF;
-        padding: #{32rpx} #{24rpx} #{40rpx};
-        color: #999999;
+    .time-box {
+        height: 42rpx;
+        color: #fff;
+        width: 46rpx;
+        line-height: 42rpx;
+        text-align: center;
+        background-color: #666;
+        border-radius: 4rpx;
+        margin: 0 10rpx;
+    }
+}
 
-        .name {
-            color: #353535;
-            margin-bottom:#{32rpx};
-            font-size: #{32rpx};
-        }
-        .goods-subtitle {
-            font-size: 24rpx;
-            background-color: #ffffff;
-            color: #999999;
-            margin-bottom:#{24rpx};
-        }
+.activity {
+    font-size: 28rpx;
+    color: #353535;
+    padding: 24rpx;
+    background: #FFFFFF;
+    width: 702upx;
+    border-radius: 15upx 15upx 0 0;
+    margin: 24upx 24upx 0 24upx;
 
-        .detail {
-            color: #999999;
-            font-size: #{28rpx};
-
-            .end {
-                line-height: 1;
-            }
-
-            .red {
-                color: #ff4544;
-            }
-
-            .price {
-                font-size: #{46rpx};
-            }
-
-            .del {
-                margin-left: #{16rpx};
-                text-decoration: line-through;
-            }
-
-            .num {
-                margin-top: #{32rpx};
-            }
-
-            .num view:first-child {
-                margin-right: #{32rpx};
-            }
-        }
-
-        .share {
-            margin-right: #{-24rpx};
-            height: #{48rpx};
-            border-radius: #{40rpx} 0 0 #{40rpx};
-            padding: 0 #{14rpx};
-            width: #{103rpx};
-
-            .bd-icon {
-                height: #{22rpx};
-                width: #{22rpx};
-            }
-
-            view {
-                font-size: #{22rpx};
-                color: #ffffff;
-                margin-left: #{10rpx};
-            }
-        }
+    .user-img {
+        height: 96rpx;
+        width: 96rpx;
+        display: block;
+        margin-right: 34rpx;
     }
 
-    .circuit-label {
-        height: #{88rpx};
+    .yellow {
+        color: #ff8c40;
+    }
+
+    .current {
+        margin-top: 20rpx;
+        font-size: 38rpx;
         color: #ff4544;
-        width: 702upx;
-        margin: 24upx 24upx 0 24upx;
-        font-size: #{32rpx};
-        background: #FFFFFF;
-        border-bottom: #{1px} solid #e2e2e2;
-
-        .icon-circuit {
-            height: #{34}rpx;
-            width: #{34rpx};
-            background-image: url("./../image/bargain-flow.png");
-            background-repeat: no-repeat;
-            background-size: 100% auto;
-            margin: 0 #{16rpx};
-        }
     }
 
-    .user-scroll {
-        max-height: #{264rpx};
-    }
-
-    .info {
+    .progress-box {
         width: 100%;
-        border-radius: #{16rpx};
-        background-color: #fff7f7;
-        padding: #{32rpx} #{24rpx};
+        height: 40rpx;
+        border-radius: 20rpx;
+        border: #{1px} solid #ff5c5c;
+        overflow: hidden;
+        margin-top: 28rpx;
+        margin-bottom: 16rpx;
+    }
 
-        .nickname {
-            max-width: #{200rpx};
-            word-break: break-all;
-            text-overflow: ellipsis;
-            display: -webkit-box;
-            -webkit-box-orient: vertical;
-            -webkit-line-clamp: 1;
-            overflow: hidden;
+    .progress-view {
+        width: 50%;
+        height: 100%;
+        border-radius: 20rpx;
+        background-color: #ff9f9f;
+    }
+
+    .price {
+        font-size: 26rpx;
+        color: #666666;
+        padding-bottom: 20rpx;
+    }
+}
+
+.goods {
+    width: 702upx;
+    border-radius: 15upx 15upx 0 0;
+    margin: 24upx 24upx 0 24upx;
+    background: #FFFFFF;
+    padding: 32rpx 24rpx 40rpx;
+    color: #999999;
+
+    .name {
+        color: #353535;
+        margin-bottom: 32rpx;
+        font-size: 32rpx;
+    }
+
+    .goods-subtitle {
+        font-size: 24rpx;
+        background-color: #ffffff;
+        color: #999999;
+        margin-bottom: 24rpx;
+    }
+
+    .detail {
+        color: #999999;
+        font-size: 28rpx;
+
+        .end {
+            line-height: 1;
         }
 
         .red {
             color: #ff4544;
         }
 
-        image {
-            width: #{64rpx};
-            height: #{64rpx};
-            margin-right: #{24rpx};
+        .price {
+            font-size: 46rpx;
         }
 
-
-        .item {
-            margin-bottom: #{32rpx};
+        .del {
+            margin-left: 16rpx;
+            text-decoration: line-through;
         }
 
-        .item:last-child {
-            margin-bottom: 0;
-        }
-    }
-
-    .circuit-value {
-        padding-top: #{20rpx};
-        background: #FFFFFF;
-        padding-bottom: #{30rpx};
-        width: 702upx;
-        border-radius: 0 0 15upx 15upx;
-        margin: 0 24upx;
-        .icon-circuit-i {
-            height: #{72rpx};
-            width: #{72rpx};
+        .num {
+            margin-top: 32rpx;
         }
 
-        .name {
-            font-size: #{24rpx};
-            color: #999999;
-            margin-top: #{20rpx};
-        }
-
-        .icon-circuit-j {
-            margin-top: #{19rpx};
-            height: #{34rpx};
-            width: #{52rpx};
-        }
-
-        > view {
-            margin: 0 #{10rpx}
+        .num view:first-child {
+            margin-right: 32rpx;
         }
     }
 
-    .activity-time {
-        padding-bottom: #{40rpx};
-        background: #FFFFFF;
-        padding-left: #{20rpx};
-        width: 702upx;
-        border-radius: 0 0 15upx 15upx;
-        margin: 0 24upx;
+    .share {
+        margin-right: #{-24rpx};
+        height: 48rpx;
+        border-radius: 40rpx 0 0 40rpx;
+        padding: 0 14rpx;
+        width: 103rpx;
+
+        .bd-icon {
+            height: 22rpx;
+            width: 22rpx;
+        }
+
         view {
-            padding-top: #{28rpx};
-            font-size: #{28rpx};
-            color: #666666;
-        }
-
-        view:before {
-            content: '●';
-            margin-right: #{20rpx};
-        }
-    }
-
-    .bargain-goods-bottom {
-        height: #{120rpx};
-        width: 100%;
-        background: #FFFFFF;
-        .btn {
-            font-size: #{32rpx};
-            height: #{80rpx};
-            line-height: #{80rpx};
-            text-align: center;
-            width: #{702rpx};
-            border-radius: #{40rpx};
-        }
-
-        .default-btn {
-            background: linear-gradient(#ff9292, #fc6969);
-        }
-
-        .btn.shop {
-            width: #{346rpx};
-        }
-
-        .btn.friend {
-            width: #{346rpx};
-            margin-left: #{12rpx};
-        }
-        .default-friend {
-            background: linear-gradient(#ffc46b, #ffa13c);
+            font-size: 22rpx;
             color: #ffffff;
+            margin-left: 10rpx;
         }
     }
-    .attr-box {
-        width: 702upx;
-        margin: 0 24upx 0 24upx;
-        border-radius: 0 0 15upx 15upx;
-        padding: #{0 24rpx};
-        background: #ffffff;
-        .attr {
-            padding: #{28rpx 0};
-            border-top: #{1rpx solid #eeeeee};
+}
 
-            .left {
-                color: #666666;
-                margin-right: #{24rpx};
-                font-size: $uni-font-size-weak-one;
+.circuit-label {
+    height: 88rpx;
+    color: #ff4544;
+    width: 702upx;
+    margin: 24upx 24upx 0 24upx;
+    font-size: 32rpx;
+    background: #FFFFFF;
+    border-bottom: #{1px} solid #e2e2e2;
 
-                view {
-                    border: #{1rpx solid #666666};
-                    padding: #{8rpx 16px};
-                    -webkit-border-radius: #{30rpx};
-                    -moz-border-radius: #{30rpx};
-                    border-radius: #{30rpx};
-                }
-            }
+    .icon-circuit {
+        height: #{34}rpx;
+        width: 34rpx;
+        background-image: url("./../image/bargain-flow.png");
+        background-repeat: no-repeat;
+        background-size: 100% auto;
+        margin: 0 16rpx;
+    }
+}
 
-            .right {
-                font-size: $uni-font-size-general-two;
-                margin-top: #{10rpx};
+.user-scroll {
+    max-height: 264rpx;
+}
 
-                .attr-item {
-                    margin-right: #{10rpx};
-                }
-            }
-        }
+.info {
+    width: 100%;
+    border-radius: 16rpx;
+    background-color: #fff7f7;
+    padding: 32rpx 24rpx;
+
+    .nickname {
+        max-width: 200rpx;
+        word-break: break-all;
+        text-overflow: ellipsis;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 1;
+        line-clamp: 1;
+        overflow: hidden;
     }
 
-    .text {
+    .red {
+        color: #ff4544;
+    }
+
+    image {
+        width: 64rpx;
+        height: 64rpx;
+        margin-right: 24rpx;
+    }
+
+
+    .item {
+        margin-bottom: 32rpx;
+    }
+
+    .item:last-child {
+        margin-bottom: 0;
+    }
+}
+
+.circuit-value {
+    padding-top: 20rpx;
+    background: #FFFFFF;
+    padding-bottom: 30rpx;
+    width: 702upx;
+    border-radius: 0 0 15upx 15upx;
+    margin: 0 24upx;
+
+    .icon-circuit-i {
+        height: 72rpx;
+        width: 72rpx;
+    }
+
+    .name {
+        font-size: 24rpx;
+        color: #999999;
+        margin-top: 20rpx;
+    }
+
+    .icon-circuit-j {
+        margin-top: 19rpx;
+        height: 34rpx;
+        width: 52rpx;
+    }
+
+    >view {
+        margin: 0 10rpx
+    }
+}
+
+.activity-time {
+    padding-bottom: 40rpx;
+    background: #FFFFFF;
+    padding-left: 20rpx;
+    width: 702upx;
+    border-radius: 0 0 15upx 15upx;
+    margin: 0 24upx;
+
+    view {
+        padding-top: 28rpx;
+        font-size: 28rpx;
+        color: #666666;
+    }
+
+    view:before {
+        content: '●';
+        margin-right: 20rpx;
+    }
+}
+
+.bargain-goods-bottom {
+    height: 120rpx;
+    width: 100%;
+    background: #FFFFFF;
+
+    .btn {
+        font-size: 32rpx;
+        height: 80rpx;
+        line-height: 80rpx;
+        text-align: center;
+        width: 702rpx;
+        border-radius: 40rpx;
+    }
+
+    .default-btn {
+        background: linear-gradient(#ff9292, #fc6969);
+    }
+
+    .btn.shop {
+        width: 346rpx;
+    }
+
+    .btn.friend {
+        width: 346rpx;
+        margin-left: 12rpx;
+    }
+
+    .default-friend {
+        background: linear-gradient(#ffc46b, #ffa13c);
         color: #ffffff;
     }
+}
 
-    .goods-margin {
-        margin-top: 20upx;
-    }
-    .u-bottom-fixed {
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        width: 100%;
-        z-index: 999;
-        background-color: #ffffff;
-    }
-    .u-bottom-height {
-        height: 110upx;
-    }
+.attr-box {
+    width: 702upx;
+    margin: 0 24upx 0 24upx;
+    border-radius: 0 0 15upx 15upx;
+    padding: #{0 24rpx};
+    background: #ffffff;
 
-    .bd-detail {
-        width: 702upx;
-        background-color: #ffffff;
-        padding: 20upx 0;
-        margin: 0 24upx;
-        border-radius: 0 0 15upx 15upx;
-    }
+    .attr {
+        padding: #{28rpx 0};
+        border-top: #{1rpx solid #eeeeee};
 
+        .left {
+            color: #666666;
+            margin-right: 24rpx;
+            font-size: $uni-font-size-weak-one;
+
+            view {
+                border: #{1rpx solid #666666};
+                padding: #{8rpx 16px};
+                -webkit-border-radius: 30rpx;
+                -moz-border-radius: 30rpx;
+                border-radius: 30rpx;
+            }
+        }
+
+        .right {
+            font-size: $uni-font-size-general-two;
+            margin-top: 10rpx;
+
+            .attr-item {
+                margin-right: 10rpx;
+            }
+        }
+    }
+}
+
+.text {
+    color: #ffffff;
+}
+
+.goods-margin {
+    margin-top: 20upx;
+}
+
+.u-bottom-fixed {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 999;
+    background-color: #ffffff;
+}
+
+.u-bottom-height {
+    height: 110upx;
+}
+
+.bd-detail {
+    width: 702upx;
+    background-color: #ffffff;
+    padding: 20upx 0;
+    margin: 0 24upx;
+    border-radius: 0 0 15upx 15upx;
+}
 </style>

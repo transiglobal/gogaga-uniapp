@@ -1,9 +1,9 @@
 <template>
     <view class="app-customer" :style="[styleA]">
         <view v-if="selectStyle === '1'" class="customer-box dir-top-nowrap cross-center" :style="[styleB]">
-            <view :style="{color: titleColor}" class="title">{{ title }}</view>
+            <view :style="{ color: titleColor }" class="title">{{ title }}</view>
             <image :src="we.qrcode" @click="clickImg(we.qrcode)" show-menu-by-longpress></image>
-            <view v-if="we.name" :style="{color: wechatColor}" class="wechat-name">微信号：{{ we.name }}</view>
+            <view v-if="we.name" :style="{ color: wechatColor }" class="wechat-name">微信号：{{ we.name }}</view>
             <view class="customer-btn dir-left-nowrap">
                 <view :style="[styleD]" @click="handlerSave">{{ saveTitle }}</view>
                 <view :style="[styleC]" @click="handleCopy">{{ copyTitle }}</view>
@@ -12,8 +12,8 @@
         <view v-if="selectStyle === '2'" class="customer-box-two dir-left-nowrap cross-center" :style="[styleB]">
             <image :src="twoIcon" class="box-grow-0"></image>
             <view class="dir-top-nowrap">
-                <view :style="{color: titleColor}" class="title">{{ title }}</view>
-                <view :style="{color: subTitleColor}" class="sub-title">{{ subTitle }}</view>
+                <view :style="{ color: titleColor }" class="title">{{ title }}</view>
+                <view :style="{ color: subTitleColor }" class="sub-title">{{ subTitle }}</view>
             </view>
             <view class="customer-two-btn box-grow-0">
                 <view :style="[styleE]" @click="handleCopy">{{ twoTitle }}</view>
@@ -61,7 +61,7 @@ export default {
     },
     computed: {
         we() {
-            let {wechat} = this;
+            let { wechat } = this;
             if (wechat && wechat.length) {
                 return wechat[parseInt(Math.random() * wechat.length)];
             } else {
@@ -120,7 +120,7 @@ export default {
             } = this;
             return {
                 backgroundColor: saveBg,
-                borderColor: saveBorder ? saveBorder: saveBg,
+                borderColor: saveBorder ? saveBorder : saveBg,
                 color: saveColor,
                 borderRadius: saveRadius + 'rpx',
             }
@@ -168,7 +168,7 @@ export default {
         },
         handlerSave() {
             this.$utils.batchSave(this.we.qrcode).then(() => {
-                uni.showToast({title: '保存成功'});
+                uni.showToast({ title: '保存成功' });
             });
         }
     }
@@ -178,34 +178,36 @@ export default {
 <style scoped lang="scss">
 .app-customer {
     .customer-box-two {
-        padding: #{20rpx};
+        padding: 20rpx;
 
         .customer-two-btn {
             margin-left: auto;
-            > view {
+
+            >view {
                 border-width: #{1upx};
                 border-style: solid;
                 font-size: #{28upx};
                 background: #ff4544;
-                color:#FFFFFF;
+                color: #FFFFFF;
                 padding: #{14upx} #{28upx};
             }
         }
+
         image {
-            height: #{100rpx};
-            width: #{100rpx};
+            height: 100rpx;
+            width: 100rpx;
             display: block;
-            margin-right: #{20rpx};
+            margin-right: 20rpx;
         }
 
         .title {
-            font-size: #{28rpx};
+            font-size: 28rpx;
             color: #353535;
         }
 
         .sub-title {
-            margin-top: #{10rpx};
-            font-size: #{24rpx};
+            margin-top: 10rpx;
+            font-size: 24rpx;
             color: #999999;
         }
     }
@@ -219,9 +221,9 @@ export default {
 
         image {
             display: block;
-            height: #{360rpx};
-            width: #{360rpx};
-            margin-bottom: #{32rpx};
+            height: 360rpx;
+            width: 360rpx;
+            margin-bottom: 32rpx;
         }
 
         .wechat-name {
@@ -234,7 +236,8 @@ export default {
     .customer-btn {
         margin-bottom: #{32upx};
         z-index: 1;
-        > view {
+
+        >view {
             border-width: #{1upx};
             border-style: solid;
             font-size: #{24upx};

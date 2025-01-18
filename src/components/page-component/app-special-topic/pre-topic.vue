@@ -21,7 +21,8 @@
                     <view class="dir-top-nowrap" style="margin-left: auto;">
                         <view v-for="i of ['查', '看', '详', '情']" :key="i">{{ i }}</view>
                     </view>
-                    <view :style="{ transform: isJump ? 'rotate(90deg)' : 'rotate(-90deg)' }" class="arrow-right"></view>
+                    <view :style="{ transform: isJump ? 'rotate(90deg)' : 'rotate(-90deg)' }" class="arrow-right">
+                    </view>
                 </view>
             </view>
             <view class="pri-btn dir-left-nowrap cross-center main-center" @click.stop="touchend">
@@ -85,9 +86,9 @@ export default {
         width: 100%;
 
         .circle {
-            height: #{10rpx};
+            height: 10rpx;
             margin: 0 #{7.5rpx};
-            width: #{10rpx};
+            width: 10rpx;
             border-radius: 50%;
         }
     }

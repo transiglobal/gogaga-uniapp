@@ -1,14 +1,13 @@
 <template>
-    <view class="app-layout" :style="{background: isSearch ? '#f7f7f7' : '#fafafa'}">
+    <view class="app-layout" :style="{ background: isSearch ? '#f7f7f7' : '#fafafa' }">
         <app-layout>
             <view class="search">
                 <view class="top">
                     <view class="dir-left-nowrap box">
                         <input type="text" class="box-grow-1 input" confirm-type="搜索" @confirm="search"
-                               v-model="keyword">
+                            v-model="keyword">
                         <view class="close-tip" @click="clear">
-                            <image class="search-close" v-if="keyword"
-                                   src="/static/image/icon/delete-yuan.png"></image>
+                            <image class="search-close" v-if="keyword" src="/static/image/icon/delete-yuan.png"></image>
                         </view>
                         <view class="box-grow-0 cross-center" @click="search">搜索</view>
                     </view>
@@ -20,7 +19,7 @@
                         <view class="dir-left-wrap list">
                             <block v-for="(item, index) in historyList" :key="index">
                                 <view class="box-grow-0 cross-center item once-item">
-                                    <view class="t-omit" style="max-width: 650rpx">{{item.keyword}}</view>
+                                    <view class="t-omit" style="max-width: 650rpx">{{ item.keyword }}</view>
                                 </view>
                             </block>
                         </view>
@@ -32,21 +31,20 @@
                     <view v-if="historyList.length > 0" class="history">
                         <view class="dir-left-nowrap cross-center title">
                             <view class="box-grow-1">历史搜索</view>
-                            <image src="../../static/image/icon/delete.png" class="box-grow-0"
-                                   @click="deleteHistory"></image>
+                            <image src="../../static/image/icon/delete.png" class="box-grow-0" @click="deleteHistory">
+                            </image>
                         </view>
                         <view class="dir-left-wrap list">
                             <view class="dir-top-nowrap">
                                 <view v-for="(line, temp_index) in realHistoryList" :key="temp_index"
-                                      class="dir-left-wrap box-grow-1">
+                                    class="dir-left-wrap box-grow-1">
                                     <view v-for="(item, index) in line" :key="index" class="dir-left-wrap">
                                         <view v-if="!item.mark" class="box-grow-0 cross-center item"
-                                              @click="historyClick(item.keyword)">
-                                            <view class="t-omit" style="max-width: 650rpx">{{item.keyword}}</view>
+                                            @click="historyClick(item.keyword)">
+                                            <view class="t-omit" style="max-width: 650rpx">{{ item.keyword }}</view>
                                         </view>
                                         <view v-if="item.mark && temp_index === 1"
-                                              class="box-grow-0 close-pic cross-center"
-                                              @click="selectAllList">
+                                            class="box-grow-0 close-pic cross-center" @click="selectAllList">
                                             <image src="./image/icon_open.png"></image>
                                         </view>
                                     </view>
@@ -58,18 +56,18 @@
                     <view class="hot-center" v-if="getSetting.is_show_hot_goods == 1 && sign === 'goods'">
                         <image class="top-image" src="./image/icon_top.png"></image>
                         <view class="top-list" v-if="hotGoodsList && hotGoodsList.length">
-                            <view v-for="(goods,index) in hotGoodsList" :key="index"
-                                  class="item cross-center dir-left-nowrap"
-                                  @click="goodsNav(goods.url)">
+                            <view v-for="(goods, index) in hotGoodsList" :key="index"
+                                class="item cross-center dir-left-nowrap" @click="goodsNav(goods.url)">
                                 <view class="box-grow-0 main-center first">
                                     <image v-if="goods.sort < 4" :src="goods.sort === 1 ? './image/list_icon_first.png' :
-                                    goods.sort === 2 ? './image/list_icon_second.png' : './image/list_cion_third.png'"></image>
-                                    <view v-if="goods.sort > 3">{{goods.sort}}</view>
+                                        goods.sort === 2 ? './image/list_icon_second.png' : './image/list_cion_third.png'">
+                                    </image>
+                                    <view v-if="goods.sort > 3">{{ goods.sort }}</view>
                                 </view>
                                 <view class="goods-image box-grow-0">
                                     <image :src="goods.cover_pic"></image>
                                 </view>
-                                <view class="goods-name t-omit">{{goods.title}}</view>
+                                <view class="goods-name t-omit">{{ goods.title }}</view>
                             </view>
                         </view>
                     </view>
@@ -86,41 +84,24 @@
                             </view>
                         </view>
                     </template>
-                    <view style="background-color: #f7f7f7;padding: 0 24rpx;flex-wrap:wrap" class="main-between corss-center">
-                        <app-goods
-                          v-for="(goods,idx) in newList" :key="goods.id"
-                          :no_extra="true"
-                          :listStyle="2"
-                          :index="idx"
-                          :theme="getTheme"
-                          :goods="goods"
-                          :show_time="false"
-                          :showBuyBtn="false"
-                          :c_border_top="16"
-                          :c_border_bottom="16"
-                          :padding="24"
-                          :show_sale="true"
-                        ></app-goods>
+                    <view style="background-color: #f7f7f7;padding: 0 24rpx;flex-wrap:wrap"
+                        class="main-between corss-center">
+                        <app-goods v-for="(goods, idx) in newList" :key="goods.id" :no_extra="true" :listStyle="2"
+                            :index="idx" :theme="getTheme" :goods="goods" :show_time="false" :showBuyBtn="false"
+                            :c_border_top="16" :c_border_bottom="16" :padding="24" :show_sale="true"></app-goods>
                     </view>
                 </view>
                 <view class="u-loading-list" v-if="loading">加载中...</view>
             </view>
         </app-layout>
-        <u-attr
-            v-if="attrGoods.goods"
-            :goods="attrGoods.goods"
-            :previewUrl="previewUrl"
-            :submitUrl="submitUrl"
-            :attrGroupList="attrGoods.goods.attr_groups"
-            :theme="getTheme"
-            :cart-show="attrGoods.goods.type === 'goods'"
-            :show="attrGoods.attrShow"
-        ></u-attr>
+        <u-attr v-if="attrGoods.goods" :goods="attrGoods.goods" :previewUrl="previewUrl" :submitUrl="submitUrl"
+            :attrGroupList="attrGoods.goods.attr_groups" :theme="getTheme" :cart-show="attrGoods.goods.type === 'goods'"
+            :show="attrGoods.attrShow"></u-attr>
     </view>
 </template>
 
 <script>
-import {mapGetters, mapState} from 'vuex';
+import { mapGetters, mapState } from 'vuex';
 import uOrdinaryList from '../../components/page-component/u-goods-list/u-ordinary-list.vue';
 import uAttr from '@/components/page-component/app-attr/app-attr.vue';
 import appGoods from '@/components/basic-component/app-goods/app-goods.vue';
@@ -187,7 +168,8 @@ export default {
             isListUnderlinePrice: state => state.mallConfig.mall.setting.is_list_underline_price,
         }),
     },
-    onLoad(options) { this.$commonLoad.onload(options);
+    onLoad(options) {
+        this.$commonLoad.onload(options);
         this.mch_id = options.mch_id ? options.mch_id : 0;
         this.sign = options.sign ? options.sign : 'goods';
         if (this.sign === 'goods') {
@@ -262,13 +244,13 @@ export default {
                             self.selectAllList();
                         }
                     }).exec();
-                },time)
+                }, time)
             }
         },
         formatData(res) {
             const self = this;
             const historyList = self.historyList;
-            const {marginRight, listWidth} = self.sizeTransform;
+            const { marginRight, listWidth } = self.sizeTransform;
 
             //列表格式化
             let tempList = [];
@@ -299,7 +281,7 @@ export default {
 
         selectLimitList(res) {
             const self = this;
-            const {btnWidth, listWidth, marginRight} = self.sizeTransform;
+            const { btnWidth, listWidth, marginRight } = self.sizeTransform;
             let newArr = JSON.parse(JSON.stringify(self.tempList));
             let realHistoryList = [];
             if (newArr.length > 2) {
@@ -337,7 +319,7 @@ export default {
             this.realHistoryList = arr;
         },
         goodsNav(url) {
-            uni.navigateTo({url: url});
+            uni.navigateTo({ url: url });
         },
         clear() {
             uni.hideKeyboard()
@@ -403,54 +385,54 @@ export default {
                         is_no_more = true;
                         if (page === 1) this.getRecommend();
                     }
-                    
-                  for(let item of this.list) {
-                      item.tag = '';
-                      switch (item.sign) {
-                          case 'miaosha':
-                              item.tag = '秒杀';
-                              break;
-                          case 'bargain':
-                              item.tag = '砍价';
-                              break;
-                          case 'pintuan':
-                              item.tag = '拼团';
-                              break;
-                          case 'advance':
-                              item.tag = '预售';
-                              break;
-                          case 'pick':
-                              item.tag = 'N元任选';
-                              break;
-                          case 'composition':
-                              item.tag = '套餐组合';
-                              break;
-                          case 'gift':
-                              item.tag = '社交送礼';
-                              break;
-                          case 'flash-sale':
-                              item.tag = '限时抢购';
-                              break;
-                          case 'wholesale':
-                              item.tag = '商品批发';
-                              break;
-                          case 'exchange':
-                              item.tag = '礼品卡';
-                              break;
-                          case 'step':
-                              item.tag = '步数宝';
-                              break;
-                          case 'booking':
-                              item.tag = '预约';
-                              break;
-                          case 'flash_sale':
-                              item.tag = '限时抢购';
-                              break;
-                          case 'weekly_buy':
-                              item.tag = '周期购';
-                              break;
-                      }
-                  }
+
+                    for (let item of this.list) {
+                        item.tag = '';
+                        switch (item.sign) {
+                            case 'miaosha':
+                                item.tag = '秒杀';
+                                break;
+                            case 'bargain':
+                                item.tag = '砍价';
+                                break;
+                            case 'pintuan':
+                                item.tag = '拼团';
+                                break;
+                            case 'advance':
+                                item.tag = '预售';
+                                break;
+                            case 'pick':
+                                item.tag = 'N元任选';
+                                break;
+                            case 'composition':
+                                item.tag = '套餐组合';
+                                break;
+                            case 'gift':
+                                item.tag = '社交送礼';
+                                break;
+                            case 'flash-sale':
+                                item.tag = '限时抢购';
+                                break;
+                            case 'wholesale':
+                                item.tag = '商品批发';
+                                break;
+                            case 'exchange':
+                                item.tag = '礼品卡';
+                                break;
+                            case 'step':
+                                item.tag = '步数宝';
+                                break;
+                            case 'booking':
+                                item.tag = '预约';
+                                break;
+                            case 'flash_sale':
+                                item.tag = '限时抢购';
+                                break;
+                            case 'weekly_buy':
+                                item.tag = '周期购';
+                                break;
+                        }
+                    }
                 } else {
                     uni.showModal({
                         content: msg
@@ -508,8 +490,8 @@ export default {
                 if (response.code === 0) this.recommend_list = response.data.list;
             });
         },
-        buyProduct({goods, attrShow}) {
-            this.attrGoods.goods= goods;
+        buyProduct({ goods, attrShow }) {
+            this.attrGoods.goods = goods;
             setTimeout(() => {
                 this.attrGoods.attrShow = attrShow;
             });
@@ -519,197 +501,198 @@ export default {
 </script>
 
 <style scoped lang="scss">
-    .opacity-hide {
-        position: fixed;
-        top: 0;
-        z-index: -10;
-        opacity: 0;
-        overflow: hidden;
+.opacity-hide {
+    position: fixed;
+    top: 0;
+    z-index: -10;
+    opacity: 0;
+    overflow: hidden;
+}
+
+.search {
+    background-color: #efeff4;
+}
+
+.close-pic {
+    margin-right: 20rpx;
+    margin-bottom: 16rpx;
+    border-radius: 50%;
+
+    image {
+        height: 60rpx;
+        width: 60rpx;
+        display: block;
+    }
+}
+
+.hot {
+    background-color: #fafafa;
+    border-radius: 16rpx;
+
+    .hot-center {
+        padding: 32rpx 24rpx;
+
+        .top-image {
+            width: 159rpx;
+            height: 25rpx;
+            display: block;
+        }
+
+        .top-list {
+            margin-top: 32rpx;
+            border-radius: 16rpx;
+            padding: #{32rpx - 10rpx} 0;
+            box-shadow: 0 0 12rpx 0 #e0e0e0;
+
+            .item {
+                height: 110rpx;
+
+                .first {
+                    width: 120rpx;
+                    font-weight: bold;
+
+                    image {
+                        width: 48rpx;
+                        height: 43rpx;
+                        display: block;
+                    }
+
+                    view {
+                        color: #999999;
+                        font-size: 26rpx;
+                    }
+                }
+
+                .goods-image {
+                    image {
+                        height: 90rpx;
+                        width: 90rpx;
+                        display: block;
+                        border-radius: 8rpx;
+                    }
+                }
+
+                .goods-name {
+                    color: #333333;
+                    font-size: 26rpx;
+                    margin: 0 24rpx;
+                }
+            }
+
+        }
     }
 
-    .search {
-        background-color: #efeff4;
+}
+
+.app-layout {
+    min-height: 100vh;
+}
+
+.top {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 15;
+    padding: 20rpx 24rpx;
+    background-color: #efeff4;
+    font-size: $uni-font-size-import-two;
+    color: $uni-general-color-one;
+
+    .input {
+        background-color: #ffffff;
+        border-radius: #{50rpx 0 0 50rpx};
+        padding: 0 32rpx;
+        font-size: $uni-font-size-general-one;
+        height: 64rpx;
     }
 
-    .close-pic {
-        margin-right: #{20rpx};
-        margin-bottom: #{16rpx};
-        border-radius: 50%;
+    .box {
+        position: relative;
+
+        .close-tip {
+            width: 64rpx;
+            height: 64rpx;
+            background-color: #ffffff;
+            border-radius: #{0 50rpx 50rpx 0};
+            margin-right: 20rpx;
+        }
+
+        .search-close {
+            width: 32rpx;
+            height: 32rpx;
+            border-radius: 50%;
+            margin: 16rpx;
+        }
+    }
+
+    .radio {
+        margin-top: 32rpx;
+
+        .radio-item {
+            padding-bottom: 12rpx;
+        }
+
+        .active {
+            border-bottom: 4rpx solid;
+        }
+    }
+}
+
+.history {
+    padding: 36rpx 24rpx;
+    border-radius: 16rpx 16rpx 0 0;
+    background-color: #ffffff;
+    font-size: $uni-font-size-general-one;
+
+    .title {
+        padding-bottom: 24rpx;
+        color: $uni-general-color-one;
 
         image {
-            height: #{60rpx};
-            width: #{60rpx};
+            width: 28rpx;
+            height: 34rpx;
             display: block;
         }
     }
 
-    .hot {
-        background-color: #fafafa;
-        border-radius: #{16rpx};
-
-        .hot-center {
-            padding: #{32rpx} #{24rpx};
-
-            .top-image {
-                width: #{159rpx};
-                height: #{25rpx};
-                display: block;
-            }
-
-            .top-list {
-                margin-top: #{32rpx};
-                border-radius: #{16rpx};
-                padding: #{32rpx - 10rpx} 0;
-                box-shadow: 0 0 #{12rpx} 0 #e0e0e0;
-
-                .item {
-                    height: #{110rpx};
-
-                    .first {
-                        width: #{120rpx};
-                        font-weight: bold;
-
-                        image {
-                            width: #{48rpx};
-                            height: #{43rpx};
-                            display: block;
-                        }
-
-                        view {
-                            color: #999999;
-                            font-size: #{26rpx};
-                        }
-                    }
-
-                    .goods-image {
-                        image {
-                            height: #{90rpx};
-                            width: #{90rpx};
-                            display: block;
-                            border-radius: #{8rpx};
-                        }
-                    }
-
-                    .goods-name {
-                        color: #333333;
-                        font-size: #{26rpx};
-                        margin: 0 #{24rpx};
-                    }
-                }
-
-            }
-        }
-
-    }
-
-    .app-layout {
-        min-height: 100vh;
-    }
-
-    .top {
-        position: fixed;
-        width: 100%;
-        top: 0;
-        z-index: 15;
-        padding: #{20rpx} #{24rpx};
-        background-color: #efeff4;
-        font-size: $uni-font-size-import-two;
-        color: $uni-general-color-one;
-
-        .input {
-            background-color: #ffffff;
-            border-radius: #{50rpx 0 0 50rpx};
-            padding: 0 #{32rpx};
-            font-size: $uni-font-size-general-one;
-            height: #{64rpx};
-        }
-
-        .box {
-            position: relative;
-
-            .close-tip {
-                width: #{64rpx};
-                height: #{64rpx};
-                background-color: #ffffff;
-                border-radius: #{0 50rpx 50rpx 0};
-                margin-right: #{20rpx};
-            }
-
-            .search-close {
-                width: #{32rpx};
-                height: #{32rpx};
-                border-radius: 50%;
-                margin: #{16rpx};
-            }
-        }
-
-        .radio {
-            margin-top: #{32rpx};
-
-            .radio-item {
-                padding-bottom: #{12rpx};
-            }
-
-            .active {
-                border-bottom: #{4rpx} solid;
-            }
+    .list {
+        .item {
+            height: 64rpx;
+            background-color: #f7f7f7;
+            padding: 0 20rpx;
+            margin-right: 20rpx;
+            margin-bottom: 16rpx;
+            border-radius: 32rpx;
         }
     }
+}
 
-    .history {
-        padding: #{36rpx} #{24rpx};
-        border-radius: #{16rpx} #{16rpx} 0 0;
-        background-color: #ffffff;
+.goods-list {
+    .no-result {
+        height: 156rpx;
+        padding: 28rpx 0;
         font-size: $uni-font-size-general-one;
+        background-color: #ffffff;
 
-        .title {
-            padding-bottom: #{24rpx};
-            color: $uni-general-color-one;
-
-            image {
-                width: #{28rpx};
-                height: #{34rpx};
-                display: block;
-            }
+        .text {
+            color: $uni-general-color-two;
         }
 
-        .list {
-            .item {
-                height: #{64rpx};
-                background-color: #f7f7f7;
-                padding: 0 #{20rpx};
-                margin-right: #{20rpx};
-                margin-bottom: #{16rpx};
-                border-radius: #{32rpx};
-            }
+        .empty {
+            width: 100rpx;
+            height: 100rpx;
+            display: block;
+            margin-right: 40rpx;
         }
     }
+}
 
-    .goods-list {
-        .no-result {
-            height: #{156rpx};
-            padding: #{28rpx} 0;
-            font-size: $uni-font-size-general-one;
-            background-color: #ffffff;
-
-            .text {
-                color: $uni-general-color-two;
-            }
-
-            .empty {
-                width: #{100rpx};
-                height: #{100rpx};
-                display: block;
-                margin-right: #{40rpx};
-            }
-        }
-    }
-    .u-loading-list {
-        height: 64upx;
-        line-height: 64upx;
-        text-align: center;
-        color: #b0b0b0;
-        font-size: 24upx;
-        background-color: #f7f7f7;
-    }
+.u-loading-list {
+    height: 64upx;
+    line-height: 64upx;
+    text-align: center;
+    color: #b0b0b0;
+    font-size: 24upx;
+    background-color: #f7f7f7;
+}
 </style>

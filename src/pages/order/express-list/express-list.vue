@@ -124,42 +124,42 @@ export default {
 <style lang="scss" scoped>
 .top-box {
     width: 100%;
-    height: #{100rpx};
+    height: 100rpx;
     background: #feeeee;
-    margin-bottom: #{20rpx};
+    margin-bottom: 20rpx;
 
     .title {
-        margin-left: #{24rpx};
+        margin-left: 24rpx;
         color: #ff4544;
-        font-size: #{28rpx};
+        font-size: 28rpx;
     }
 
 }
 
 .express-box {
-    padding: #{32rpx} #{24rpx} #{20rpx};
+    padding: 32rpx 24rpx 20rpx;
     background: #ffffff;
 
     .express-info {
-        font-size: #{28rpx};
-        margin-bottom: #{20rpx};
+        font-size: 28rpx;
+        margin-bottom: 20rpx;
         color: #353535;
 
         .item {
-            margin-bottom: #{24rpx};
+            margin-bottom: 24rpx;
         }
     }
 
     .goods-num {
-        font-size: #{24rpx};
+        font-size: 24rpx;
         color: #999999;
-        margin: #{20rpx} 0;
+        margin: 20rpx 0;
 
     }
 
     .image {
-        margin-right: #{20rpx};
-        margin-top: #{20rpx};
+        margin-right: 20rpx;
+        margin-top: 20rpx;
     }
 }
 
@@ -168,18 +168,18 @@ export default {
     margin-bottom: 10rpx;
 
     .await-man {
-        margin-left: #{12rpx};
-        font-size: #{28rpx};
+        margin-left: 12rpx;
+        font-size: 28rpx;
         color: #666666;
     }
 
     .info-box {
-        margin-left: #{12rpx};
+        margin-left: 12rpx;
 
         .info-label {
-            margin-bottom: #{10rpx};
+            margin-bottom: 10rpx;
             color: #999999;
-            font-size: #{28rpx};
+            font-size: 28rpx;
         }
 
         .info {
@@ -188,17 +188,17 @@ export default {
     }
 
     .head {
-        width: #{75rpx};
-        height: #{75rpx};
+        width: 75rpx;
+        height: 75rpx;
     }
 
     .icon-box {
-        padding: 0 #{40rpx};
-        border-left: #{2rpx} solid #e2e2e2;
+        padding: 0 40rpx;
+        border-left: 2rpx solid #e2e2e2;
 
         .icon {
-            width: #{45rpx};
-            height: #{45rpx};
+            width: 45rpx;
+            height: 45rpx;
         }
     }
 }
