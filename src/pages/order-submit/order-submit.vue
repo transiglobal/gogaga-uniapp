@@ -182,8 +182,8 @@
                                     <view class="box-grow-0" :class="[themeTextClass]"
                                         :style="{ 'color': !is_gift ? theme.color : '' }">
                                         <template v-if="mch.member_discount > 0">-¥{{ mch.member_discount }}</template>
-                                        <template
-                                            v-else-if="mch.member_discount < 0">+¥{{ 0 - mch.member_discount }}</template>
+                                        <template v-else-if="mch.member_discount < 0">+¥{{ 0 - mch.member_discount
+                                            }}</template>
                                         <template v-else>¥0.00</template>
                                     </view>
                                 </view>
@@ -208,7 +208,8 @@
                                         <view class="font-small more-discount-info">
                                             <view v-for="(insertRow, insertRowIndex) in mch.insert_rows"
                                                 :key="insertRowIndex" class="row dir-left-nowrap no-px">
-                                                <view class="box-grow-1" style="color: #999;">{{ insertRow.title }}</view>
+                                                <view class="box-grow-1" style="color: #999;">{{ insertRow.title }}
+                                                </view>
                                                 <view class="box-grow-0" :class="[themeTextClass]"
                                                     :style="{ 'color': !is_gift ? theme.color : '' }">
                                                     {{ insertRow.value }}
@@ -225,10 +226,10 @@
                                     <view class="box-grow-1">满减总优惠</view>
                                     <view class="box-grow-0" :class="[themeTextClass]"
                                         :style="{ 'color': !is_gift ? theme.color : '' }">
-                                        <template
-                                            v-if="mch.full_reduce_discount > 0">-¥{{ mch.full_reduce_discount }}</template>
-                                        <template
-                                            v-else-if="mch.full_reduce_discount < 0">+¥{{ 0 - mch.full_reduce_discount }}</template>
+                                        <template v-if="mch.full_reduce_discount > 0">-¥{{ mch.full_reduce_discount
+                                            }}</template>
+                                        <template v-else-if="mch.full_reduce_discount < 0">+¥{{ 0 -
+                                            mch.full_reduce_discount }}</template>
                                     </view>
                                 </view>
                                 <template v-if="mch.coupon && mch.coupon.enabled">
@@ -312,8 +313,8 @@
                                         <view class="box-grow-0 dir-left-nowrap cross-center"
                                             style="padding: 12rpx 22rpx 12rpx 0;" @click="navigateSvip(mchIndex)">
                                             <view class="vip-card-name" style="margin-right: 10rpx; line-height: 1.05;">
-                                                <template
-                                                    v-if="mch.vip_card_detail">{{ mch.vip_card_detail.name }}</template>
+                                                <template v-if="mch.vip_card_detail">{{ mch.vip_card_detail.name
+                                                    }}</template>
                                                 <template v-else>请选择</template>
                                             </view>
                                             <image src="/static/image/icon/order-submit/arrow-right-a.png"
@@ -339,9 +340,11 @@
                                         </view>
                                     </template>
                                     <template
-                                        v-else-if="plugin == 'weekly_buy' && mch.goods_list && mch.goods_list.length > 0 && mch.goods_list[0].plugin">￥{{ mch.single_express_price }}<text
+                                        v-else-if="plugin == 'weekly_buy' && mch.goods_list && mch.goods_list.length > 0 && mch.goods_list[0].plugin">￥{{
+                                            mch.single_express_price }}<text
                                             v-if="mch.freight_type == 0 && mch.single_express_price > 0"><text
-                                                class="total-text">x</text>{{ mch.goods_list[0].plugin.week_number }}期</text></template>
+                                                class="total-text">x</text>{{ mch.goods_list[0].plugin.week_number
+                                            }}期</text></template>
                                     <template v-else>￥{{ mch.express_price }}</template>
                                 </view>
                             </view>
@@ -438,7 +441,8 @@
         <view class="submit-bar u-bottom-fixed dir-top-nowrap safe-area-inset-bottom" v-if="previewData">
             <view class="full-tip full-tip-show" v-if="previewData.next_full_reduce">
                 还差<span class="full-tip-text">{{ previewData.next_full_reduce.diff }}</span>元<span
-                    class="full-tip-text">{{ previewData.next_full_reduce.text }}</span>
+                    class="full-tip-text">{{
+                        previewData.next_full_reduce.text }}</span>
             </view>
             <view class="bd-bottom dir-left-nowrap">
                 <view class="box-grow-1 cross-center u-submit-bar-height">
@@ -450,11 +454,11 @@
                                 {{ custom_currency }}+
                             </text>
                             <template v-if="previewData.vip_card_discount_total_price">
-                                ￥<text
-                                    style="font-size: 52rpx;font-family: Alibaba;">{{ previewData.vip_card_discount_total_price }}</text>
+                                ￥<text style="font-size: 52rpx;font-family: Alibaba;">{{
+                                    previewData.vip_card_discount_total_price }}</text>
                             </template>
-                            <template v-else>￥<text
-                                    style="font-size: 52rpx;font-family: Alibaba;">{{ previewData.total_price }}</text></template>
+                            <template v-else>￥<text style="font-size: 52rpx;font-family: Alibaba;">{{
+                                previewData.total_price }}</text></template>
                         </view>
                         <view v-if="previewData.vip_card_price > 0" :class="[themeTextClass]"
                             :style="{ 'color': !is_gift ? theme.color : '', 'font-size': '20rpx' }">包含SVIP费用:
@@ -480,7 +484,8 @@
         <view v-if="showWeeklyBuySend" class="weekly-dialog main-center cross-center">
             <view class="weekly-dialog-content dir-top-nowrap main-center">
                 <view class="weekly-dialog-title">配送日期</view>
-                <view class="weekly-dialog-text" v-if="week.week_type == 5 && week.week_val">{{ week.week_val.week_val }}
+                <view class="weekly-dialog-text" v-if="week.week_type == 5 && week.week_val">{{ week.week_val.week_val
+                    }}
                 </view>
                 <view class="weekly-dialog-item dir-left-wrap" v-if="week.week_type == 6">
                     <view v-for="item in dateList" :key="item.day" :class="item.active ? 'active' : ''"
@@ -808,9 +813,15 @@ export default {
                         response.data.mch_list[i].showInsertRows = false;
                     }
                     if (typeof response.data.address !== 'object') {
-                        let addressBuff = new Buffer(response.data.address, 'base64')
-                        let address = addressBuff.toString('utf8');
-                        response.data.address = JSON.parse(address);
+                        //let addressBuff = new Buffer(res.data.address, 'base64')
+                        // let address = addressBuff.toString('utf8');
+                        // console.log('address', address);
+                        let addressBuff = uni.base64ToArrayBuffer(response.data.address);
+                        //console.log('addressBuff', addressBuff);
+                        const decoder = new TextDecoder("utf-8");
+                        const addressStr = decoder.decode(addressBuff);
+                        response.data.address = JSON.parse(addressStr);
+                        //console.log('address', response.data.address);
                     }
                     this.previewData = response.data;
                     if (response.data.mch_list.length > 0 && response.data.mch_list[0].goods_list.length > 0 && response.data.mch_list[0].goods_list[0].sign == 'weekly_buy') {
@@ -830,9 +841,10 @@ export default {
                         },
                     });
                 }
-            }).catch(() => {
+            }).catch((e) => {
                 this.loadingPreviewData = false;
                 uni.hideLoading();
+                console.error("error", e);
             });
         },
         navigateStore(mchIndex) {

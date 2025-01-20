@@ -51,7 +51,8 @@
                                                 style="display: block; width: 22rpx;height: 26rpx;"></image>
                                         </view>
                                         <view v-if="getLocationFail" @click.stop="openLocationSetting"
-                                            :style="{ 'color': getTheme.color, 'border-color': theme.border }">获取位置</view>
+                                            :style="{ 'color': getTheme.color, 'border-color': theme.border }">获取位置
+                                        </view>
                                         <view v-else-if="store.distance != '-m'">距您{{ store.distance }}</view>
                                     </view>
                                 </view>
@@ -305,9 +306,15 @@ export default {
                     this.dis_send_type = res.data.mch_list[0].delivery.send_type;
                     this.mch = res.data.mch_list[0];
                     if (typeof res.data.address !== 'object') {
-                        let addressBuff = new Buffer(res.data.address, 'base64')
+                        /* let addressBuff = new Buffer(res.data.address, 'base64')
                         let address = addressBuff.toString('utf8');
-                        res.data.address = JSON.parse(address);
+                        res.data.address = JSON.parse(address); */
+                        let addressBuff = uni.base64ToArrayBuffer(res.data.address);
+                        //console.log('addressBuff', addressBuff);
+                        const decoder = new TextDecoder("utf-8");
+                        const addressStr = decoder.decode(addressBuff);
+                        res.data.address = JSON.parse(addressStr);
+                        //console.log('address', response.data.address);
                     }
                     this.address = res.data.address;
                     this.address_disabled = res.data.address_enable;
@@ -343,9 +350,15 @@ export default {
                     this.send_type = res.data.mch_list[0].delivery.send_type_list;
                     this.mch = res.data.mch_list[0];
                     if (typeof res.data.address !== 'object') {
-                        let addressBuff = new Buffer(res.data.address, 'base64')
+                        /* let addressBuff = new Buffer(res.data.address, 'base64')
                         let address = addressBuff.toString('utf8');
-                        res.data.address = JSON.parse(address);
+                        res.data.address = JSON.parse(address); */
+                        let addressBuff = uni.base64ToArrayBuffer(res.data.address);
+                        //console.log('addressBuff', addressBuff);
+                        const decoder = new TextDecoder("utf-8");
+                        const addressStr = decoder.decode(addressBuff);
+                        res.data.address = JSON.parse(addressStr);
+                        //console.log('address', response.data.address);
                     }
                     this.address = res.data.address;
                     this.address_disabled = res.data.address_enable;
