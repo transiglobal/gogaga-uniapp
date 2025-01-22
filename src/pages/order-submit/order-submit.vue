@@ -648,7 +648,7 @@ export default {
     },
     methods: {
         getCouponLength(e) {
-            console.log(e)
+            //console.log(e)
             this.couponLength = e;
         },
         showSendTime() {
@@ -669,7 +669,7 @@ export default {
             })
         },
         getMall(e) {
-            console.log(e)
+            //console.log('getMall',e)
             if (e != undefined) {
                 this.is_open = e && e.is_open == 1 ? true : false;
                 if (this.is_open) {
