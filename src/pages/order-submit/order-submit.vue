@@ -560,8 +560,9 @@ export default {
         theme() {
             return this.userTheme ? this.userTheme : this.getTheme;
         },
-        ...mapGetters('mallConfig', {
-            getTheme: 'getTheme',
+        ...mapGetters({
+            getTheme: 'mallConfig/getTheme',
+            userInfo: 'user/info',
         }),
         themeBgClass() {
             if (this.userTheme && this.userTheme.indexOf('gift') >= 0) {
@@ -804,7 +805,7 @@ export default {
                     if (response.data.allZiti && !response.data.address) {
                         response.data.address = {
                             name: '',
-                            mobile: '',
+                            mobile: this.userInfo.mobile ? this.userInfo.mobile : '',
                         };
                     }
                     for (let i in response.data.mch_list) {
@@ -1234,6 +1235,22 @@ export default {
                     this.bookStorage('save', this.$store.state.orderSubmit.formData.list[i].store_id);
                 }
             }
+            if (!this.previewData.address.name) {
+                uni.showModal({
+                    title: '提示',
+                    content: '未填入联系人名称',
+                    showCancel: false,
+                });
+                return;
+            };
+            if (!this.previewData.address.mobile) {
+                uni.showModal({
+                    title: '提示',
+                    content: '未填入联系人手机号',
+                    showCancel: false,
+                });
+                return;
+            };
             if (this.submitLock) return;
             this.submitLock = true;
             this.$subscribe(this.previewData.template_message_list).then(res => {
