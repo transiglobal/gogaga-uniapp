@@ -1,5 +1,5 @@
 <template>
-    <app-layout>
+    <app-layout :haveBackground="false">
         <!-- #ifdef H5 -->
         <bd-h5-back :iconStyle="2" height="88" width="100"></bd-h5-back>
         <!-- #endif -->

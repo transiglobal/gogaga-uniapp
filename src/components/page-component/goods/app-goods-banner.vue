@@ -92,7 +92,7 @@ export default {
         isCart: {
             type: Boolean,
             default() {
-                return true;
+                return false;
             }
         },
         videoUrl: {

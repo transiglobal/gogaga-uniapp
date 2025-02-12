@@ -4,7 +4,8 @@
             <view :class="[`user`, recharge ? `` : `recharge`, nextMember && nextMember.money > 0 ? `` : `less`]"
                 v-if="userInfo">
                 <view v-if="detail.rules != '' && level > 0" class="question" @click="toRules">
-                    <image load-lazy="true" src="./../image/question.png"></image>
+                    <span>会员说明</span>
+                    <!-- <image load-lazy="true" src="./../image/question.png"></image> -->
                 </view>
                 <!-- 开通充值后的模块 -->
                 <view class="user-info">
@@ -468,6 +469,8 @@ export default {
 
 .question {
     position: absolute;
+    color: #999;
+    font-size: 24rpx;
     right: 24rpx;
     top: 24rpx;
     z-index: 99;

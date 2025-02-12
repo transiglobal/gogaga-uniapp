@@ -1,5 +1,5 @@
 <template>
-    <app-layout>
+    <app-layout :haveBackground="false">
         <view v-if="setting" class="balance-head dir-top-nowrap cross-center"
             :style="{ 'background-image': `url(${setting.bj_pic_url.url})` }">
             <image @click="getRules" class="balance-legend"

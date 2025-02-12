@@ -10,13 +10,13 @@
                     <image v-if="is_vip_card_user && is_icon_super_vip == '1'" src="/static/image/vip_icon.png"
                         class="vip_icon"></image>
                 </view>
-                <view class="box-grow-1 info-container">
+                <view class="box-grow-1 info-container-3">
                     <template v-if="isLogin">
-                        <view class="dir-left-nowrap cross-center">
+                        <view class="dir-left-nowrap cross-center" @click="goSetting">
                             <view v-if="userInfo" class="nickname t-omit" :style="{ 'color': textColor }">
                                 {{ userInfo.nickname }}</view>
                             <!--#ifdef MP-WEIXIN -->
-                            <button class="u-refresh dir-left-nowrap main-between cross-center member-margin"
+                            <!-- <button class="u-refresh dir-left-nowrap main-between cross-center member-margin"
                                 scope="userInfo" @click="getUserInfoClick" v-if="canIUseGetUserProfile">
                                 <icon class="u-icon" type></icon>
                                 <text>刷新</text>
@@ -26,7 +26,7 @@
                                 @getuserinfo="getUserInfo" v-else>
                                 <icon class="u-icon" type></icon>
                                 <text>刷新</text>
-                            </button>
+                            </button> -->
                             <!-- #endif-->
                             <!--#ifdef H5 -->
                             <button class="u-refresh dir-left-nowrap main-between cross-center member-margin"
@@ -288,12 +288,15 @@ export default {
             }
         },
         getMemberPicUrl() {
-            return this.memberPicUrl;
+            //return this.memberPicUrl;
             // todo 此处选哪个图标待确认
+            //console.log("pic url", this.memberPicUrl, this.userInfo.identity.member_pic_url);
             if (this.memberPicUrl) {
                 return this.memberPicUrl;
-            } else {
+            } else if (this.userInfo) {
                 return this.userInfo.identity.member_pic_url;
+            } else {
+                return '/static/image/user-default-avatar.png';
             }
         },
         canIUseGetUserProfile() {
@@ -346,6 +349,11 @@ export default {
         goMember() {
             uni.navigateTo({
                 url: '/pages/member/index/index',
+            });
+        },
+        goSetting() {
+            uni.navigateTo({
+                url: '/pages/registered/setting',
             });
         },
         getUserInfoClick(userInfoResult) {
@@ -474,6 +482,15 @@ export default {
     padding: 0rpx;
     position: relative;
     z-index: 997;
+}
+
+.info-container-3 {
+    padding: 0rpx;
+    position: relative;
+    z-index: 997;
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
 }
 
 .address-container {

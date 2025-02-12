@@ -126,7 +126,7 @@ export default {
             // #endif
             // #ifdef MP-WEIXIN
             this.$user.getUserProfile(e).then(res => {
-                console.log(res)
+                //console.log(res)
                 this.getUserInfo(res);
             }).catch(res => {
                 console.log(res)

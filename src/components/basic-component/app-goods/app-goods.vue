@@ -1110,7 +1110,7 @@ export default {
                 line-height: 30rpx;
                 color: #bbb;
                 font-size: 24rpx;
-                margin: 30rpx 0;
+                margin-top: 30rpx;
             }
 
             .tag {

@@ -13,7 +13,8 @@
                         :style="{ 'background': 'radial-gradient(64rpx at left bottom,transparent 50%,' + data.bg_color + ' 50%)', 'top': bg_height - 32 + 'rpx', 'right': '0' }">
                     </view>
                 </view>
-                <view class="mode-3" v-if="data.bg_style == 1 && data.mode == 3" :style="{ 'height': bg_height + 'rpx' }">
+                <view class="mode-3" v-if="data.bg_style == 1 && data.mode == 3"
+                    :style="{ 'height': bg_height + 'rpx' }">
                     <view :style="{ 'background-color': data.bg_color }"></view>
                 </view>
                 <view :class="data.top_style == 2 ? 'dir-top-nowrap cross-center' : 'dir-left-nowrap cross-center'"
@@ -33,29 +34,39 @@
                         <button class="update" @click="getUserInfo" v-if="isWechat"></button>
                         <!-- #endif-->
                     </view>
-                    <view class="user-card" v-if="userInfo">
-                        <view
-                            :class="data.top_style == 2 ? 'main-center cross-center' : 'dir-left-nowrap cross-center'">
-                            <view class="user-name"
-                                :style="{ 'color': data.nickname_color, fontSize: `${data.nickname_size}rpx` }">
-                                {{ userInfo.nickname }}</view>
-                            <image @click="router('/plugins/teller/index/index')" class="user-code-icon"
-                                v-if="data.code == 1" :src="data.code_pic"></image>
-                            <image @click="router('/pages/address/address')"
-                                v-if="data.address && data.address.status == 1 && data.address.mode == 2"
-                                class="user-code-icon" :src="data.address.pic_url"></image>
-                        </view>
-                        <view v-if="mall.setting.is_icon_members_grade == 1"
-                            :class="data.top_style == 2 ? 'dir-top-nowrap main-center cross-center' : 'dir-left-nowrap'">
-                            <view @click="router('/pages/member/index/index')" class="member-info">
-                                <image
-                                    :src="userInfo && userInfo.identity && userInfo.identity.member_pic_url ? userInfo.identity.member_pic_url : data.member_pic_url">
-                                </image>
-                                <view>{{ userInfo && userInfo.identity ? userInfo.identity.level_name :
-                                    data.general_user_text}}</view>
+                    <template v-if="userInfo">
+                        <view class="user-card">
+                            <view
+                                :class="data.top_style == 2 ? 'main-center cross-center' : 'dir-left-nowrap cross-center'"
+                                @click="getUserInfoClick">
+                                <view>
+                                    <view class="user-name"
+                                        :style="{ 'color': data.nickname_color, fontSize: `${data.nickname_size}rpx` }">
+                                        {{ userInfo.nickname }}</view>
+
+                                    <view class="user-name"
+                                        :style="{ 'color': data.nickname_color, fontSize: `${data.nickname_size}rpx` }">
+                                        {{ userInfo.mobile }}
+                                    </view>
+                                </view>
+                                <image @click="router('/plugins/teller/index/index')" class="user-code-icon"
+                                    v-if="data.code == 1" :src="data.code_pic"></image>
+                                <image @click="router('/pages/address/address')"
+                                    v-if="data.address && data.address.status == 1 && data.address.mode == 2"
+                                    class="user-code-icon" :src="data.address.pic_url"></image>
+                            </view>
+                            <view v-if="mall.setting.is_icon_members_grade == 1"
+                                :class="data.top_style == 2 ? 'dir-top-nowrap main-center cross-center' : 'dir-left-nowrap'">
+                                <view @click="router('/pages/member/index/index')" class="member-info">
+                                    <image
+                                        :src="userInfo && userInfo.identity && userInfo.identity.member_pic_url ? userInfo.identity.member_pic_url : data.member_pic_url">
+                                    </image>
+                                    <view>{{ userInfo && userInfo.identity ? userInfo.identity.level_name :
+                                        data.general_user_text }}</view>
+                                </view>
                             </view>
                         </view>
-                    </view>
+                    </template>
                     <template v-else>
                         <app-form-id>
                             <view :class="data.login_style != 2 ? 'login-btn' : 'login-btn login-text'"
@@ -261,15 +272,21 @@ export default {
             this.$store.dispatch('user/accessToken');
         },
         getUserInfoClick(userInfoResult) {
-            this.$user.getUserProfile(userInfoResult).then(e => {
+            uni.navigateTo({
+                url: '/pages/registered/setting'
+            });
+            /* this.$user.getUserProfile(userInfoResult).then(e => {
                 this.getUserInfo(e);
             }).catch(e => {
                 console.log(e)
-            })
+            }) */
         },
         getUserInfo(userInfoResult) {
+            uni.navigateTo({
+                url: '/pages/registered/setting'
+            });
             // #ifdef MP
-            let _this = this;
+            /* let _this = this;
             uni.login({
                 scopes: 'auth_user',
                 success(loginResult) {
@@ -298,10 +315,10 @@ export default {
                         }
                     });
                 }
-            });
+            }); */
             // #endif
             // #ifdef H5
-            this.$request({
+            /* this.$request({
                 url: this.$api.registered.url,
                 method: 'get',
                 data: {
@@ -318,7 +335,7 @@ export default {
                         url: '/pages/registered/sign'
                     });
                 }
-            });
+            }); */
             // #endif
         }
     }
@@ -390,9 +407,16 @@ export default {
             width: 100%;
             z-index: 3;
 
+            .user-card {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                width: 80%;
+            }
+
             .user-name {
                 max-width: 320rpx;
-                font-size: 40rpx;
+                font-size: 35rpx;
                 white-space: nowrap;
                 overflow: hidden;
                 text-overflow: ellipsis;

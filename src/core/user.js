@@ -31,8 +31,8 @@ export default {
                     mask: true,
                     title: '正在登录',
                 });
-				// #ifdef MP-BAIDU
-				swan.getLoginCode({
+                // #ifdef MP-BAIDU
+                swan.getLoginCode({
                     scopes: 'auth_base',
                     success(loginResult) {
                         const data = {
@@ -61,12 +61,12 @@ export default {
                         });
                     },
                     fail(error) {
-						console.log('---登录出错--' . error)
+                        console.log('---登录出错--'.error)
                         reject(error);
                     }
                 });
-				// #endif
-				// #ifndef MP-BAIDU
+                // #endif
+                // #ifndef MP-BAIDU
                 uni.login({
                     scopes: 'auth_base',
                     success(loginResult) {
@@ -99,7 +99,7 @@ export default {
                         reject(error);
                     }
                 });
-				// #endif
+                // #endif
             };
             this.getUserInfoReject = (e) => {
                 reject(e);
@@ -206,45 +206,45 @@ export default {
         }
         // #endif
     },
-	getUserProfile(userInfoResult) {
+    getUserProfile(userInfoResult) {
         return new Promise((resolve, reject) => {
-			// #ifdef MP-WEIXIN
-			if (!wx.canIUse('getUserProfile')) {
-				resolve(userInfoResult);
-			}
-			wx.getUserProfile({
-				desc: '用于完善会员资料',
-				success(res) {
-					resolve({
-						detail: {
-							encryptedData: res.encryptedData,
-							iv: res.iv,
-							rawData: res.rawData,
-							signature: res.signature,
-							errMsg: 'getUserInfo:ok'
-						}
-					});
-				},
-				fail(res) {
-					reject(res);
-				}
-			})
-			// #endif
-			// #ifndef MP-WEIXIN
-			resolve(userInfoResult);
-			// #endif
-		})
-	},
-	canIUseGetUserProfile() {
-		// #ifdef MP-WEIXIN
-		if (wx.canIUse('getUserProfile')) {
-			return true;
-		} else {
-			return false;
-		}
-		// #endif
-		// #ifndef MP-WEIXIN
-			return false;
-		// #endif
-	}
+            // #ifdef MP-WEIXIN
+            if (!wx.canIUse('getUserProfile')) {
+                resolve(userInfoResult);
+            }
+            wx.getUserProfile({
+                desc: '用于完善会员资料',
+                success(res) {
+                    resolve({
+                        detail: {
+                            encryptedData: res.encryptedData,
+                            iv: res.iv,
+                            rawData: res.rawData,
+                            signature: res.signature,
+                            errMsg: 'getUserInfo:ok'
+                        }
+                    });
+                },
+                fail(res) {
+                    reject(res);
+                }
+            })
+            // #endif
+            // #ifndef MP-WEIXIN
+            resolve(userInfoResult);
+            // #endif
+        })
+    },
+    canIUseGetUserProfile() {
+        // #ifdef MP-WEIXIN
+        if (wx.canIUse('getUserProfile')) {
+            return true;
+        } else {
+            return false;
+        }
+        // #endif
+        // #ifndef MP-WEIXIN
+        return false;
+        // #endif
+    }
 }

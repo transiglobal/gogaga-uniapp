@@ -1,5 +1,5 @@
 <template>
-    <app-layout>
+    <app-layout :haveBackground="false">
 
         <view class="f-favorite">
 
@@ -120,7 +120,8 @@
                                                     <text class="price-float"
                                                         v-if="item.priceList.priceInt > 0 || item.priceList.priceInt == 0">￥</text>
                                                     <text class="price-int"
-                                                        :class="item.priceList.priceInt > 0 || item.priceList.priceInt == 0 ? '' : 'text'">{{ item.priceList.priceInt }}</text>
+                                                        :class="item.priceList.priceInt > 0 || item.priceList.priceInt == 0 ? '' : 'text'">{{
+                                                            item.priceList.priceInt }}</text>
                                                     <text class="price-float">{{ item.priceList.priceFloat }}</text>
                                                 </text>
                                             </view>
@@ -143,7 +144,8 @@
                             <view class="f-content dir-top-wrap main-between">
                                 <view>
                                     <text class="t-omit-two f-title"
-                                        :style="{ 'opacity': item.status_type === 3 ? '0.5' : '1' }">{{ item.name
+                                        :style="{ 'opacity': item.status_type === 3 ? '0.5' : '1' }">{{
+                                            item.name
                                         }}</text>
                                     <view class="f-scale" v-if="item.status_type != 3">{{ item.sales }}</view>
                                 </view>
@@ -173,7 +175,8 @@
                                                 <text class="price-float"
                                                     v-if="item.priceList.priceInt > 0 || item.priceList.priceInt == 0">￥</text>
                                                 <text class="price-int"
-                                                    :class="item.priceList.priceInt > 0 || item.priceList.priceInt == 0 ? '' : 'text'">{{ item.priceList.priceInt }}</text>
+                                                    :class="item.priceList.priceInt > 0 || item.priceList.priceInt == 0 ? '' : 'text'">{{
+                                                        item.priceList.priceInt }}</text>
                                                 <text class="price-float">{{ item.priceList.priceFloat }}</text>
                                             </text>
                                         </view>
@@ -234,15 +237,17 @@
                                     宝贝已失效
                                 </view>
                                 <template v-else-if="item.is_negotiable == 1">
-                                    <view :style="{ 'color': getTheme.color, 'margin-bottom': '8rpx' }">{{ negotiable_text ?
-                                        negotiable_text : '价格面议'}}</view>
+                                    <view :style="{ 'color': getTheme.color, 'margin-bottom': '8rpx' }">{{
+                                        negotiable_text ?
+                                            negotiable_text : '价格面议' }}</view>
                                 </template>
                                 <view v-else class="dir-left-nowrap main-between">
                                     <text class="f-price" :style="{ 'color': getTheme.color }">
                                         <text class="price-float"
                                             v-if="item.priceList.priceInt > 0 || item.priceList.priceInt == 0">￥</text>
                                         <text class="price-int"
-                                            :class="item.priceList.priceInt > 0 || item.priceList.priceInt == 0 ? '' : 'text'">{{ item.priceList.priceInt }}</text>
+                                            :class="item.priceList.priceInt > 0 || item.priceList.priceInt == 0 ? '' : 'text'">{{
+                                                item.priceList.priceInt }}</text>
                                         <text class="price-float">{{ item.priceList.priceFloat }}</text>
                                     </text>
                                 </view>
@@ -333,9 +338,9 @@ export default {
                 {
                     name: '商品'
                 },
-                {
+                /* {
                     name: '专题'
-                },
+                }, */
             ].concat(this.permissions.indexOf('mch') === -1 ? [] : {
                 name: '店铺'
             })

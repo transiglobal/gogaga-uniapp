@@ -108,12 +108,12 @@
                         </view>
                         <view v-if="calcSendType(lineData.send_type, 4)">
                             <view class="account top">会员奖励</view>
-                            <view class="display-box dir-left-nowrap cross-center">
+                            <view class="display-box dir-left cross-center">
                                 <view class="left box-grow-0 main-center">
                                     <image :src="appImg.mall.icon_member"></image>
                                 </view>
                                 <view class="box-grow-0 line"></view>
-                                <view v-if="lineData.member" class="text t-omit">
+                                <view v-if="lineData.member" class="text">
                                     <view v-for="(right, index) in lineData.member.rights" :key="index"
                                         v-text="right.content"></view>
                                 </view>
@@ -134,7 +134,7 @@
                                     </view>
                                 </view>
                                 <view class="box-grow-0 line"></view>
-                                <view class="text t-omit">
+                                <view class="text">
                                     <view v-if="coupon.type == 1 && coupon.discount_limit">优惠上限：￥{{
                                         coupon.discount_limit }}</view>
                                     <view v-if="coupon.expire_type == 1">有效日期：领取后{{ coupon.expire_day }}天过期</view>
@@ -154,7 +154,7 @@
                                     <view class="t-omit">{{ card.name }}</view>
                                 </view>
                                 <view class="box-grow-0 line"></view>
-                                <view class="text t-omit">
+                                <view class="text ">
                                     <view>剩余{{ card.number }}次</view>
                                     <view v-if="card.expire_type == 1">有效日期：领取后{{ card.expire_day }}天过期</view>
                                     <view v-if="card.expire_type == 2">

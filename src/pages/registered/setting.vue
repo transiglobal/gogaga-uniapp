@@ -1,31 +1,35 @@
 <template>
     <view class="bd-setting">
-        <view @click="router('/pages/registered/authentication')" class="bd-item dir-left-nowrap main-between cross-center">
+        <view class="bd-item dir-left-nowrap main-between cross-center">
             <text>手机号</text>
-            <view>
-                <text>{{userInfo && userInfo.mobile | setIphone}}</text>
+            <view @click="router('/pages/binding/binding')">
+                <text>{{ userInfo && userInfo.mobile | setIphone }}</text>
                 <image src="/static/image/icon/arrow-right.png" class="bd-arrow"></image>
             </view>
         </view>
-        <view @click="router('/pages/registered/password')" class="bd-item dir-left-nowrap main-between cross-center">
+        <!-- <view @click="router('/pages/registered/password')" class="bd-item dir-left-nowrap main-between cross-center">
             <text>登入密码</text>
             <view>
                 <text>修改</text>
                 <image src="/static/image/icon/arrow-right.png" class="bd-arrow"></image>
             </view>
-        </view>
-        <view class="bd-item dir-left-nowrap main-between cross-center" @click="setAvatar">
+        </view> -->
+        <view class="bd-item dir-left-nowrap main-between cross-center">
+            <!-- @click="setAvatar"-->
             <text>头像</text>
             <view class="cross-center">
-                <image class="bd-avatar" :src="userInfo.avatar"></image>
+                <button open-type="chooseAvatar" @chooseavatar="onChooseAvatar">
+                    <image class="bd-avatar" :src="userInfo.avatar"></image>
+                </button>
                 <image src="/static/image/icon/arrow-right.png" class="bd-arrow"></image>
             </view>
         </view>
-        <view @click="router('/pages/registered/nickname')" class="bd-item dir-left-nowrap main-between cross-center">
+        <view class="bd-item dir-left-nowrap main-between cross-center">
             <text>昵称</text>
-            <view>
-                <text>{{userInfo.nickname}}</text>
-                <image src="/static/image/icon/arrow-right.png" class="bd-arrow"></image>
+            <view class="dir-left-nowrap main-between cross-center">
+                <input style="text-align: right;" type="nickname" v-model="nickname" />
+                <!-- <image src="/static/image/icon/arrow-right.png" class="bd-arrow"></image> -->
+                <button class="update-btn" @click="updateNickname">保存</button>
             </view>
         </view>
         <view class="bd-btn" @click="logOut">退出登入</view>
@@ -33,98 +37,161 @@
 </template>
 
 <script>
-    import {mapState} from 'vuex';
-    import uploadFile from "@/core/upload";
-    export default {
-        name: "setting",
+import { mapState } from 'vuex';
+export default {
+    name: "setting",
 
-        computed: {
-            ...mapState({
-                userInfo: state => state.user.info
+    computed: {
+        ...mapState({
+            userInfo: state => state.user.info
+        })
+    },
+    filters: {
+        setIphone(data) {
+            return data && data.replace(/^(\d{3})\d{4}(\d{4})$/, '$1****$2');
+        }
+    },
+    data() {
+        return {
+            nickname: ''
+        }
+    },
+    onLoad() {
+        this.nickname = this.userInfo.nickname;
+    },
+    methods: {
+        router(data) {
+            console.log('router', data);
+            uni.navigateTo({
+                url: data
             })
         },
-        filters: {
-            setIphone(data) {
-                return data && data.replace(/^(\d{3})\d{4}(\d{4})$/, '$1****$2');
+        logOut() {
+            this.$request({
+                url: this.$api.registered.logout,
+
+            }).then(res => {
+                if (res.code === 0) {
+                    this.$store.dispatch('user/logout');
+                    uni.navigateBack();
+                }
+            })
+        },
+        async updateAvatar(avatarUrl) {
+            try {
+                await this.$request({
+                    url: this.$api.registered.avatar,
+                    method: 'post',
+                    data: { avatar: avatarUrl }
+                });
+                this.userInfo.avatar = avatarUrl;
+                uni.showToast({
+                    title: '头像更新成功',
+                    icon: 'success'
+                });
+            } catch (error) {
+                console.error('更新头像失败:', error);
             }
         },
-        methods: {
-            router(data) {
-                uni.navigateTo({
-                    url: data
-                })
-            },
-            logOut() {
-                this.$request({
-                    url: this.$api.registered.logout,
-
-                }).then(res => {
-                    if (res.code === 0) {
-                        this.$store.dispatch('user/logout');
-                        uni.navigateBack();
-                    }
-                })
-            },
-            setAvatar() {
-                let _this = this;
-                uni.chooseImage({
-                    count: 1,
-                    sizeType: ['original', 'compressed'],
-                    sourceType: ['album', 'camera'],
-                    success(res) {
-                        uni.uploadFile({
-                            url: _this.$api.upload.file,
-                            filePath: res.tempFilePaths[0],
-                            name: 'file',
-                            success(response) {
-                                _this.userInfo.avatar = JSON.parse(response.data).data.url;
-                                _this.$request({
-                                    url: _this.$api.registered.avatar,
-                                    method: 'post',
-                                    data: {
-                                        avatar: JSON.parse(response.data).data.url
-                                    }
-                                })
-                            }
-                        });
-                    }
+        async updateNickname(e) {
+            try {
+                //console.log('update nickname', this.nickname);
+                await this.$request({
+                    url: this.$api.registered.nickName,
+                    method: 'post',
+                    data: { nickname: this.nickname }
                 });
+                this.userInfo.nickname = this.nickname;
+                uni.showToast({
+                    title: '昵称更新成功',
+                    icon: 'success'
+                });
+            } catch (error) {
+                console.error('更新昵称失败:', error);
             }
+        },
+        setAvatar() {
+            let _this = this;
+            uni.chooseImage({
+                count: 1,
+                sizeType: ['original', 'compressed'],
+                sourceType: ['album', 'camera'],
+                success(res) {
+                    uni.uploadFile({
+                        url: _this.$api.upload.file,
+                        filePath: res.tempFilePaths[0],
+                        name: 'file',
+                        success(response) {
+                            const avatarUrl = JSON.parse(response.data).data.url;
+                            _this.updateAvatar(avatarUrl);
+                        }
+                    });
+                }
+            });
+        },
+        async onChooseAvatar(e) {
+            let _this = this;
+            const { avatarUrl } = e.detail;
+            await uni.uploadFile({
+                url: _this.$api.upload.file,
+                filePath: avatarUrl,
+                name: 'file',
+                success(response) {
+                    const remoteAvatarUrl = JSON.parse(response.data).data.url;
+                    _this.updateAvatar(remoteAvatarUrl);
+                }
+            });
         }
     }
+}
 </script>
 
-<style scoped >
-    .bd-setting {
-        padding: 0 24upx;
-        background-color: #ffffff;
-    }
-    .bd-item {
-        height: 100upx;
-        font-size: 28upx;
-        color: #353535;
-        border-bottom: 2upx solid #f4f4f4;
-    }
-    .bd-arrow {
-        width: 12upx;
-        height: 22upx;
-        margin-left:20upx;
-    }
-    .bd-btn {
-        text-align: center;
-        height: 100upx;
-        line-height: 100upx;
-        position: fixed;
-        bottom: 30upx;
-        width: 702upx;
-        color: #353535;
-        border-radius: 16upx;
-        box-shadow: 0 0 8upx rgba(0, 0, 0, .05);
-        background-color: #ffffff;
-    }
-    .bd-avatar {
-        width: 80upx;
-        height: 80upx;
-    }
+<style scoped lang="scss">
+.bd-setting {
+    padding: 0 24upx;
+    background-color: #ffffff;
+}
 
+.bd-item {
+    height: 100upx;
+    font-size: 28upx;
+    color: #353535;
+    border-bottom: 2upx solid #f4f4f4;
+}
+
+.bd-arrow {
+    width: 12upx;
+    height: 22upx;
+    margin-left: 20upx;
+}
+
+.bd-btn {
+    text-align: center;
+    height: 100upx;
+    line-height: 100upx;
+    position: fixed;
+    bottom: 30upx;
+    width: 702upx;
+    color: #ffffff;
+    border-radius: 16upx;
+    box-shadow: 0 0 8upx rgba(0, 0, 0, .05);
+    background-color: #353535;
+}
+
+.update-btn {
+    text-align: center;
+    height: 50upx;
+    line-height: 50upx;
+    margin-left: 20upx;
+    color: #ffffff;
+    border-radius: 16upx;
+    font-size: 24upx;
+    box-shadow: 0 0 8upx rgba(0, 0, 0, .05);
+    background-color: #353535;
+}
+
+.bd-avatar {
+    width: 80upx;
+    height: 80upx;
+}
 </style>

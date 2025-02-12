@@ -440,7 +440,7 @@ const apiUrl = {
         mch_poster: 'plugin/mch/api/diy/mch-poster',
         weitao_poster: 'plugin/mch/api/diy/weitao-poster',
         self_poster: 'plugin/mch/api/mch/self-poster',
-        self_save_poster:  'plugin/mch/api/mch/self-save-poster',
+        self_save_poster: 'plugin/mch/api/mch/self-save-poster',
     },
     app_admin: {
         index: 'api/admin/data-statistics/all_data',
@@ -793,9 +793,19 @@ const apiUrl = {
         purchase: 'plugin/fission/api/index/purchase',
         wechat: 'plugin/fission/api/index/wechat'
     },
-	customer: {
-		url: 'plugin/customer_service/api/index/url'
-	},
+    customer: {
+        url: 'plugin/customer_service/api/index/url'
+    },
+    //#ifdef MP-WEIXIN
+    registered: {
+        password: `plugin/mobile/api/user/password`,
+        nickName: `plugin/mobile/api/user/nickname`,
+        mobile: `plugin/mobile/api/user/mobile`,
+        weChat: `plugin/wechat/api/passport/check`,
+        avatar: `plugin/mobile/api/user/avatar`,
+        logout: `plugin/mobile/api/passport/logout`
+    }
+    // #endif
     // #ifdef H5
     registered: {
         captcha: `site/pic-captcha`,

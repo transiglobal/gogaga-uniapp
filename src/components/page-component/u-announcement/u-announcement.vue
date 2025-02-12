@@ -114,7 +114,7 @@ export default {
             setTimeout(() => {
                 let textQuery = new Promise(resolve => {
                     uni.createSelectorQuery().in(this).select(`#u-notice-content`).boundingClientRect().exec(ret => {
-                        this.textWidth = ret[0].width;
+                        this.textWidth = ret[0] ? ret[0].width : 0;
                         resolve();
                     });
                 });

@@ -1,5 +1,5 @@
 <template>
-    <app-layout>
+    <app-layout :haveBackground="false">
         <view class="sort-rule">
             <app-sort-rule @sort="setSort" :theme="getTheme" @setStyle="setStyle"
                 :route="mch_id ? `/pages/search/search?sign=mch&mch_id=${mch_id}` : '/pages/search/search'"></app-sort-rule>

@@ -170,7 +170,7 @@ export default {
             }
             if (this.haveBackground) {
                 //console.log("getTheme", this.getTheme);
-                style.backgroundColor = this.getTheme.background_s;
+                style.backgroundColor = this.getTheme.secondary_text;
             }
             return style;
         },

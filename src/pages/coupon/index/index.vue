@@ -1,5 +1,5 @@
 <template>
-    <app-layout>
+    <app-layout :haveBackground="false">
         <app-tab-nav :tabList="tabList" :activeItem="activeTab" @click="tabStatus" :theme="getTheme"></app-tab-nav>
         <view v-if="list.length == 0" class="tip">暂无相关优惠券</view>
         <view v-else class="list">
@@ -11,13 +11,13 @@
                     <image class="status" src="./../image/img-coupon-status-icon-2.png" v-if="activeTab == 3"></image>
                     <view class="item-left dir-top-nowrap main-center">
                         <view class="coupon-price t-omit" v-if="item.coupon.type == 2">￥{{ item.coupon.sub_price |
-                            reservedNum}}</view>
+                            reservedNum }}</view>
                         <view class="coupon-price t-omit" v-else>{{ item.coupon.discount | reservedNum }}折</view>
                         <view style="font-size: 10px" class="t-omit" v-if="item.coupon_min_price > 0">
                             满{{ item.coupon_min_price | reservedNum }}可用</view>
                         <view style="font-size: 10px" v-else>无门槛使用</view>
                         <view style="font-size: 10px" v-if="item.discount_limit">优惠上限:￥{{ item.discount_limit |
-                            reservedNum}}</view>
+                            reservedNum }}</view>
                     </view>
                     <view class="item-right">
                         <view class="item-name t-omit t-large t-large-color">{{ item.coupon.name }}</view>

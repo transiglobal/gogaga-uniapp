@@ -108,3 +108,15 @@ const app = new Vue({
     ...App
 });
 app.$mount();
+
+// 解决TextDecoder在uniapp中不支持的问题
+(function (global) {
+    if (typeof global.TextDecoder !== 'function') {
+        function _TextDecoder() { }
+        _TextDecoder.prototype.decode = function (arrayBuffer) {
+            return decodeURIComponent(escape(String.fromCharCode.apply(null, new Uint8Array(arrayBuffer))));
+        };
+        global.TextDecoder = _TextDecoder;
+    }
+})(globalThis);
+

@@ -1,5 +1,5 @@
 <template>
-    <app-layout>
+    <app-layout :haveBackground="false">
         <view class="nav">
             <swiper class='member-list' :current="index" @change="change" previous-margin='20px' next-margin="20px">
                 <swiper-item class='member-item' v-for="item in list" :key="item.id">
@@ -317,7 +317,7 @@ export default {
         height: 80rpx;
         line-height: 80rpx;
         width: 640rpx;
-        background-color: #b4914f;
+        background-color: #353535;
         border-radius: 40rpx;
         font-size: 32rpx;
         color: #ffffff;
