@@ -500,7 +500,7 @@ export default {
 .member-info {
     background: #3c3642;
     color: #fff;
-    font-size: $uni-font-size-weak-two;
+    //font-size: $uni-font-size-weak-two;
     padding: 6rpx 12rpx;
     border-radius: 1000rpx;
     height: 36rpx;

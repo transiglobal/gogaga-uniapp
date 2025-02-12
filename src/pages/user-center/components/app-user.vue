@@ -450,9 +450,9 @@ export default {
                 height: 32rpx;
                 line-height: 32rpx;
                 border-radius: 16rpx;
-                background-color: rgba(0, 0, 0, .25);
+                //background-color: rgba(0, 0, 0, .25);
                 color: #fff;
-                font-size: 24rpx;
+                //font-size: 24rpx;
                 width: auto;
                 display: inline-block;
                 position: relative;
@@ -463,11 +463,12 @@ export default {
                 }
 
                 image {
-                    width: 32rpx;
-                    height: 32rpx;
+                    width: 45rpx;
+                    height: 45rpx;
                     position: absolute;
-                    left: 0;
-                    top: 0;
+                    left: -10rpx;
+                    margin-right: 10rpx;
+                    top: -10rpx;
                     border-radius: 50%;
                     z-index: 3;
                 }
