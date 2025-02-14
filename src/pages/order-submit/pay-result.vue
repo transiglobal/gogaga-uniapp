@@ -1,5 +1,5 @@
 <template>
-    <app-layout>
+    <app-layout :haveBackground="false">
         <template v-if="result">
             <view :class="{ 'over-page': community }" class="pay-result mb-24">
                 <image :src="appImg.mall.order_pay_success" class="top-pic mb-24"></image>

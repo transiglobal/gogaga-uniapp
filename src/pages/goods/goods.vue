@@ -96,14 +96,14 @@
                                 </app-jump-button>
                             </view>
                             <view class="box-grow-1 dir-left-nowrap" v-else>
-                                <view v-if="goods.type === 'goods'" @click="clickAttr(0)"
+                                <!-- <view v-if="goods.type === 'goods'" @click="clickAttr(0)"
                                     :style="{ 'background': getTheme.background_s_gradient_btn, 'color': getTheme.secondary_text }"
                                     :class="['bd-btn', leftTip
                                     ]">
                                     加入购物车
-                                </view>
-                                <view :class="[goods.type === 'goods' ? 'bd-btn-right bd-btn-half' : 'box-grow-1']"
-                                    v-if="!(isTip == 0 && sell_time > 0)">
+                                </view> -->
+                                <!-- <view :class="[goods.type === 'goods' ? 'bd-btn-right bd-btn-half' : 'box-grow-1']" -->
+                                <view class="box-grow-1" v-if="!(isTip == 0 && sell_time > 0)">
                                     <app-jump-button form>
                                         <view @click="clickAttr(1)"
                                             :style="{ 'background': getTheme.background_gradient_btn, 'color': getTheme.main_text }"

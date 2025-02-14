@@ -18,7 +18,7 @@
             <!-- @click="setAvatar"-->
             <text>头像</text>
             <view class="cross-center">
-                <button open-type="chooseAvatar" @chooseavatar="onChooseAvatar">
+                <button class="avatar-btn" open-type="chooseAvatar" @chooseavatar="onChooseAvatar">
                     <image class="bd-avatar" :src="userInfo.avatar"></image>
                 </button>
                 <image src="/static/image/icon/arrow-right.png" class="bd-arrow"></image>
@@ -190,8 +190,15 @@ export default {
     background-color: #353535;
 }
 
-.bd-avatar {
+.avatar-btn {
     width: 80upx;
     height: 80upx;
+    margin: 0;
+    padding: 0;
+
+    .bd-avatar {
+        width: 80upx;
+        height: 80upx;
+    }
 }
 </style>

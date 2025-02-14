@@ -54,7 +54,7 @@ export default {
             changeStyle: true,
             sort_type: 1,
             first_req: true,
-            listStyle: false,
+            listStyle: true,
             noGoods: false,
             loading: false,
             sign: '',

@@ -43,7 +43,7 @@ export default {
         titleStyle() {
             let style = ``;
             if (this.refund) {
-                style += `background-image: url(${this.newPicUrl});background-size: 100% 100%;height: 120rpx`
+                //style += `background-image: url(${this.newPicUrl});background-size: 100% 100%;height: 120rpx`
             } else {
                 style += `background: linear-gradient(to bottom, ${this.getTheme.background}, ${this.getTheme.background_t});padding-bottom: ${this.hint ? '202rpx' : '276rpx'};height: 372rpx;`;
             }

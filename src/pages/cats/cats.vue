@@ -1,5 +1,5 @@
 <template>
-    <app-layout>
+    <app-layout :haveBackground="false">
         <template v-if="loading">
             <view class="app-search" v-if="search_bool">
                 <app-search-for></app-search-for>

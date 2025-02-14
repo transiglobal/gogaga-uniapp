@@ -1,5 +1,5 @@
 <template>
-    <app-layout>
+    <app-layout :haveBackground="false">
         <view v-if="isShow">
             <!--申请退款-->
             <view class="box" v-if="orderDetail.cancel_status == 0">
@@ -435,7 +435,7 @@ export default {
     .btn {
         border-radius: 40rpx;
         height: 80rpx;
-        background: #ff4544;
+        background: #353535;
         padding: 24rpx 0;
         color: #ffffff;
         font-size: 32rpx;
