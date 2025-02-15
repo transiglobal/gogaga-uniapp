@@ -8,8 +8,14 @@
                 </app-hotspot>
             </view>
             <view>
-                <app-hotspot :hotspot="auth_page.hotspot_cancel">
-                    <button class="login-btn" @click="cancel"></button>
+                <app-hotspot :hotspot="auth_page.hotspot_agree">
+                    <button :class="agree === true ? 'active-hotspot' : 'login-btn'" @click="agreement(true)"></button>
+                </app-hotspot>
+            </view>
+            <view>
+                <app-hotspot :hotspot="auth_page.hotspot_disagree">
+                    <button :class="agree === false ? 'active-hotspot' : 'login-btn'"
+                        @click="agreement(false)"></button>
                 </app-hotspot>
             </view>
             <view>
@@ -41,7 +47,9 @@ export default {
         appHotspot,
     },
     data() {
-        return {};
+        return {
+            agree: null,
+        };
     },
     computed: {
         openType() {
@@ -82,6 +90,10 @@ export default {
         link() {
             this.$store.commit('user/showLoginModal', false);
         },
+        agreement(state) {
+            console.log("agreement", state);
+            this.agree = state;
+        },
         cancel() {
             this.$store.commit('user/showLoginModal', false);
             this.$user.getUserInfoReject('getUserInfo fail: cancel.');
@@ -121,6 +133,14 @@ export default {
         },
         // #ifdef MP
         getUserInfoClick(e) {
+            if (!this.agree) {
+                uni.showToast({
+                    title: '请点击同意',
+                    duration: 1000,
+                    icon: 'none',
+                });
+                return;
+            }
             // #ifdef MP-TOUTIAO
             this.getUserInfo(e);
             // #endif
@@ -136,6 +156,14 @@ export default {
         // #endif
         getUserInfo(e) {
             // #ifdef H5
+            if (!this.agree) {
+                uni.showToast({
+                    title: '请点击同意',
+                    duration: 1000,
+                    icon: 'warning',
+                });
+                return;
+            }
             if (this.$jwx.isWechat()) {
                 this.$request({
                     url: this.$api.registered.url,
@@ -270,6 +298,16 @@ $login-padding: 200rpx 50rpx;
         height: 100%;
         opacity: 0;
         padding: 0;
+    }
+
+    .active-hotspot {
+        display: block;
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        margin: 0;
+        background: none;
+        border: 1px solid red;
     }
 
     .login-content {
