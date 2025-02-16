@@ -473,7 +473,7 @@ export default {
     color: #fff;
     font-size: 28rpx;
     right: 45rpx;
-    top: 24rpx;
+    top: 40rpx;
     z-index: 99;
 }
 

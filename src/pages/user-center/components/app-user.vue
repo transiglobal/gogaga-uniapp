@@ -409,7 +409,7 @@ export default {
 
             .user-card {
                 display: flex;
-                align-items: center;
+                align-items: flex-end;
                 justify-content: space-between;
                 width: 80%;
             }
@@ -456,19 +456,21 @@ export default {
                 width: auto;
                 display: inline-block;
                 position: relative;
-                margin-top: 8rpx;
+
+                //margin-top: 8rpx;
+                margin-bottom: 8rpx;
 
                 view {
                     padding: 0 12rpx 0 36rpx;
                 }
 
                 image {
-                    width: 45rpx;
-                    height: 45rpx;
+                    width: 50rpx;
+                    height: 50rpx;
                     position: absolute;
-                    left: -10rpx;
-                    margin-right: 10rpx;
-                    top: -10rpx;
+                    left: -15rpx;
+                    //margin-right: 20rpx;
+                    top: -12rpx;
                     border-radius: 50%;
                     z-index: 3;
                 }

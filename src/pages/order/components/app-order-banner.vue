@@ -65,7 +65,7 @@ export default {
 
 .text {
     z-index: 1;
-    color: #fff;
+    color: #353535;
     font-size: 32rpx;
     height: 32rpx;
     line-height: 32rpx;

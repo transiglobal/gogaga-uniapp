@@ -25,17 +25,19 @@
                                 <text class="price-float"
                                     v-if="item.priceList.priceInt > 0 || item.priceList.priceInt == 0">￥</text>
                                 <text class="price-int"
-                                    :class="item.priceList.priceInt > 0 || item.priceList.priceInt == 0 ? '' : 'text'">{{ item.priceList.priceInt }}</text>
+                                    :class="item.priceList.priceInt > 0 || item.priceList.priceInt == 0 ? '' : 'text'">{{
+                                    item.priceList.priceInt }}</text>
                                 <text class="price-float">{{ item.priceList.priceFloat }}</text>
                             </view>
                             <view
                                 v-if="item.is_level && (item.level_price > 0 || item.level_price == 0) && item.is_negotiable != 1"
-                                class="app-member-price" :style="{ 'background': theme.background_p, 'color': theme.color }">
+                                class="app-member-price"
+                                :style="{ 'background': theme.background_p, 'color': theme.color }">
                                 <view class="t-omit">会员价
                                     <text class="price-float">￥</text>
                                     <text class="price-int">{{ item.memberList.priceInt }}</text>
-                                    <text v-if="item.memberList.priceFloat != '.00'"
-                                        class="price-float">{{ item.memberList.priceFloat }}</text>
+                                    <text v-if="item.memberList.priceFloat != '.00'" class="price-float">{{
+                                        item.memberList.priceFloat }}</text>
                                 </view>
                             </view>
                             <view v-else-if="isListUnderlinePrice && item.is_negotiable != 1"
@@ -204,6 +206,7 @@ export default {
 .pic {
     width: #{200upx};
     height: #{200upx};
+    border-radius: #{8upx};
 
 }
 

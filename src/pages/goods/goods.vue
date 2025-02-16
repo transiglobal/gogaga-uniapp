@@ -107,7 +107,8 @@
                                     <app-jump-button form>
                                         <view @click="clickAttr(1)"
                                             :style="{ 'background': getTheme.background_gradient_btn, 'color': getTheme.main_text }"
-                                            :class="['bd-btn', 'bd-btn-color', 'box-grow-1', goods.type === 'goods' ? 'bd-btn-right' : '']">
+                                            :class="['bd-btn', 'bd-btn-color', 'box-grow-1']">
+                                            <!-- goods.type === 'goods' ? 'bd-btn-right' : '' -->
                                             {{ rightRemindText }}
                                         </view>
                                     </app-jump-button>
@@ -159,7 +160,8 @@
             <!--快捷导航-->
             <app-quick-navigation></app-quick-navigation>
             <u-attr v-if="is_negotiable === 0 && exchangeStatus == null && goods && goods.type" v-model="attrShow"
-                :goods="goods" :theme="getTheme" :checked="checked" @check="check" @update="updateCartNumber"></u-attr>
+                :goods="goods" :theme="getTheme" :checked="checked" @check="check" @update="updateCartNumber"
+                :is_show_left="false"></u-attr>
         </template>
         <app-buy-prompt height="48.5" v-if="config.is_purchase_frame == '1'"></app-buy-prompt>
         <app-close v-if="showClose" :modal="false" @update="getMall"></app-close>

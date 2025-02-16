@@ -500,7 +500,7 @@ export default {
 .member-info {
     background: #3c3642;
     color: #fff;
-    //font-size: $uni-font-size-weak-two;
+    font-size: 26rpx;
     padding: 6rpx 12rpx;
     border-radius: 1000rpx;
     height: 36rpx;
@@ -508,8 +508,8 @@ export default {
 
     .member-icon {
         display: block;
-        width: 44rpx;
-        height: 44rpx;
+        width: 50rpx;
+        height: 50rpx;
         margin-top: -6rpx;
         margin-bottom: -6rpx;
         margin-left: -12rpx;
@@ -581,6 +581,7 @@ export default {
 
         .nickname {
             margin-bottom: 12rpx;
+            font-size: 28rpx;
             color: $uni-important-color-black;
         }
     }
