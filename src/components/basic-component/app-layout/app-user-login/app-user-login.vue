@@ -9,12 +9,15 @@
             </view>
             <view>
                 <app-hotspot :hotspot="auth_page.hotspot_agree">
-                    <button :class="agree === true ? 'active-hotspot' : 'login-btn'" @click="agreement(true)"></button>
+                    <button :class="agree === true ? 'active-hotspot' : 'login-btn'"
+                        :style="agree === true ? getHotspotStyle(auth_page.hotspot_agree) : ''"
+                        @click="agreement(true)"></button>
                 </app-hotspot>
             </view>
             <view>
                 <app-hotspot :hotspot="auth_page.hotspot_disagree">
                     <button :class="agree === false ? 'active-hotspot' : 'login-btn'"
+                        :style="agree === false ? getHotspotStyle(auth_page.hotspot_disagree) : ''"
                         @click="agreement(false)"></button>
                 </app-hotspot>
             </view>
@@ -72,6 +75,13 @@ export default {
     },
     created() {
         const vm = this;
+        // 添加调试代码，打印热区数据
+        // console.log('auth_page:', this.auth_page);
+        // if (this.auth_page) {
+        //     console.log('hotspot_agree:', this.auth_page.hotspot_agree);
+        //     console.log('hotspot_disagree:', this.auth_page.hotspot_disagree);
+        // }
+
         Vue.use({
             install(Vue, options) {
                 Vue.prototype.$layout = {
@@ -91,8 +101,42 @@ export default {
             this.$store.commit('user/showLoginModal', false);
         },
         agreement(state) {
-            console.log("agreement", state);
+            //console.log("agreement", state);
             this.agree = state;
+
+            // 如果用户点击不同意，则延迟0.5秒后关闭登录弹窗
+            if (state === false) {
+                setTimeout(() => {
+                    this.$store.commit('user/showLoginModal', false);
+                }, 500); // 0.5秒延迟
+            }
+        },
+        getHotspotStyle(hotspot) {
+            // 调试输出
+            // console.log('getHotspotStyle 接收的hotspot:', hotspot);
+
+            try {
+                // 如果hotspot是对象
+                if (hotspot) {
+                    // 直接访问border_color属性
+                    if (hotspot.border_color && hotspot.border_color !== '#5CB3FD') {
+                        return 'border: 2px solid ' + hotspot.border_color + '; border-radius: 5px;';
+                    }
+
+                    // 如果是数组，尝试获取第一个元素
+                    if (Array.isArray(hotspot) && hotspot.length > 0) {
+                        const firstItem = hotspot[0];
+                        if (firstItem.border_color && firstItem.border_color !== '#5CB3FD') {
+                            return 'border: 2px solid ' + firstItem.border_color + '; border-radius: 5px;';
+                        }
+                    }
+                }
+            } catch (error) {
+                console.error('getHotspotStyle 处理错误:', error);
+            }
+
+            // 默认使用红色边框
+            return 'border: 2px solid gray;border-radius: 5px;';
         },
         cancel() {
             this.$store.commit('user/showLoginModal', false);
@@ -307,7 +351,9 @@ $login-padding: 200rpx 50rpx;
         padding: 0;
         margin: 0;
         background: none;
-        border: 1px solid red;
+        /* 基础样式，具体边框样式将通过动态绑定设置 */
+        opacity: 1;
+        /* 确保激活的热区是可见的 */
     }
 
     .login-content {
