@@ -118,7 +118,8 @@
                             </template><!-- 自提门店信息end -->
                         </view>
                         <view v-if="mch.show_delivery !== false" class="line"></view>
-                        <view v-if="mch.show_delivery !== false" style="padding: 18rpx 32rpx;">
+                        <view v-if="mch.show_delivery !== false && mch.delivery.send_type_list.length > 1"
+                            style="padding: 18rpx 32rpx;">
                             <!-- 选择配送方式start -->
                             <view class="dir-left-nowrap cross-center" style="padding: 18rpx 0;">
                                 <view class="box-grow-0">
@@ -183,7 +184,7 @@
                                         :style="{ 'color': !is_gift ? theme.color : '' }">
                                         <template v-if="mch.member_discount > 0">-¥{{ mch.member_discount }}</template>
                                         <template v-else-if="mch.member_discount < 0">+¥{{ 0 - mch.member_discount
-                                            }}</template>
+                                        }}</template>
                                         <template v-else>¥0.00</template>
                                     </view>
                                 </view>
@@ -227,7 +228,7 @@
                                     <view class="box-grow-0" :class="[themeTextClass]"
                                         :style="{ 'color': !is_gift ? theme.color : '' }">
                                         <template v-if="mch.full_reduce_discount > 0">-¥{{ mch.full_reduce_discount
-                                            }}</template>
+                                        }}</template>
                                         <template v-else-if="mch.full_reduce_discount < 0">+¥{{ 0 -
                                             mch.full_reduce_discount }}</template>
                                     </view>
@@ -314,7 +315,7 @@
                                             style="padding: 12rpx 22rpx 12rpx 0;" @click="navigateSvip(mchIndex)">
                                             <view class="vip-card-name" style="margin-right: 10rpx; line-height: 1.05;">
                                                 <template v-if="mch.vip_card_detail">{{ mch.vip_card_detail.name
-                                                    }}</template>
+                                                }}</template>
                                                 <template v-else>请选择</template>
                                             </view>
                                             <image src="/static/image/icon/order-submit/arrow-right-a.png"
@@ -324,7 +325,7 @@
                                 </view>
                             </view>
                         </template>
-                        <template v-if="mch.show_express_price !== false">
+                        <template v-if="mch.show_express_price !== false && mch.delivery.send_type !== 'offline'">
                             <!-- 运费信息start -->
                             <view class="line"></view>
                             <view class="dir-left-nowrap cross-center"
@@ -344,7 +345,7 @@
                                             mch.single_express_price }}<text
                                             v-if="mch.freight_type == 0 && mch.single_express_price > 0"><text
                                                 class="total-text">x</text>{{ mch.goods_list[0].plugin.week_number
-                                            }}期</text></template>
+                                                }}期</text></template>
                                     <template v-else>￥{{ mch.express_price }}</template>
                                 </view>
                             </view>
@@ -485,7 +486,7 @@
             <view class="weekly-dialog-content dir-top-nowrap main-center">
                 <view class="weekly-dialog-title">配送日期</view>
                 <view class="weekly-dialog-text" v-if="week.week_type == 5 && week.week_val">{{ week.week_val.week_val
-                    }}
+                }}
                 </view>
                 <view class="weekly-dialog-item dir-left-wrap" v-if="week.week_type == 6">
                     <view v-for="item in dateList" :key="item.day" :class="item.active ? 'active' : ''"
@@ -1243,10 +1244,10 @@ export default {
                 });
                 return;
             };
-            if (!this.previewData.address.mobile) {
+            if (!this.previewData.address.mobile || !/^\d{11}$/.test(this.previewData.address.mobile)) {
                 uni.showModal({
                     title: '提示',
-                    content: '未填入联系人手机号',
+                    content: '手机号不正确',
                     showCancel: false,
                 });
                 return;

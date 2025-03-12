@@ -803,6 +803,7 @@ const apiUrl = {
         mobile: `plugin/mobile/api/user/mobile`,
         weChat: `plugin/wechat/api/passport/check`,
         avatar: `plugin/mobile/api/user/avatar`,
+        birthday: `plugin/mobile/api/user/birthday`,
         logout: `plugin/mobile/api/passport/logout`
     }
     // #endif

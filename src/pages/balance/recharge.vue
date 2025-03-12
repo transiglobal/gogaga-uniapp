@@ -197,6 +197,8 @@
                     :background="customPage.recharge_btn_background">{{ customPage.recharge_btn_title }}
                 </app-button>
             </view>
+            <!--快捷导航-->
+            <app-quick-navigation></app-quick-navigation>
         </view>
     </app-layout>
 </template>
@@ -205,6 +207,7 @@
 import { mapGetters, mapState } from 'vuex';
 import appText from '../../components/basic-component/app-rich/parse.vue';
 import appModel from '../../components/basic-component/app-model/app-model.vue';
+import appQuickNavigation from "../../components/page-component/app-quick-navigation/app-quick-navigation.vue";
 
 export default {
     name: "recharge",
@@ -251,6 +254,7 @@ export default {
     components: {
         appText,
         appModel,
+        appQuickNavigation,
     },
     watch: {
         pay_price: {

@@ -9,7 +9,27 @@
         </template>
     </view>
 </template>
+<style lang="scss">
+.wxParse {
+    width: 100%;
+    color: #333;
+    line-height: 1.5;
+    font-size: 1em;
+    text-align: justify;
+    word-wrap: break-word;
+    word-break: break-all;
+    white-space: normal;
+}
 
+.wxParse view,
+.wxParse uni-view,
+.wxParse text {
+    width: 100%;
+    word-wrap: break-word;
+    word-break: break-all;
+    white-space: normal;
+}
+</style>
 <script>
 import HtmlToJson from './libs/html2json';
 import wxParseTemplate from './components/wxParseTemplate0';

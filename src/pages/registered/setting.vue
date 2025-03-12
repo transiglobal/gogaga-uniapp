@@ -32,6 +32,15 @@
                 <button class="update-btn" @click="updateNickname">保存</button>
             </view>
         </view>
+        <view class="bd-item dir-left-nowrap main-between cross-center">
+            <text>生日</text>
+            <view class="dir-left-nowrap main-between cross-center">
+                <picker mode="date" :value="birthday" @change="onBirthdayChange">
+                    <view class="picker-text">{{ birthday || '请选择生日' }}</view>
+                </picker>
+                <button class="update-btn" @click="updateBirthday">保存</button>
+            </view>
+        </view>
         <view class="bd-btn" @click="logOut">退出登入</view>
     </view>
 </template>
@@ -53,11 +62,13 @@ export default {
     },
     data() {
         return {
-            nickname: ''
+            nickname: '',
+            birthday: ''
         }
     },
     onLoad() {
         this.nickname = this.userInfo.nickname;
+        this.birthday = this.userInfo.birthday || '';
     },
     methods: {
         router(data) {
@@ -108,6 +119,29 @@ export default {
                 });
             } catch (error) {
                 console.error('更新昵称失败:', error);
+            }
+        },
+        onBirthdayChange(e) {
+            this.birthday = e.detail.value;
+        },
+        async updateBirthday() {
+            try {
+                await this.$request({
+                    url: this.$api.registered.birthday,
+                    method: 'post',
+                    data: { birthday: this.birthday }
+                });
+                this.userInfo.birthday = this.birthday;
+                uni.showToast({
+                    title: '生日更新成功',
+                    icon: 'success'
+                });
+            } catch (error) {
+                console.error('更新生日失败:', error);
+                uni.showToast({
+                    title: '更新生日失败',
+                    icon: 'none'
+                });
             }
         },
         setAvatar() {
@@ -188,6 +222,11 @@ export default {
     font-size: 24upx;
     box-shadow: 0 0 8upx rgba(0, 0, 0, .05);
     background-color: #353535;
+}
+
+.picker-text {
+    text-align: right;
+    min-width: 200upx;
 }
 
 .avatar-btn {

@@ -1,5 +1,5 @@
 <template>
-    <app-layout :top_color="getTheme.background">
+    <app-layout :top_color="getTheme.secondary_text">
         <view v-if="is_show && orderDetail" class='order-detail-box'>
             <app-order-banner :confirm="orderDetail.new_status > 1 ? '1' : orderDetail.is_confirm"
                 :title="orderDetail.new_status > 1 ? '已关闭' : orderDetail.status_text"
@@ -82,7 +82,7 @@
                             <view style="font-weight: 600;flex-shrink: 0">第{{ item.week_number }}期：</view>
                             <view style="font-weight: 600" v-if="item.is_send == 0">{{ orderDetail.send_type == 1 ?
                                 '待核销'
-                                : '待发货'}}
+                                : '待发货' }}
                             </view>
                             <view v-else-if="item.is_send == 1 && orderDetail.send_type == 0 && item.express">
                                 <view v-if="item.express.express" class="t-omit">快递公司：{{ item.express.express }}</view>
@@ -274,7 +274,7 @@
                         <view class='box-grow-0'>￥{{ orderDetail.total_goods_original_price }}</view>
                     </view>
                     <view class='dir-left-nowrap item'
-                        v-if="orderDetail.sign !== 'advance' && (orderDetail.goods_type === 'goods' || orderDetail.goods_type === 'form-goods')">
+                        v-if="orderDetail.sign !== 'advance' && (orderDetail.goods_type === 'goods' || orderDetail.goods_type === 'form-goods') && orderDetail.send_type != 1">
                         <view class='box-grow-1'>运费</view>
                         <view class='box-grow-0'
                             v-if="orderDetail.sign == 'weekly_buy' && orderDetail.plugin_data && orderDetail.plugin_data.extra && orderDetail.plugin_data.extra.weekly_buy">
@@ -282,7 +282,7 @@
                                 v-if="orderDetail.plugin_data.extra.weekly_buy.freight_type == 0 && weeklyExpress > 0"><text
                                     class="total-text">x</text>{{
                                         orderDetail.plugin_data.extra.weekly_buy.origin_week_number
-                                }}期</text>
+                                    }}期</text>
                         </view>
                         <view class='box-grow-0' v-else>￥{{ orderDetail.express_price }}</view>
                     </view>
@@ -324,7 +324,7 @@
                         <view class='box-grow-1'>买家留言:</view>
                         <view style="word-break: break-all" class='box-grow-0 t-extra-small-color'>{{
                             orderDetail.remark
-                            }}
+                        }}
                         </view>
                     </view>
                 </view>
@@ -334,7 +334,7 @@
                         <span>
                             <text v-if="orderDetail.plugin_data.exchange_count" class='price'>{{
                                 orderDetail.plugin_data.exchange_count
-                                }}{{ orderDetail.plugin_data.price_name }}+</text>
+                            }}{{ orderDetail.plugin_data.price_name }}+</text>
                             <text class='price'>￥{{ orderDetail.total_pay_price }}</text>
                         </span>
                     </view>
@@ -1059,12 +1059,12 @@ export default {
                     right: -24rpx;
                     width: 126rpx;
                     height: 81rpx;
-                    font-size: 24rpx;
+                    font-size: 28rpx;
                     color: #FF812D;
 
                     image {
-                        width: 27rpx;
-                        height: 27rpx;
+                        width: 32rpx;
+                        height: 32rpx;
                         margin-right: 8rpx;
                     }
                 }

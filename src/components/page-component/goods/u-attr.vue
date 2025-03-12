@@ -29,7 +29,7 @@
                                     :theme="theme"></app-member-mark>
                             </view>
                             <view v-if="goods.type !== 'form-goods' || !dataConfig.is_alone == 0" class="u-stock">
-                                库存：{{ stock }}</view>
+                                余量：{{ stock }}</view>
                         </view>
                         <view class="u-close-image" @click="close">
                             <image class="bd-close-image u-border-box" src="/static/image/icon/icon-close.png"></image>
@@ -436,7 +436,7 @@ export default {
             if (value > stock) {
                 value = stock;
                 uni.showToast({
-                    title: '库存不足',
+                    title: '余量不足',
                     icon: 'none'
                 });
             }
@@ -460,7 +460,7 @@ export default {
             if (value > stock) {
                 value = stock;
                 uni.showToast({
-                    title: '库存不足',
+                    title: '余量不足',
                     icon: 'none'
                 });
             }

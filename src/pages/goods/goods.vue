@@ -4,7 +4,7 @@
         <template v-if="goods">
             <!--商品轮播图-->
             <app-goods-banner v-bind:pic-list="goods.pic_url" v-bind:share="goods.share"
-                v-bind:video-url="goods.video_url" v-bind:goods_id="goodsId"></app-goods-banner>
+                v-bind:video-url="goods.video_url" v-bind:is-cart="false" v-bind:goods_id="goodsId"></app-goods-banner>
             <view>
                 <bd-info :theme="getTheme" :name="name" :is-negotiable="is_negotiable" :subtitle="subtitle"
                     :flash-sale="flash_sale" :level-show="level_show" :price="price" :original-price="original_price"

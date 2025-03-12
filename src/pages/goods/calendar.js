@@ -26,34 +26,34 @@ export default {
                 dataConfig,
                 calendar
             } = this;
-            if(!dataConfig.calendar_start || !dataConfig.calendar_end){
+            if (!dataConfig.calendar_start || !dataConfig.calendar_end) {
                 return;
             }
             return weeks.map(_ => _.map(day => {
-                if(!day){
+                if (!day) {
                     return day;
                 }
                 let value = {
-                        fullDate: day.fullDate,
-                        disable: day.disable,
-                        stock: '',
-                        member_price: '',
-                        price: '',
+                    fullDate: day.fullDate,
+                    disable: day.disable,
+                    stock: '',
+                    member_price: '',
+                    price: '',
 
-                        top_content: '',
-                        end_content: '',
-                        text_color: `color: ${day.disable ? '#cccccc' : '#999999'}`,
-                    },
-                    {year, month, date} = day;
+                    top_content: '',
+                    end_content: '',
+                    text_color: `color: ${day.disable ? '#cccccc' : '#999999'}`,
+                },
+                    { year, month, date } = day;
 
                 if (!value.disable) {
-                    let {calendar_start, calendar_end} = dataConfig;
+                    let { calendar_start, calendar_end } = dataConfig;
                     let startTime = new Date(calendar_start.replace(/-/g, '/'));
                     let endTime = new Date(calendar_end.replace(/-/g, '/'));
                     let fullDate = new Date(value.fullDate.replace(/-/g, '/'));
 
                     if (fullDate < startTime || fullDate > endTime) {
-                        Object.assign(value, {disable: true})
+                        Object.assign(value, { disable: true })
                     }
                 }
 
@@ -65,7 +65,7 @@ export default {
                         && Number(_.date.year) == Number(year)
                     ) {
                         has_select = true;
-                        const {stock, member_price, calc_price} = _.value
+                        const { stock, member_price, calc_price } = _.value
                         Object.assign(value, {
                             stock,
                             member_price,
@@ -74,7 +74,7 @@ export default {
                             disable: stock == 0 ? true : value.disable
                         })
                         Object.assign(value, {
-                            top_content: '库存' + (stock >= 1000 ? '充足' : stock || 0),
+                            top_content: '余量' + (stock >= 1000 ? '充足' : stock || 0),
                             text_color: `color: ${value.disable ? '#cccccc' : '#999999'}`,
                         })
                         break;
@@ -84,10 +84,10 @@ export default {
 
                 if (dataConfig.is_alone == 1) {
                     if (day.fullDate === calendar.fullDate) {
-                        Object.assign(value, {top_content: '预定', text_color: 'color: #333333'})
+                        Object.assign(value, { top_content: '预定', text_color: 'color: #333333' })
                     }
                     if (day.fullDate && this.calendar.fullDate === day.fullDate) {
-                        Object.assign(this.calendar, {stock: value.stock, calc_price: value.calc_price})
+                        Object.assign(this.calendar, { stock: value.stock, calc_price: value.calc_price })
                     }
                 } else {
                     if (day.afterMultiple && dataConfig.has_kuatian == 1) {
@@ -98,7 +98,7 @@ export default {
                             end_content: '￥0'
                         })
                     } else if (day.afterMultiple || day.beforeMultiple || day.multiple || day.fullDate === calendar.fullDate) {
-                        Object.assign(value, {top_content: '预定', text_color: 'color: #333333'})
+                        Object.assign(value, { top_content: '预定', text_color: 'color: #333333' })
                     }
                 }
 
@@ -114,7 +114,7 @@ export default {
     },
     filters: {
         formatDate(date) {
-            let {before, after} = date, reg = /\d{4}-0?(\d{1,2})-0?(\d{1,2})/, content = '';
+            let { before, after } = date, reg = /\d{4}-0?(\d{1,2})-0?(\d{1,2})/, content = '';
             if (before) {
                 content += before.replace(reg, "$1月$2号")
             }
@@ -188,7 +188,7 @@ export default {
                 }
             }
             if (weeks.disable) {
-                Object.assign(style, {color: '#cccccc'})
+                Object.assign(style, { color: '#cccccc' })
             }
             //////////////;
             return style;
@@ -198,13 +198,13 @@ export default {
             this.weeks = this.cale.weeks
             this.nowDate = this.cale.getInfo(date)
         },
-        changeMonth({value}) {
+        changeMonth({ value }) {
             this.setDate(value)
         },
         choiceDate(weeks) {
             if (weeks.disable) return
             try {
-                let {has_kuatian, place_unit, day_max, is_day, is_alone} = this.dataConfig;
+                let { has_kuatian, place_unit, day_max, is_day, is_alone } = this.dataConfig;
                 /////
                 if (is_alone == 0) {
                     let {
@@ -247,11 +247,11 @@ export default {
                 this.date = this.cale.multipleStatus;
                 this.updateStock();
             } catch (error) {
-                uni.showToast({title: error.message, icon: 'none'});
+                uni.showToast({ title: error.message, icon: 'none' });
             }
         },
-        handleParam(){
-            const {checked, goods, number, dataConfig, calendar} = this;
+        handleParam() {
+            const { checked, goods, number, dataConfig, calendar } = this;
 
             let attrDate = [];
             for (let _ of goods.attr) {
@@ -270,11 +270,11 @@ export default {
             } else {
                 date = JSON.parse(JSON.stringify(this.date));
             }
-            date.data = date.data.map((_,index) => {
+            date.data = date.data.map((_, index) => {
                 attrDate.forEach(attrinfo => {
-                    const {day, month, year, value} = attrinfo.date;
+                    const { day, month, year, value } = attrinfo.date;
                     if (_ === value) {
-                        if(this.dataConfig.has_kuatian == 1 && index + 1 == date.data.length){
+                        if (this.dataConfig.has_kuatian == 1 && index + 1 == date.data.length) {
                             i = {
                                 [_]: 0,
                             }
@@ -291,15 +291,15 @@ export default {
             return date;
         },
         handleNext() {
-            if(this.goods.type === 'form-goods' && this.dataConfig.form_mode_type === 'calendar'){
+            if (this.goods.type === 'form-goods' && this.dataConfig.form_mode_type === 'calendar') {
                 if (!this.isSelect()) {
-                    uni.showToast({title: '请选择日历信息', icon: 'none'});
+                    uni.showToast({ title: '请选择日历信息', icon: 'none' });
                     return;
                 }
             }
 
             let date = this.handleParam();
-            const {checked, goods, number} = this;
+            const { checked, goods, number } = this;
 
             let attrs = [];
             checked.attr_list.forEach(_ =>
@@ -331,21 +331,21 @@ export default {
             };
             let url = '/pages/goods/goods-form?'
             for (let _ in arr) url += _ + '=' + arr[_] + '&'
-            uni.navigateTo({url});
+            uni.navigateTo({ url });
         },
         isSelect() {
-            const {dataConfig, calendar, date} = this;
+            const { dataConfig, calendar, date } = this;
             if (dataConfig.is_alone == 1) {
-                let {fullDate} = calendar;
+                let { fullDate } = calendar;
                 return !!fullDate;
             } else {
-                const {after, before, data} = date;
+                const { after, before, data } = date;
                 return Boolean(after && before);
             }
         },
         updateStock() {
             if (!this.isSelect() || !this.checked) return;
-            const {dataConfig, formatWeeks, date, calendar} = this;
+            const { dataConfig, formatWeeks, date, calendar } = this;
 
             if (dataConfig.is_alone == 1) {
                 stock = calendar.stock;
@@ -357,7 +357,7 @@ export default {
                 if (date.data.length < 2) return;
                 for (let i in formatWeeks) {
                     formatWeeks[i].forEach(_ => {
-                        let {fullDate, stock, calc_price} = _;
+                        let { fullDate, stock, calc_price } = _;
                         date.data.forEach(item => {
                             if (fullDate === item) {
                                 minStock.push(Number(stock));
@@ -365,10 +365,10 @@ export default {
                             }
                         })
                     })
-                } 
+                }
                 this.checked.stock = Math.min(...minStock);
                 calc_price = Array.from(allPrice).reduce((a, b) => a + b).toFixed(3).toLocaleString()
-                calc_price = calc_price.substr(0,calc_price.length-1)
+                calc_price = calc_price.substr(0, calc_price.length - 1)
             }
             this.checked.price = calc_price || 0
             this.checked.calc_price = calc_price || 0
@@ -376,7 +376,7 @@ export default {
             let stock, calc_price
         },
         createCalendar() {
-            const {calendar_start, calendar_end, is_alone, after_day, is_today} = this.dataConfig,
+            const { calendar_start, calendar_end, is_alone, after_day, is_today } = this.dataConfig,
                 formatDate = function (date) {
                     const y = date.getFullYear();
                     let m = date.getMonth() + 1;
@@ -403,7 +403,7 @@ export default {
                 default:
                     break;
             }
-            if(!start) return;
+            if (!start) return;
             let date = new Date(start.replace(/-/g, '/'));
             this.cale = new Calendar({
                 date,
@@ -415,8 +415,8 @@ export default {
             this.setDate(date)
             this.monthList(this.cale)
         },
-        monthList({startDate, endDate}) {
-            if(!startDate || !endDate){
+        monthList({ startDate, endDate }) {
+            if (!startDate || !endDate) {
                 return;
             }
             let startTime = new Date(startDate.replace(/-/g, '/'));
