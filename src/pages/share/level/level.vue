@@ -25,8 +25,9 @@
                             <image v-if="condition.key == '下线分销商人数'" src="./../image/level-share.png"></image>
                             <view class="box-grow-1">
                                 <view>{{ condition.key }}<text>（{{ condition.now }}{{ condition.key == '下线用户数' ||
-                                        condition.key == '下线分销商人数' ? '人' : '元'}}/{{ condition.value }}{{ condition.key ==
-                                            '下线用户数' || condition.key == '下线分销商人数' ? '人' : '元'}}）</text></view>
+                                    condition.key == '下线分销商人数' ? '人' : '元' }}/{{ condition.value }}{{ condition.key
+                                            ==
+                                            '下线用户数' || condition.key == '下线分销商人数' ? '人' : '元' }}）</text></view>
                                 <view class="progress">
                                     <view
                                         :style="{ 'width': condition.now / condition.value < 1 ? condition.now / condition.value * 100 + '%' : '100%', 'min-width': condition.now > 0 ? '16rpx' : '0' }">
@@ -40,7 +41,7 @@
                     <image class="success-img" src="./../image/level-success.png"></image>
                     <view>恭喜</view>
                     <view class="update">您已成为最高等级{{ custom_setting.words.share_name.name ?
-                        custom_setting.words.share_name.name : custom_setting.words.share_name.default}}
+                        custom_setting.words.share_name.name : custom_setting.words.share_name.default }}
                     </view>
                 </view>
                 <view v-if="list.length > 0" class="placeholder"></view>
@@ -54,18 +55,18 @@
                     </image>
                     <view class="dialog-title">{{ dialog.status == 1 ? '恭喜您！' : '很遗憾！' }}<text
                             :class="dialog.status == 1 ? 'success' : 'error'">{{ dialog.status == 1 ? '升级成功' :
-                            '升级失败'}}</text></view>
+                                '升级失败' }}</text></view>
                     <view>{{ dialog.level_name }}</view>
                     <view class="btn" :class="'btn-' + dialog.status" @click="cancel">我知道了</view>
                 </view>
             </view>
             <view class="dialog dir-left-nowrap main-center cross-center" v-if="rule.show">
                 <view class="rule dir-top-nowrap cross-center">
-                    <image class="box-grow-0 close" @click="rule.show = false" src="/static/image/icon/icon-close.png">
+                    <image class="box-grow-0 close" @click="ruleClose" src="/static/image/icon/icon-close.png">
                     </image>
                     <view class="rule-title">等级说明</view>
                     <text class="rule-content">{{ rule.content }}</text>
-                    <view class="btn" @click="rule.show = false">我知道了</view>
+                    <view class="btn" @click="ruleClose">我知道了</view>
                 </view>
             </view>
         </view>
@@ -152,6 +153,10 @@ export default {
         ruleClick(item) {
             this.rule.show = true;
             this.rule.content = item.rule;
+        },
+        ruleClose() {
+            this.rule.show = false;
+            this.rule.content = item.rule;
         }
     }
 }
@@ -164,7 +169,7 @@ export default {
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center;
-    background: linear-gradient(180deg, #FD5E02 0%, #FA7A02 11%, #F88E02 100%);
+    //background: linear-gradient(180deg, #FD5E02 0%, #FA7A02 11%, #F88E02 100%);
     position: relative;
 
     .bg {
@@ -324,7 +329,7 @@ export default {
             height: 82rpx;
             line-height: 82rpx;
             text-align: center;
-            background: #FB6B02;
+            background: #333333;
             border-radius: 41rpx;
             font-size: 34rpx;
             color: #FFFFFF;

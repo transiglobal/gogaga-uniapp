@@ -1,11 +1,12 @@
 <template>
-    <app-layout>
+    <app-layout :haveBackground="false">
         <view class="info">
             <view class="last">账户剩余金额：{{ money }}元</view>
             <view v-if="type == 'share'" class="last-info">
                 <view v-if="config.cash_max_day > -1">
                     <view v-if="config.surplusCash > 0">今日剩余{{ custom_setting.words.cash_money.name }}: <span
-                            class="surplus">{{ config.surplusCash ? config.surplusCash : config.cash_max_day }}元</span></view>
+                            class="surplus">{{ config.surplusCash ? config.surplusCash : config.cash_max_day }}元</span>
+                    </view>
                     <view v-else>今日{{ custom_setting.words.cash_money.name }}已用尽</view>
                 </view>
                 <view v-else>今日{{ custom_setting.words.cash_money.name }}无限制</view>
@@ -76,7 +77,8 @@
                 </view>
                 <view class="content cross-center" v-else-if="inputType == 'code' && mark_num != 3">
                     <view class="enter">收款码<span>*</span></view>
-                    <image v-if="codeImg" @click="codeImg = ''" class="clear" src="/static/image/icon/clear.png"></image>
+                    <image v-if="codeImg" @click="codeImg = ''" class="clear" src="/static/image/icon/clear.png">
+                    </image>
                     <image v-if="codeImg" @click="chooseImage" class="img" :src="codeImg"></image>
                     <image v-else @click="chooseImage" class="img" src="./../image/add.png"></image>
                 </view>
@@ -94,7 +96,8 @@
             <view class="dialog">
                 <view class="dialog-title">提示</view>
                 <view class="dialog-msg">
-                    今日剩余{{ custom_setting.words.cash_money.name }}=平台每日可{{ custom_setting.words.cash_money.name }}-今日所有用户{{ custom_setting.words.cash_money.name }}
+                    今日剩余{{ custom_setting.words.cash_money.name }}=平台每日可{{ custom_setting.words.cash_money.name
+                    }}-今日所有用户{{ custom_setting.words.cash_money.name }}
                 </view>
                 <view class="dialog-btn main-center">
                     <view class="dialog-submit" @click="visible = false">我知道了</view>

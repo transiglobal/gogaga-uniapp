@@ -1,5 +1,5 @@
 <template>
-    <app-layout>
+    <app-layout :haveBackground="false">
         <app-tab-nav :tabList="tabList" :activeItem="activeTab" padding="0" @click="tabStatus"
             :theme="theme"></app-tab-nav>
         <view class="list" v-if="list && list.length > 0">
@@ -24,8 +24,8 @@
                     <view @click="toGoods(goods, item.sign)">
                         <image class="goods-img" :src="goods.cover_pic"></image>
                         <view class="t-omit goods-name">{{ goods.name }}</view>
-                        <view><text v-for="attr in goods.attr_list"
-                                :key="attr.attr_group_id">{{ attr.attr_group_name }}:{{ attr.attr_name }}</text></view>
+                        <view><text v-for="attr in goods.attr_list" :key="attr.attr_group_id">{{ attr.attr_group_name
+                                }}:{{ attr.attr_name }}</text></view>
                         <view>x{{ goods.num }}</view>
                     </view>
                 </view>

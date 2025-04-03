@@ -1,5 +1,5 @@
 <template>
-    <app-layout>
+    <app-layout :haveBackground="false">
         <app-tab-nav :tabList="tabList" :activeItem="activeTab" @click="tabStatus" padding="0"
             :theme="theme"></app-tab-nav>
         <view v-if="list && list.length > 0">

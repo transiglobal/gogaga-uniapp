@@ -500,7 +500,7 @@ export default {
 .member-info {
     background: #3c3642;
     color: #fff;
-    font-size: 26rpx;
+    font-size: 28rpx;
     padding: 6rpx 12rpx;
     border-radius: 1000rpx;
     height: 36rpx;
@@ -508,8 +508,8 @@ export default {
 
     .member-icon {
         display: block;
-        width: 50rpx;
-        height: 50rpx;
+        width: 75rpx;
+        height: 75rpx;
         margin-top: -6rpx;
         margin-bottom: -6rpx;
         margin-left: -12rpx;

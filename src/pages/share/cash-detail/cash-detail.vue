@@ -1,12 +1,13 @@
 <template>
-    <app-layout>
+    <app-layout :haveBackground="false">
         <app-tab-nav :tabList="tabList" :shadow="noBorder" background="#f7f7f7" padding="0" :border="noBorder"
             :activeItem="activeTab" @click="tabStatus" :theme="theme"></app-tab-nav>
         <view v-if="list.length == 0" class="tip main-center cross-center">暂无数据</view>
         <view v-else class="list" v-for="item in list" :key="item.id">
             <view class="item-header">{{ item.date }}</view>
             <view class="item" v-for="list in item.list" :key="list.id">
-                <view class="type">{{ list.pay_type }}<text :class="[`status`, `red-color`]">{{ list.status_text }}</text>
+                <view class="type">{{ list.pay_type }}<text :class="[`status`, `red-color`]">{{ list.status_text
+                        }}</text>
                 </view>
                 <view>提现账户：{{ list.use_qrcode == 1 ? '收款码' : list.extra.mobile ? list.extra.mobile : '无' }}</view>
                 <view>提现时间：{{ list.time.created_at }}</view>

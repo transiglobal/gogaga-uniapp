@@ -112,7 +112,7 @@
                                                     <!-- 核销 -->
                                                     <!-- 到店自提订单 未支付不显示核销码 | 未支付 货到付款订单显示核销码 -->
                                                     <template
-                                                        v-if='item.send_type == 1 && item.is_confirm == 0 && ((item.is_pay == 0 && item.pay_type == 2) || (item.is_pay == 1 && item.pay_type != 2))'>
+                                                        v-if='item.send_type == 1 && item.is_confirm == 0 && ((item.is_pay == 0 && item.pay_type == 2) || (item.is_pay == 1 && item.pay_type != 2 && item.cancel_status == 0))'>
                                                         <view @click='getClerkCode(item)' class='order-btn'>核销码</view>
                                                     </template>
                                                     <!-- 待收货-->

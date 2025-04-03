@@ -465,12 +465,12 @@ export default {
                 }
 
                 image {
-                    width: 50rpx;
-                    height: 50rpx;
+                    width: 75rpx;
+                    height: 75rpx;
                     position: absolute;
-                    left: -15rpx;
+                    left: -40rpx;
                     //margin-right: 20rpx;
-                    top: -12rpx;
+                    top: -32rpx;
                     border-radius: 50%;
                     z-index: 3;
                 }

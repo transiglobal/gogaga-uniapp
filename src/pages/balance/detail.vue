@@ -38,14 +38,15 @@ export default {
         }).then((info) => {
             if (info.code === 0) {
                 this.detail = info.data.detail;
+                const customDesc = JSON.parse(this.detail.custom_desc);
                 this.list = [
                     {
                         name: '交易时间',
                         text: this.detail.created_at
                     },
                     {
-                        name: '交易详情',
-                        text: this.detail.desc
+                        name: '交易备注',
+                        text: customDesc.remark ? customDesc.remark : '无'
                     },
                     {
                         name: '交易单号',

@@ -1,5 +1,5 @@
 <template>
-    <app-layout>
+    <app-layout :haveBackground="false">
         <view v-if="status == 1">
             <!-- 用户信息开始 -->
             <view class="info" :style="{ 'background-image': 'url(' + share_setting.pic_url_home_head + ')' }">
@@ -10,7 +10,7 @@
                         <view class="mtb-10 t-omit" v-if="is_show_parent_name">
                             {{ custom_setting.words.parent_name.name }}：{{ userInfo.identity.parent_name }}</view>
                         <view v-if="index">{{ custom_setting.words.level_name.name }}：{{ index.level_name ?
-                            index.level_name : '无'}}</view>
+                            index.level_name : '无' }}</view>
                     </view>
                     <view class="box-grow-0" v-if="share_setting.is_show_share_level == 1"
                         @click="$jump({ url: '/pages/share/level/level?name=' + index.level_name, open_type: 'navigate' })">
@@ -116,19 +116,19 @@
             <image :src="share_setting.pic_url_status" class="add-bg"></image>
             <image src="./../image/success.png" class="success"></image>
             <view class="success-text">您已达到成为{{ custom_setting.words.share_name.name ?
-                custom_setting.words.share_name.name : custom_setting.words.share_name.default}}条件</view>
+                custom_setting.words.share_name.name : custom_setting.words.share_name.default }}条件</view>
             <view v-if="becomeCondition == 'one_consume'">单次消费达到{{ share_setting.auto_share_val }}元</view>
             <view v-if="becomeCondition == 'total_consume'">累计消费达到{{ share_setting.total_consume }}元</view>
             <view v-if="becomeCondition == 'buy_goods'">购买{{ share_setting.share_goods_status == 1 ? '任意商品' :
-                share_setting.share_goods_status == 3 ? '指定分类' : '指定商品'}}</view>
+                share_setting.share_goods_status == 3 ? '指定分类' : '指定商品' }}</view>
             <view v-if="share_setting.share_condition == '2' || share_setting.share_condition == '4'"
                 @click="jump('/pages/share/add/add?template_message=' + JSON.stringify(template_message))">
                 <button :class="['no-pass-btn']">申请成为{{ custom_setting.words.share_name.name ?
-                    custom_setting.words.share_name.name : custom_setting.words.share_name.default}}</button>
+                    custom_setting.words.share_name.name : custom_setting.words.share_name.default }}</button>
             </view>
             <view v-else @click="subscribe">
                 <button :class="['no-pass-btn']">申请成为{{ custom_setting.words.share_name.name ?
-                    custom_setting.words.share_name.name : custom_setting.words.share_name.default}}</button>
+                    custom_setting.words.share_name.name : custom_setting.words.share_name.default }}</button>
             </view>
             <view v-if="tabbarbool" class="bd-bottom-height-0"></view>
         </view>
@@ -150,7 +150,7 @@
             <view v-if="!showGoods && !showCats" class="apply-status-3">
                 <view>分销商任务</view>
                 <view class="status-3-tips">完成以下{{ share_setting.new_become_condition.length > 1 ? '任一' :
-                    ''}}任务，可{{ condition }}成为分销商</view>
+                    '' }}任务，可{{ condition }}成为分销商</view>
                 <view>
                     <view v-if="share_setting.new_become_condition.indexOf('one_consume') > -1"
                         class="apply-item main-between cross-center">
@@ -181,7 +181,7 @@
                         <image src="./../image/target-goods.png"></image>
                         <view class="box-grow-1">
                             <view>购买{{ share_setting.share_goods_status == 1 ? '任意商品' : share_setting.share_goods_status
-                                == 3 ? '指定分类' : '指定商品'}}<text>（0/1）</text></view>
+                                == 3 ? '指定分类' : '指定商品' }}<text>（0/1）</text></view>
                             <view class="progress">
                                 <view :style="{ 'width': 0 }"></view>
                             </view>
@@ -219,7 +219,7 @@
                 </template>
                 <template v-if="status == 5">
                     <view class="apply-status-4">您被解除{{ custom_setting.words.share_name.name ?
-                        custom_setting.words.share_name.name : custom_setting.words.share_name.default}}身份</view>
+                        custom_setting.words.share_name.name : custom_setting.words.share_name.default }}身份</view>
                     <view style="text-align: left">
                         <text style="color: #999;">解除时间：</text>
                         <text>{{ share.deleted_at }}</text>

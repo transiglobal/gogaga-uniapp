@@ -165,7 +165,8 @@
                     <view class="order-detail-item main-between cross-center"
                         v-if="orderDetail.send_type == 1 && (orderDetail.goods_type === 'goods' || orderDetail.goods_type === 'form-goods')">
                         <view class="order-detail-label">联系电话</view>
-                        <view class="second-text">{{ orderDetail.store.mobile }}</view>
+                        <view class="second-text" @click="callPhone(orderDetail.store.mobile)">{{
+                            orderDetail.store.mobile }}</view>
                     </view>
                     <view class="order-detail-item main-between cross-center" v-if="orderDetail.goods_type === 'ecard' || orderDetail.goods_type === 'scan_code_pay'
                         || (orderDetail.is_send && orderDetail.is_show_send_type == 1)">
@@ -324,7 +325,7 @@
                         <view class='box-grow-1'>买家留言:</view>
                         <view style="word-break: break-all" class='box-grow-0 t-extra-small-color'>{{
                             orderDetail.remark
-                        }}
+                            }}
                         </view>
                     </view>
                 </view>
@@ -334,7 +335,7 @@
                         <span>
                             <text v-if="orderDetail.plugin_data.exchange_count" class='price'>{{
                                 orderDetail.plugin_data.exchange_count
-                            }}{{ orderDetail.plugin_data.price_name }}+</text>
+                                }}{{ orderDetail.plugin_data.price_name }}+</text>
                             <text class='price'>￥{{ orderDetail.total_pay_price }}</text>
                         </span>
                     </view>
@@ -638,6 +639,11 @@ export default {
         toggle(index) {
             this.orderDetail.composition_list[index].show = !this.orderDetail.composition_list[index].show;
             this.$forceUpdate();
+        },
+        callPhone(phoneNumber) {
+            uni.makePhoneCall({
+                phoneNumber: phoneNumber
+            })
         },
         getOrderDetail() {
             let self = this;

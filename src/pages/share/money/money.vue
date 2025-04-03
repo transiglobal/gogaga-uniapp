@@ -1,5 +1,5 @@
 <template>
-    <app-layout>
+    <app-layout :haveBackground="false">
         <view :class="[`nav main-between cross-center`]">
             <view class="nav-left">
                 <view>{{ custom_setting.menus.money.name }}</view>
