@@ -10,7 +10,8 @@
         <view class='balance-detail'>
             <view class='dir-left-nowrap info' v-for="(item, index) in list" :key="index" v-if="item.text">
                 <view class='box-grow-0 key'>{{ item.name }}</view>
-                <view class='box-grow-1 value'>{{ item.text }}</view>
+                <view class='box-grow-1 value' :style="item.name == '交易单号' ? 'color: #3c63ff;' : ''"
+                    @click="goDetail(item)">{{ item.text }}</view>
             </view>
         </view>
     </app-layout>
@@ -24,6 +25,7 @@ export default {
         return {
             detail: null,
             list: [],
+            order_id: '',
         }
     },
     onLoad(options) {
@@ -38,6 +40,7 @@ export default {
         }).then((info) => {
             if (info.code === 0) {
                 this.detail = info.data.detail;
+                this.order_id = info.data.order_id;
                 const customDesc = JSON.parse(this.detail.custom_desc);
                 this.list = [
                     {
@@ -62,6 +65,15 @@ export default {
         }).catch((info) => {
             this.$hideLoading();
         })
+    },
+    methods: {
+        goDetail(item) {
+            if (item.name == '交易单号' && this.order_id) {
+                uni.navigateTo({
+                    url: `/pages/order/order-detail/order-detail?id=${this.order_id}`
+                })
+            }
+        }
     },
 }
 </script>
