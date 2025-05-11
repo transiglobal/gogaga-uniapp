@@ -9,10 +9,10 @@
                         <template v-if="levelShow === 1">
                             <view class="dir-left-wrap cross-bottom" style="margin-bottom: 10rpx">
                                 <view class="bd-price box-grow-0" :style="{ 'color': theme.color }">
-                                    <app-price :max="`${priceMemberMax}`" :min="`${priceMemberMin}`"
+                                    <app-price v-if="isShowPrice" :max="`${priceMemberMax}`" :min="`${priceMemberMin}`"
                                         :default-price="`${price}`" :theme="theme"></app-price>
                                 </view>
-                                <view v-if="isShowMember" class="bd-member-mark">
+                                <view v-if="isShowMember && isShowPrice" class="bd-member-mark">
                                     <app-member-mark mode="new" font="24rpx" :theme="theme"></app-member-mark>
                                 </view>
                                 <app-sup-vip v-if="discount" :is_vip_card_user="isVipCardUser" margin="10rpx 0 0 13rpx"
@@ -21,8 +21,8 @@
                             <view class="dir-left-nowrap cross-center margin-top">
                                 <view v-if="isUnderlinePrice == 1" :style="{ 'color': theme.color }"
                                     class="box-grow-0 bd-member-price">
-                                    <app-price :max="`${priceMax}`" :min="`${priceMin}`" :default-price="`${price}`"
-                                        type="text-price-all"></app-price>
+                                    <app-price v-if="isShowPrice" :max="`${priceMax}`" :min="`${priceMin}`"
+                                        :default-price="`${price}`" type="text-price-all"></app-price>
                                 </view>
                                 <view v-if="isSales === 1" class="bd-sales">销量{{ sales }}{{ unit }}</view>
                             </view>
@@ -30,10 +30,10 @@
                         <template v-else>
                             <view class="dir-left-wrap cross-bottom">
                                 <view :style="{ 'color': theme.color }" class="bd-price">
-                                    <app-price :max="`${priceMax}`" :min="`${priceMin}`"
+                                    <app-price v-if="isShowPrice" :max="`${priceMax}`" :min="`${priceMin}`"
                                         :default-price="`${price}`"></app-price>
                                 </view>
-                                <view v-if="isUnderlinePrice == 1" class="bd-origin-price">
+                                <view v-if="isUnderlinePrice == 1 && isShowPrice" class="bd-origin-price">
                                     <app-price :price="`${originalPrice}`" type="text-price-all"></app-price>
                                 </view>
                                 <app-sup-vip v-if="discount" :is_vip_card_user="isVipCardUser" margin="0 0 0 13rpx"
@@ -146,6 +146,12 @@ export default {
                 return true;
             }
         },
+        isShowPrice: {
+            type: Boolean,
+            default() {
+                return true;
+            }
+        },
         posterConfig: String,
         posterGenerate: String,
         hasPosterNav: {
@@ -237,14 +243,14 @@ export default {
 }
 
 .bd-name {
-    font-size: 32upx;
+    font-size: 38upx;
     line-height: 42upx;
     margin-top: 5upx;
 }
 
 .bd-subtitle {
     margin-top: 23upx;
-    font-size: 24upx;
+    font-size: 29upx;
     line-height: 34upx;
     color: #999999;
 }

@@ -33,13 +33,13 @@
                             <view
                                 v-if="((item.send_type == 32 && c_customPage.is_lottery_open == 1) || (item.send_type != 32 && item.send_type != 0))"
                                 class="box-re dir-left-nowrap cross-center" @click="openItem(item)">
-                                <text>充值奖励</text>
+                                <text>查看更多</text>
                                 <image class="bd-icon box-grow-0" src="../../static/image/icon/arrow-right.png"></image>
                             </view>
                             <view
                                 v-if="((item.send_type == 32 && c_customPage.is_lottery_open == 1) || (item.send_type != 32 && item.send_type != 0))"
                                 class="t-omit-two box-text">
-                                <text>送</text>
+                                <!-- <text>送</text> -->
                                 <text class="end" v-if="calcSendType(item.send_type, 1)">
                                     <text style="color:#ff4544">{{ item.send_price }}</text>
                                     <text>余额</text>
@@ -49,9 +49,9 @@
                                     <text>积分</text>
                                 </text>
                                 <text class="end" v-if="calcSendType(item.send_type, 4)">
-                                    <text v-if="item.member">{{ item.member.name }}</text>
+                                    <text v-if="item.member">{{ item.member.name }} ｜ {{ item.member.discount }}折</text>
                                 </text>
-                                <text class="end" v-if="calcSendType(item.send_type, 8)">
+                                <!--  <text class="end" v-if="calcSendType(item.send_type, 8)">
                                     <text v-if="item.coupons.length === 1">
                                         <text v-if="item.coupons[0].type == 1" style="color: #ff4544">
                                             {{ item.coupons[0].discount }}折
@@ -73,7 +73,7 @@
                                         <text style="color: #ff4544">{{ item.lottery_limit }}</text>
                                         次抽奖机会
                                     </text>
-                                </text>
+                                </text> -->
                             </view>
                         </view>
                     </view>

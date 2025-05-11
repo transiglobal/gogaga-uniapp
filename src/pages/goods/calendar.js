@@ -74,7 +74,7 @@ export default {
                             disable: stock == 0 ? true : value.disable
                         })
                         Object.assign(value, {
-                            top_content: '余量' + (stock >= 1000 ? '充足' : stock || 0),
+                            top_content: stock > 1 ? '余量' + (stock >= 1000 ? '充足' : stock || 0) : '',
                             text_color: `color: ${value.disable ? '#cccccc' : '#999999'}`,
                         })
                         break;

@@ -7,12 +7,13 @@
                 v-bind:video-url="goods.video_url" v-bind:is-cart="false" v-bind:goods_id="goodsId"></app-goods-banner>
             <view>
                 <bd-info :theme="getTheme" :name="name" :is-negotiable="is_negotiable" :subtitle="subtitle"
-                    :flash-sale="flash_sale" :level-show="level_show" :price="price" :original-price="original_price"
-                    :price-max="price_max" :price-min="price_min" :price-member-max="price_member_max"
-                    :price-member-min="price_member_min" :discount='discount' :is-vip-card-user="is_vip_card_user"
-                    :sales="sales" :is-vip="is_vip" :unit="unit" :is-sales="is_sales" :goods-id="goodsId"
-                    :extra-quick-share="extra_quick_share" :app-share-pic="app_share_pic"
-                    :app-share-title="app_share_title" :poster-config="poster_config + `&goods_id=` + goodsId"
+                    :flash-sale="flash_sale" :level-show="level_show" :is-show-price="goods_num > 0" :price="price"
+                    :original-price="original_price" :price-max="price_max" :price-min="price_min"
+                    :price-member-max="price_member_max" :price-member-min="price_member_min" :discount='discount'
+                    :is-vip-card-user="is_vip_card_user" :sales="sales" :is-vip="is_vip" :unit="unit"
+                    :is-sales="is_sales" :goods-id="goodsId" :extra-quick-share="extra_quick_share"
+                    :app-share-pic="app_share_pic" :app-share-title="app_share_title"
+                    :poster-config="poster_config + `&goods_id=` + goodsId"
                     :poster-generate="poster_generate + `&goods_id=` + goodsId" :has-poster-nav="true"
                     v-bind:goods="goods" @share="hShareAppMessage" @quickShare="quickShare" :limit-buy="limit_buy"
                     :min-number="min_number"></bd-info>
@@ -85,7 +86,7 @@
                         <template v-if="is_negotiable !== 1">
                             <view class="box-grow-1 bd-btn bd-btn-color " :class="[disableBtn]"
                                 v-if="goods_num === 0 || is_finish_sell">
-                                {{ is_finish_sell ? '商品已下架' : '已售罄' }}
+                                {{ is_finish_sell ? '已下架' : '已结束' }}
                             </view>
                             <view class="box-grow-1 bd-btn" @click="clickAttr(0)"
                                 :style="{ 'background': getTheme.background_gradient_btn, 'color': getTheme.main_text, 'opacity': '0.5' }"
@@ -160,8 +161,8 @@
             <!--快捷导航-->
             <app-quick-navigation></app-quick-navigation>
             <u-attr v-if="is_negotiable === 0 && exchangeStatus == null && goods && goods.type" v-model="attrShow"
-                :goods="goods" :theme="getTheme" :checked="checked" @check="check" @update="updateCartNumber"
-                :is_show_left="false"></u-attr>
+                :is_choose_number="goods.type === 'goods'" :goods="goods" :theme="getTheme" :checked="checked"
+                @check="check" @update="updateCartNumber" :is_show_left="false"></u-attr>
         </template>
         <app-buy-prompt height="48.5" v-if="config.is_purchase_frame == '1'"></app-buy-prompt>
         <app-close v-if="showClose" :modal="false" @update="getMall"></app-close>

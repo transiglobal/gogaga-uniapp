@@ -1,7 +1,7 @@
 <template>
-    <app-layout>
+    <app-layout :haveBackground="false">
         <view class="page">
-            <view class="coupon-item" v-for="item in list" :key="item.id">
+            <view v-if="list.length" class="coupon-item" v-for="item in list" :key="item.id">
                 <image class="coupon-bg"
                     :src="couponImg[item.is_receive == '0' ? 'coupon_enabled' : 'coupon_disabled']"></image>
                 <view class="coupon-left dir-left-nowrap" @click="toDetail(item.id)">
@@ -46,6 +46,10 @@
                         </text>
                     </view>
                 </view>
+            </view>
+            <view v-if="!list.length" class="empty cross-center dir-left-wrap">
+                <view class="empty-bg"></view>
+                <view class="empty-text">暂无相关优惠券可领取</view>
             </view>
         </view>
     </app-layout>
@@ -276,5 +280,27 @@ export default {
 .coupon-content {
     font-size: $uni-font-size-general-one;
     line-height: 1.1;
+}
+
+.empty {
+    background: #FFFFFF;
+    padding: 0 56rpx;
+    border-radius: 16rpx;
+    height: 180rpx;
+    margin-right: 20rpx;
+
+    .empty-bg {
+        background-image: url("../../../static/image/icon/empty.png");
+        background-repeat: no-repeat;
+        background-size: 100% 100%;
+        height: 100rpx;
+        width: 100rpx
+    }
+
+    .empty-text {
+        margin-left: 54rpx;
+        font-size: 28rpx;
+        color: #353535;
+    }
 }
 </style>

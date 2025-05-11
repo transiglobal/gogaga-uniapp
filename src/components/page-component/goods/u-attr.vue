@@ -28,7 +28,8 @@
                                 <app-member-mark v-if="goods.level_show === 1" width="80rpx" :height="30" mode="new"
                                     :theme="theme"></app-member-mark>
                             </view>
-                            <view v-if="goods.type !== 'form-goods' || !dataConfig.is_alone == 0" class="u-stock">
+                            <view v-if="(goods.type !== 'form-goods' || !dataConfig.is_alone == 0) && is_choose_number"
+                                class="u-stock">
                                 余量：{{ stock }}</view>
                         </view>
                         <view class="u-close-image" @click="close">
@@ -75,7 +76,7 @@
                                             <view :key="index" @click="changeMonth(item)" class="main-center box-grow-0"
                                                 :style="{ borderBottomColor: nowDate.year == item.year && nowDate.month == item.month ? theme.color : 'rgba(0,0,0,0)' }"
                                                 v-for="(item, index) of weekList">
-                                                {{ item.text }}
+                                                {{ item.text }}<view style="width: 10rpx;"></view>
                                             </view>
                                         </view>
                                     </scroll-view>

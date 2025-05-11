@@ -39,7 +39,9 @@
             <app-form-id @click="detail(item)" open-type="navigate">
                 <view class="dir-left-nowrap cross-center balance-list">
                     <view class="box-grow-1 dir-top-nowrap">
-                        <view class="balance-desc dir-left-nowrap t-omit">{{ item.desc }}</view>
+                        <view class="balance-desc dir-left-nowrap t-omit">{{ JSON.parse(item.custom_desc).remark ?
+                            JSON.parse(item.custom_desc).remark : '账户余额变动' }}
+                        </view>
                         <view class="balance-time">{{ item.created_at }}</view>
                     </view>
                     <view class="box-grow-0 balance-price" :style="{ color: `${priceColor(item.type == 1)}` }">

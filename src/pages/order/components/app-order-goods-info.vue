@@ -5,11 +5,15 @@
             <image class='img box-grow-0' mode='aspectFill' :src='goods.pic_url'></image>
             <view class='box-grow-1'>
                 <view class='goods-name' :style="{ '-webkit-line-clamp': type == 1 ? 2 : 1 }">{{ goods.name }}</view>
-                <view class='attr' :style="{ '-webkit-line-clamp': type }">规格：
-                    <text v-for='item in goods.attr_list' :key='item.id'>{{ item.attr_name }}</text>
-                </view>
                 <view class='dir-left-nowrap'>
-                    <view class='box-grow-1 goods-num'>x{{ goods.num }}</view>
+                    <view class='attr box-grow-1' :style="{ '-webkit-line-clamp': type }">规格：
+                        <text v-for='item in goods.attr_list' :key='item.id'>{{ item.attr_name }}</text>
+                    </view>
+                    <view class='box-grow-0 goods-num'>x{{ goods.num }}</view>
+                </view>
+
+                <view class='dir-left-nowrap'>
+                    <view class='box-grow-1'></view>
                     <view class='box-grow-0' v-if="plugin == 'composition'">
                         <view class='main-right price delete-price'>￥{{ goods.total_price }}</view>
                     </view>
@@ -145,6 +149,7 @@ export default {
     .goods-num {
         font-size: $uni-font-size-weak-one;
         color: $uni-general-color-two;
+        margin: 10rpx 0;
     }
 
     .attr {

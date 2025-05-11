@@ -29,16 +29,18 @@
                             <view class="dir-top-nowrap" style="width: 100%">
                                 <view class='dir-left-nowrap view-1'>
                                     <view class='box-grow-1'>订单号：{{ item.order_no }}</view>
-                                    <template v-if='item.new_status > 1'>
-                                        <text>已关闭</text>
-                                    </template>
-                                    <template v-else-if='item.status == 0'>
-                                        <text v-if='item.sign == "pintuan"'>{{ item.is_pay == 1 ? '拼团中' : '待付款'
-                                            }}</text>
-                                    </template>
-                                    <template v-else>
-                                        <view>{{ item.status_text }}</view>
-                                    </template>
+                                    <view :style="{ color: getTheme.color }">
+                                        <template v-if='item.new_status > 1'>
+                                            <text>已关闭</text>
+                                        </template>
+                                        <template v-else-if='item.status == 0'>
+                                            <text v-if='item.sign == "pintuan"'>{{ item.is_pay == 1 ? '拼团中' : '待付款'
+                                                }}</text>
+                                        </template>
+                                        <template v-else>
+                                            <view>{{ item.status_text }}</view>
+                                        </template>
+                                    </view>
                                 </view>
                                 <view v-for='(dItem, dIndex) in item.detail' :key='dIndex' class='view-2'>
                                     <app-order-goods-info :goods='dItem.goods_info' :plugin="item.sign"
@@ -55,7 +57,7 @@
                             </template>
                             <template v-else>
                                 <view class='box-grow-1 main-right cross-center price-count-box'>
-                                    <text class="price-label">合计 </text>
+                                    <text class="price-label">实付款 </text>
                                     <span class='price-color'>
                                         <text v-if="item.plugin_data.exchange_count">{{ item.plugin_data.exchange_count
                                             }}{{ item.plugin_data.price_name }}+</text>
@@ -93,7 +95,9 @@
                                                     <!-- 到店自提订单 在核销前有收款操作 -->
                                                     <template
                                                         v-if='item.send_type == 1 && item.is_confirm == 0 && item.cancel_status == 0 && item.new_status < 2'>
-                                                        <view @click='getClerkCode(item)' class='order-btn'>核销码</view>
+                                                        <view @click='getClerkCode(item)' class='order-btn'
+                                                            :style="{ backgroundColor: getTheme.color, color: getTheme.main_text }">
+                                                            核销码</view>
                                                     </template>
                                                     <template v-if='item.action_status.is_show_comment == 1'>
                                                         <view @click='appraise(item)' class='order-btn'>评价</view>
@@ -113,7 +117,9 @@
                                                     <!-- 到店自提订单 未支付不显示核销码 | 未支付 货到付款订单显示核销码 -->
                                                     <template
                                                         v-if='item.send_type == 1 && item.is_confirm == 0 && ((item.is_pay == 0 && item.pay_type == 2) || (item.is_pay == 1 && item.pay_type != 2 && item.cancel_status == 0))'>
-                                                        <view @click='getClerkCode(item)' class='order-btn'>核销码</view>
+                                                        <view @click='getClerkCode(item)' class='order-btn'
+                                                            :style="{ backgroundColor: getTheme.color, color: getTheme.main_text }">
+                                                            核销码</view>
                                                     </template>
                                                     <!-- 待收货-->
                                                     <template
@@ -190,7 +196,7 @@ export default {
             week_number: 0,
             order_id: null,
             comment_style: null,
-            list: [{ name: '全部', id: 0 }, { name: '待付款', id: 1 }, { name: '待发货', id: 2 }, { name: '待收货', id: 3 }, { name: '已完成', id: 4 }],
+            list: [{ name: '全部', id: 0 }, { name: '待付款', id: 1 }, { name: '待使用', id: 2 }, { name: '已取消', id: 6 }, { name: '已完成', id: 4 }],
             page: 1,
             currentIndex: 0,
             orders: [],
@@ -731,7 +737,8 @@ export default {
 }
 
 .price-color {
-    color: $uni-important-color-black;
+    color: $uni-important-color-red;
+    font-weight: 400;
 }
 
 .price-express {
