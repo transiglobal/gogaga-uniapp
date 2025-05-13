@@ -52,13 +52,13 @@
                     </template>
                 </view>
                 <view class="box-grow-0 address-container">
-                    <!-- <app-jump-button v-if="userInfo && userInfo.is_show_pay_code" form
+                    <app-jump-button v-if="userInfo && userInfo.is_show_pay_code" form
                         url="/plugins/teller/index/index">
                         <view class="address-btn-3 pay-code">
                             <image class="pay-code-icon" src="/static/image/icon/pay-code.png"></image>
                             <view>付款码</view>
                         </view>
-                    </app-jump-button> -->
+                    </app-jump-button>
                     <!-- <app-jump-button form url="/pages/address/address" v-if="address.status == 1">
                         <view class="address-btn-3">
                             <image class="address-btn-icon" :src="address.pic_url"></image>

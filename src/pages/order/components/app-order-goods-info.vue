@@ -115,6 +115,7 @@ export default {
         height: 160rpx;
         margin-right: 20rpx;
         flex-shrink: 0;
+        border-radius: 10rpx;
     }
 
     .item-box {

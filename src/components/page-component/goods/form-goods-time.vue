@@ -1,6 +1,6 @@
 <template>
     <view class="form-goods-time">
-        <view style="padding-bottom:16rpx;font-size: 24rpx; font-weight: 500;" v-if="value && value.day"
+        <view style="padding-bottom:16rpx;font-size: 24rpx; font-weight: 600;" v-if="value && value.day"
             class="dir-left-nowrap cross-center">
             <view>预约时间：</view>
             <view v-if="value.is_alone == 1">{{ value.new_before }}</view>

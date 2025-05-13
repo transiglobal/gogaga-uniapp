@@ -164,188 +164,27 @@
                     </view>
                     <view class="order-detail-item main-between cross-center"
                         v-if="orderDetail.send_type == 1 && (orderDetail.goods_type === 'goods' || orderDetail.goods_type === 'form-goods')">
-                        <view class="order-detail-label">联系电话</view>
-                        <view class="second-text" @click="callPhone(orderDetail.store.mobile)">{{
+                        <view class="order-detail-label">客服电话</view>
+                        <view class="second-text" style="color:blue" @click="callPhone(orderDetail.store.mobile)">{{
                             orderDetail.store.mobile }}</view>
                     </view>
-                    <view class="order-detail-item main-between cross-center" v-if="orderDetail.goods_type === 'ecard' || orderDetail.goods_type === 'scan_code_pay'
+                    <!--  <view class="order-detail-item main-between cross-center" v-if="orderDetail.goods_type === 'ecard' || orderDetail.goods_type === 'scan_code_pay'
                         || (orderDetail.is_send && orderDetail.is_show_send_type == 1)">
                         <view class="order-detail-label">发货方式</view>
                         <view class="second-text">{{ orderDetail.send_type_text }}</view>
-                    </view>
-                    <view class="order-detail-item main-between cross-center"
+                    </view> -->
+                    <!-- <view class="order-detail-item main-between cross-center"
                         v-if="orderDetail.send_type == 1 && (orderDetail.goods_type === 'goods' || orderDetail.goods_type === 'form-goods')">
                         <view class="order-detail-label">下单信息</view>
                         <view class="second-text">{{ orderDetail.name }} {{ orderDetail.mobile }}</view>
-                    </view>
-                </view>
-            </view>
-            <!-- 周期购信息 -->
-            <view class="order-detail-area"
-                v-if="sign == 'weekly_buy' && orderDetail.plugin_data && orderDetail.plugin_data.extra && orderDetail.plugin_data.extra.weekly_buy">
-                <view class="order-detail-item no-border main-between cross-center">
-                    <view class="order-detail-label">配送周期</view>
-                    <view class="dir-right-nowrap cross-center" style="font-size: 26rpx;">
-                        <view @click="week_content = orderDetail.plugin_data.extra.weekly_buy.week_content"
-                            v-if="orderDetail.plugin_data && orderDetail.plugin_data.extra && orderDetail.plugin_data.extra.weekly_buy && orderDetail.plugin_data.extra.weekly_buy.week_content != ''"
-                            class="question cross-center">
-                            <image src="/static/image/icon/gray-question.png"></image>
-                        </view>
-                        {{ orderDetail.plugin_data.extra.weekly_buy.send_week }}
-                    </view>
-                </view>
-                <view class="order-detail-item main-between cross-center">
-                    <view class="order-detail-label">配送日期</view>
-                    <view class="weekly-buy-time dir-left-nowrap cross-center">
-                        <image src="/static/image/icon/clock.png"></image>
-                        <view>{{ orderDetail.plugin_data.extra.weekly_buy.send_time }}</view>
-                    </view>
-                </view>
-            </view>
-            <!-- 电子卡密 -->
-            <view class="order-detail-area"
-                v-if="orderDetail.type_data && orderDetail.type_data.ecard && orderDetail.type_data.ecard.length > 0">
-                <view class="order-detail-item no-border main-between cross-center">
-                    <view class="order-detail-label">卡密信息</view>
-                    <view @click="go_eCard">
-                        <text>使用说明</text>
-                        <image src="/static/image/icon/arrow-right.png" class="instructions"></image>
-                    </view>
-                </view>
-                <view class="ecard dir-top-wrap" :style="{ paddingBottom: ecard.length >= 1 ? '20rpx' : '0' }">
-                    <view class="item dir-top-nowrap" v-for="(item, key) in ecard" :key="key">
-                        <view style="margin-bottom: 10rpx;">【{{ key + 1 }}】</view>
-                        <view class="dir-left-nowrap cross-center">
-                            <view class='box-grow-1'>
-                                <view class="text" v-for="(n, d) in item" :key="d">{{ n.key }}：{{ n.value }}
-                                </view>
-                            </view>
-                            <view @click='copyTextEcard(item)' class='box-grow-0 detail-btn' size='mini'>复制全部
-                            </view>
-                        </view>
-                    </view>
-                    <view @click="ecard = orderDetail.type_data.ecard"
-                        class="expand dir-left-nowrap main-center cross-center"
-                        v-if="ecard.length === 1 && orderDetail.type_data && orderDetail.type_data.ecard && orderDetail.type_data.ecard.length > 1">
-                        <text>点击展开</text>
-                        <image src="/static/image/icon/icon-down.png"></image>
-                    </view>
-                </view>
-            </view>
-            <!-- 订单信息 -->
-            <view
-                :style="{ 'margin-top': orderDetail.sign != 'vip_card' && orderDetail.sign != 'diy' ? '20rpx' : orderPayTime ? '-220rpx' : '-264rpx' }"
-                class="order-detail-area">
-                <view class="order-detail-item no-border main-between cross-center">
-                    <view class="order-detail-label">订单信息</view>
-                </view>
-                <view class="order-detail-list dir-top-nowrap">
-                    <view class="dir-left-nowrap cross-center">
-                        <view class="box-grow-0">订单编号：</view>
-                        <view class="box-grow-1">{{ orderDetail.order_no }}</view>
-                        <view @click="copyText(orderDetail.order_no)" style="position: absolute;right: 0"
-                            class="box-grow-0 detail-btn">复制
-                        </view>
-                    </view>
-                    <view>下单时间：{{ orderDetail.created_at }}</view>
-                    <view v-if="orderDetail.pay_type == 1">支付方式：线上支付</view>
-                    <view v-if="orderDetail.pay_type == 2">支付方式：货到付款</view>
-                    <view v-if="orderDetail.pay_type == 3">支付方式：余额支付</view>
-                    <view v-if="orderDetail.pay_type == 4">支付方式：现金</view>
-                    <view v-if="orderDetail.pay_type == 5">支付方式：pos机</view>
-                    <view v-if="orderDetail.sign == 'exchange'">兑换码：{{ orderDetail.exchange_code.code }}</view>
-                </view>
-            </view>
-            <!-- 商品信息 -->
-            <view class="order-detail-area">
-                <view class="order-detail-item no-border main-between cross-center">
-                    <view class="order-detail-label">商品信息</view>
-                </view>
-                <view class='preferential-box dir-top-wrap' v-if="orderDetail.sign !== 'advance'">
-                    <view v-if="orderDetail.plugin_data.exchange_count == null" class='dir-left-nowrap item'>
-                        <view class='box-grow-1'>商品总价</view>
-                        <view class='box-grow-0'>￥{{ orderDetail.total_goods_original_price }}</view>
-                    </view>
-                    <view v-if="orderDetail.plugin_data.exchange_count" class='dir-left-nowrap item'>
-                        <view class='box-grow-1'>兑换{{ orderDetail.plugin_data.price_name }}</view>
-                        <view class='box-grow-0'>{{ orderDetail.plugin_data.exchange_count }}</view>
-                    </view>
-                    <view v-if="orderDetail.plugin_data.exchange_count >= 0" class='dir-left-nowrap item'>
-                        <view class='box-grow-1'>兑换金额</view>
-                        <view class='box-grow-0'>￥{{ orderDetail.total_goods_original_price }}</view>
-                    </view>
-                    <view class='dir-left-nowrap item'
-                        v-if="orderDetail.sign !== 'advance' && (orderDetail.goods_type === 'goods' || orderDetail.goods_type === 'form-goods') && orderDetail.send_type != 1">
-                        <view class='box-grow-1'>运费</view>
-                        <view class='box-grow-0'
-                            v-if="orderDetail.sign == 'weekly_buy' && orderDetail.plugin_data && orderDetail.plugin_data.extra && orderDetail.plugin_data.extra.weekly_buy">
-                            ￥{{ weeklyExpress }}<text
-                                v-if="orderDetail.plugin_data.extra.weekly_buy.freight_type == 0 && weeklyExpress > 0"><text
-                                    class="total-text">x</text>{{
-                                        orderDetail.plugin_data.extra.weekly_buy.origin_week_number
-                                    }}期</text>
-                        </view>
-                        <view class='box-grow-0' v-else>￥{{ orderDetail.express_price }}</view>
-                    </view>
-                    <view v-if="orderDetail.member_deduction_price_count > 0 && sign !== 'advance'"
-                        class='dir-left-nowrap item'>
-                        <view class='box-grow-1'>会员折扣</view>
-                        <view class='box-grow-0'>-￥{{ orderDetail.member_deduction_price_count }}</view>
-                    </view>
-                    <view v-if='orderDetail.integral_deduction_price > 0' class='dir-left-nowrap item'>
-                        <view class='box-grow-1'>积分抵扣</view>
-                        <view class='box-grow-0'>-￥{{ orderDetail.integral_deduction_price }}</view>
-                    </view>
-                    <view v-if='orderDetail.coupon_discount_price > 0' class='dir-left-nowrap item'>
-                        <view class='box-grow-1'>优惠券抵扣</view>
-                        <view class='box-grow-0'>-￥{{ orderDetail.coupon_discount_price }}</view>
-                    </view>
-                    <!-- 插件额外优惠 -->
-                    <view v-if="orderDetail.plugin_data && orderDetail.plugin_data.discount_list && sign !== 'advance'">
-                        <view v-for='item in orderDetail.plugin_data.discount_list' :key="item.id"
-                            class='dir-left-nowrap item'>
-                            <view class='box-grow-1'>{{ item.label }}</view>
-                            <view class='box-grow-0' v-if="item.value > 0">-￥{{ item.value }}</view>
-                            <view class='box-grow-0' v-if="item.value < 0">+￥{{ -item.value }}</view>
-                        </view>
-                    </view>
-                    <view v-if="orderDetail.full_reduce_price > 0 && sign !== 'advance'" class='dir-left-nowrap item'>
-                        <view class='box-grow-1'>满减优惠</view>
-                        <view class='box-grow-0'>-￥{{ orderDetail.full_reduce_price }}</view>
-                    </view>
-                    <view v-if="orderDetail.back_price > 0" class='dir-left-nowrap item'>
-                        <view class='box-grow-1'>订单改价</view>
-                        <view class='box-grow-0' v-if="orderDetail.back_price > 0">-￥{{ orderDetail.back_price }}</view>
-                        <view class='box-grow-0' v-if="orderDetail.back_price < 0">+￥{{ -orderDetail.back_price }}
-                        </view>
-                    </view>
-                    <view
-                        v-if="orderDetail.remark && (orderDetail.goods_type === 'goods' || orderDetail.goods_type === 'form-goods')"
-                        class='dir-top-nowrap item'>
-                        <view class='box-grow-1'>买家留言:</view>
-                        <view style="word-break: break-all" class='box-grow-0 t-extra-small-color'>{{
-                            orderDetail.remark
-                            }}
-                        </view>
-                    </view>
-                </view>
-                <view class='order-price-box cross-center dir-right-nowrap' v-if="orderDetail.sign !== 'advance'">
-                    <view>
-                        合计:
-                        <span>
-                            <text v-if="orderDetail.plugin_data.exchange_count" class='price'>{{
-                                orderDetail.plugin_data.exchange_count
-                                }}{{ orderDetail.plugin_data.price_name }}+</text>
-                            <text class='price'>￥{{ orderDetail.total_pay_price }}</text>
-                        </span>
-                    </view>
+                    </view> -->
                 </view>
             </view>
             <!--------------商品信息 end 商品列表---------------->
             <view class="order-detail-area">
-                <view class="order-detail-item no-border main-between cross-center">
+                <!-- <view class="order-detail-item no-border main-between cross-center">
                     <view class="order-detail-label">{{ orderDetail.platform }}</view>
-                </view>
+                </view> -->
                 <view class='goods-box composition' v-if="sign == 'composition'">
                     <view class="composition-item" v-for='(list, idx) in orderDetail.composition_list' :key='idx'>
                         <view class="main-between composition-title">
@@ -429,6 +268,182 @@
                     </view>
                 </view>
             </view>
+            <!-- 周期购信息 -->
+            <view class="order-detail-area"
+                v-if="sign == 'weekly_buy' && orderDetail.plugin_data && orderDetail.plugin_data.extra && orderDetail.plugin_data.extra.weekly_buy">
+                <view class="order-detail-item no-border main-between cross-center">
+                    <view class="order-detail-label">配送周期</view>
+                    <view class="dir-right-nowrap cross-center" style="font-size: 26rpx;">
+                        <view @click="week_content = orderDetail.plugin_data.extra.weekly_buy.week_content"
+                            v-if="orderDetail.plugin_data && orderDetail.plugin_data.extra && orderDetail.plugin_data.extra.weekly_buy && orderDetail.plugin_data.extra.weekly_buy.week_content != ''"
+                            class="question cross-center">
+                            <image src="/static/image/icon/gray-question.png"></image>
+                        </view>
+                        {{ orderDetail.plugin_data.extra.weekly_buy.send_week }}
+                    </view>
+                </view>
+                <view class="order-detail-item main-between cross-center">
+                    <view class="order-detail-label">配送日期</view>
+                    <view class="weekly-buy-time dir-left-nowrap cross-center">
+                        <image src="/static/image/icon/clock.png"></image>
+                        <view>{{ orderDetail.plugin_data.extra.weekly_buy.send_time }}</view>
+                    </view>
+                </view>
+            </view>
+            <!-- 电子卡密 -->
+            <view class="order-detail-area"
+                v-if="orderDetail.type_data && orderDetail.type_data.ecard && orderDetail.type_data.ecard.length > 0">
+                <view class="order-detail-item no-border main-between cross-center">
+                    <view class="order-detail-label">卡密信息</view>
+                    <view @click="go_eCard">
+                        <text>使用说明</text>
+                        <image src="/static/image/icon/arrow-right.png" class="instructions"></image>
+                    </view>
+                </view>
+                <view class="ecard dir-top-wrap" :style="{ paddingBottom: ecard.length >= 1 ? '20rpx' : '0' }">
+                    <view class="item dir-top-nowrap" v-for="(item, key) in ecard" :key="key">
+                        <view style="margin-bottom: 10rpx;">【{{ key + 1 }}】</view>
+                        <view class="dir-left-nowrap cross-center">
+                            <view class='box-grow-1'>
+                                <view class="text" v-for="(n, d) in item" :key="d">{{ n.key }}：{{ n.value }}
+                                </view>
+                            </view>
+                            <view @click='copyTextEcard(item)' class='box-grow-0 detail-btn' size='mini'>复制全部
+                            </view>
+                        </view>
+                    </view>
+                    <view @click="ecard = orderDetail.type_data.ecard"
+                        class="expand dir-left-nowrap main-center cross-center"
+                        v-if="ecard.length === 1 && orderDetail.type_data && orderDetail.type_data.ecard && orderDetail.type_data.ecard.length > 1">
+                        <text>点击展开</text>
+                        <image src="/static/image/icon/icon-down.png"></image>
+                    </view>
+                </view>
+            </view>
+            <!-- 商品信息 -->
+            <view class="order-detail-area">
+                <!-- <view class="order-detail-item no-border main-between cross-center">
+                    <view class="order-detail-label">商品信息</view>
+                </view> -->
+                <view class='preferential-box dir-top-wrap' v-if="orderDetail.sign !== 'advance'">
+                    <view v-if="orderDetail.plugin_data.exchange_count == null" class='dir-left-nowrap item'>
+                        <view class='box-grow-1'>商品总价</view>
+                        <view class='box-grow-0'>￥{{ orderDetail.total_goods_original_price }}</view>
+                    </view>
+                    <view v-if="orderDetail.plugin_data.exchange_count" class='dir-left-nowrap item'>
+                        <view class='box-grow-1'>兑换{{ orderDetail.plugin_data.price_name }}</view>
+                        <view class='box-grow-0'>{{ orderDetail.plugin_data.exchange_count }}</view>
+                    </view>
+                    <view v-if="orderDetail.plugin_data.exchange_count >= 0" class='dir-left-nowrap item'>
+                        <view class='box-grow-1'>兑换金额</view>
+                        <view class='box-grow-0'>￥{{ orderDetail.total_goods_original_price }}</view>
+                    </view>
+                    <view class='dir-left-nowrap item'
+                        v-if="orderDetail.sign !== 'advance' && (orderDetail.goods_type === 'goods' || orderDetail.goods_type === 'form-goods') && orderDetail.send_type != 1">
+                        <view class='box-grow-1'>运费</view>
+                        <view class='box-grow-0'
+                            v-if="orderDetail.sign == 'weekly_buy' && orderDetail.plugin_data && orderDetail.plugin_data.extra && orderDetail.plugin_data.extra.weekly_buy">
+                            ￥{{ weeklyExpress }}<text
+                                v-if="orderDetail.plugin_data.extra.weekly_buy.freight_type == 0 && weeklyExpress > 0"><text
+                                    class="total-text">x</text>{{
+                                        orderDetail.plugin_data.extra.weekly_buy.origin_week_number
+                                    }}期</text>
+                        </view>
+                        <view class='box-grow-0' v-else>￥{{ orderDetail.express_price }}</view>
+                    </view>
+                    <view v-if="orderDetail.member_deduction_price_count > 0 && sign !== 'advance'"
+                        class='dir-left-nowrap item'>
+                        <view class='box-grow-1'>会员折扣</view>
+                        <view class='box-grow-0'>-￥{{ orderDetail.member_deduction_price_count }}</view>
+                    </view>
+                    <view v-if='orderDetail.integral_deduction_price > 0' class='dir-left-nowrap item'>
+                        <view class='box-grow-1'>积分抵扣</view>
+                        <view class='box-grow-0'>-￥{{ orderDetail.integral_deduction_price }}</view>
+                    </view>
+                    <view v-if='orderDetail.coupon_discount_price > 0' class='dir-left-nowrap item'>
+                        <view class='box-grow-1'>优惠券抵扣</view>
+                        <view class='box-grow-0'>-￥{{ orderDetail.coupon_discount_price }}</view>
+                    </view>
+                    <!-- 插件额外优惠 -->
+                    <view v-if="orderDetail.plugin_data && orderDetail.plugin_data.discount_list && sign !== 'advance'">
+                        <view v-for='item in orderDetail.plugin_data.discount_list' :key="item.id"
+                            class='dir-left-nowrap item'>
+                            <view class='box-grow-1'>{{ item.label }}</view>
+                            <view class='box-grow-0' v-if="item.value > 0">-￥{{ item.value }}</view>
+                            <view class='box-grow-0' v-if="item.value < 0">+￥{{ -item.value }}</view>
+                        </view>
+                    </view>
+                    <view v-if="orderDetail.full_reduce_price > 0 && sign !== 'advance'" class='dir-left-nowrap item'>
+                        <view class='box-grow-1'>满减优惠</view>
+                        <view class='box-grow-0'>-￥{{ orderDetail.full_reduce_price }}</view>
+                    </view>
+                    <view v-if="orderDetail.back_price > 0" class='dir-left-nowrap item'>
+                        <view class='box-grow-1'>订单改价</view>
+                        <view class='box-grow-0' v-if="orderDetail.back_price > 0">-￥{{ orderDetail.back_price }}</view>
+                        <view class='box-grow-0' v-if="orderDetail.back_price < 0">+￥{{ -orderDetail.back_price }}
+                        </view>
+                    </view>
+                    <view
+                        v-if="orderDetail.remark && (orderDetail.goods_type === 'goods' || orderDetail.goods_type === 'form-goods')"
+                        class='dir-top-nowrap item'>
+                        <view class='box-grow-1'>买家留言:</view>
+                        <view style="word-break: break-all" class='box-grow-0 t-extra-small-color'>{{
+                            orderDetail.remark
+                        }}
+                        </view>
+                    </view>
+                    <view v-if="orderDetail.sign !== 'advance'" class='dir-left-nowrap item'>
+                        <view class='box-grow-1'>实付款</view>
+                        <view class='box-grow-0' style="color: red; font-weight: 600;">￥{{ orderDetail.total_pay_price
+                            }}</view>
+                    </view>
+                </view>
+                <!-- <view class='order-price-box cross-center dir-right-nowrap' v-if="orderDetail.sign !== 'advance'">
+                    <view>
+                        合计:
+                        <span>
+                            <text v-if="orderDetail.plugin_data.exchange_count" class='price'>{{
+                                orderDetail.plugin_data.exchange_count
+                                }}{{ orderDetail.plugin_data.price_name }}+</text>
+                            <text class='price'>￥{{ orderDetail.total_pay_price }}</text>
+                        </span>
+                    </view>
+                </view> -->
+            </view>
+            <!-- 订单信息 -->
+            <view
+                :style="{ 'margin-top': orderDetail.sign != 'vip_card' && orderDetail.sign != 'diy' ? '20rpx' : orderPayTime ? '-220rpx' : '-264rpx', 'margin-bottom': '20rpx' }"
+                class="order-detail-area">
+                <!-- <view class="order-detail-item no-border main-between cross-center">
+                    <view class="order-detail-label">订单信息</view>
+                </view> -->
+                <view class="order-detail-list dir-top-nowrap">
+                    <view class="dir-left-nowrap item">
+                        <view class="box-grow-1">订单编号</view>
+                        <view @click="copyText(orderDetail.order_no)" style="margin-right: 10rpx"
+                            class="box-grow-0 detail-btn">复制
+                        </view>
+                        <view class="box-grow-0">{{ orderDetail.order_no }}</view>
+                    </view>
+                    <view class="dir-left-nowrap item">
+                        <view class="box-grow-1">下单时间</view>
+                        <view class="box-grow-0">{{ orderDetail.created_at }}</view>
+                    </view>
+                    <view class="dir-left-nowrap item">
+                        <view class="box-grow-1">支付方式</view>
+                        <view class="box-grow-0" v-if="orderDetail.pay_type == 1">线上支付</view>
+                        <view class="box-grow-0" v-if="orderDetail.pay_type == 2">货到付款</view>
+                        <view class="box-grow-0" v-if="orderDetail.pay_type == 3">余额支付</view>
+                        <view class="box-grow-0" v-if="orderDetail.pay_type == 4">现金</view>
+                        <view class="box-grow-0" v-if="orderDetail.pay_type == 5">pos机</view>
+                        <view class="box-grow-0" v-if="orderDetail.sign == 'exchange'">兑换码：{{
+                            orderDetail.exchange_code.code }}
+                        </view>
+                    </view>
+
+
+                </view>
+            </view>
 
             <!--其他信息-->
             <view class="order-detail-area"
@@ -492,10 +507,10 @@
                         && orderDetail.detailExpressRelation.length == 0
                         && orderDetail.cancel_status != 1 && ((sign == 'weekly_buy' && last_week) || sign != 'weekly_buy')">
                     <view v-if="orderDetail.sign != 'gift'" class='action-box dir-left-nowrap main-right'>
-                        <view v-if="orderDetail.customization_status == 1" @click="toForm(orderDetail)"
+                        <!-- <view v-if="orderDetail.customization_status == 1" @click="toForm(orderDetail)"
                             class='box-grow-0 btn' style="margin-right: 20rpx">
                             {{ orderDetail.btn_name }}
-                        </view>
+                        </view> -->
                         <view @click='cancel(orderDetail)' class='box-grow-0 btn'>申请退款</view>
                     </view>
                 </block>
@@ -1246,8 +1261,8 @@ export default {
 .preferential-box {
     background: #fff;
     padding: 20rpx 0;
-    border-bottom: 2rpx solid $uni-weak-color-one;
-    border-top: 2rpx solid $uni-weak-color-one;
+    // border-bottom: 2rpx solid $uni-weak-color-one;
+    // border-top: 2rpx solid $uni-weak-color-one;
 }
 
 .preferential-box .item {

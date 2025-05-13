@@ -789,9 +789,13 @@ export default {
         padding-bottom: 4#{upx};
         //padding: 0 13upx;
         margin-right: 37#{upx};
-        border-bottom-width: 6#{upx};
-        border-bottom-style: solid;
-        border-bottom-color: #ff4544;
+        // border-bottom-width: 6#{upx};
+        // border-bottom-style: solid;
+        // border-bottom-color: #ff4544;
+        text-decoration: underline;
+        text-decoration-color: red;
+        text-decoration-style: solid;
+        text-decoration-thickness: 4rpx;
     }
 }
 
