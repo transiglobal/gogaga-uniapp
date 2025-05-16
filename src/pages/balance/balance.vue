@@ -82,6 +82,7 @@ export default {
         return {
             balance: 0,
             setting: null,
+            template_message_list: null,
             logs: null,
             page: 1,
             load: false,
@@ -93,7 +94,14 @@ export default {
     },
     methods: {
         recharge: function () {
-            uni.navigateTo({ url: `/pages/balance/recharge` });
+            if (this.template_message_list) {
+                //console.log('模板消息订阅', info.data.template_message_list);
+                this.$subscribe(this.template_message_list).then(res => {
+                    uni.navigateTo({ url: `/pages/balance/recharge` });
+                }).catch((e) => {
+                    console.error('模板消息订阅失败', e);
+                });
+            }
         },
         password: function () {
             uni.navigateTo({ url: `/pages/balance/password` });
@@ -114,6 +122,7 @@ export default {
                 if (info.code === 0) {
                     this.setting = info.data.setting;
                     this.balance = info.data.balance;
+                    this.template_message_list = info.data.template_message_list;
                 }
             });
         },

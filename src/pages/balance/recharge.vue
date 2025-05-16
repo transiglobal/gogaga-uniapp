@@ -177,7 +177,7 @@
                     </scroll-view>
 
                     <view :style="{ margin: '0 24rpx', height: `calc(${emptyHeight}rpx + ${bottomHeight}  + 128rpx)` }">
-                        <app-button @click="submit" :round-size="customPage.recharge_btn_radius + `rpx`"
+                        <app-button @click="subscribe" :round-size="customPage.recharge_btn_radius + `rpx`"
                             :color="customPage.recharge_btn_color" height="88"
                             :border-color="customPage.recharge_btn_background"
                             :background="customPage.recharge_btn_background">{{ customPage.recharge_btn_title }}
@@ -191,7 +191,7 @@
                 <image :src="c_customPage.lottery_icon_url"></image>
             </view>
             <view class="btn" :style="{ height: `calc(${emptyHeight}rpx + ${bottomHeight}  + 128rpx)` }">
-                <app-button @click="submit" :round-size="customPage.recharge_btn_radius + `rpx`"
+                <app-button @click="subscribe" :round-size="customPage.recharge_btn_radius + `rpx`"
                     :color="customPage.recharge_btn_color" height="88"
                     :border-color="customPage.recharge_btn_background"
                     :background="customPage.recharge_btn_background">{{ customPage.recharge_btn_title }}
@@ -208,6 +208,7 @@ import { mapGetters, mapState } from 'vuex';
 import appText from '../../components/basic-component/app-rich/parse.vue';
 import appModel from '../../components/basic-component/app-model/app-model.vue';
 import appQuickNavigation from "../../components/page-component/app-quick-navigation/app-quick-navigation.vue";
+import subscribe from '../../core/subscribe';
 
 export default {
     name: "recharge",
@@ -242,6 +243,7 @@ export default {
             list: null,
             pay_price: '',
             balance: '￥',
+            template_message_list: null,
             selected: -1,
             getFocus: false,
             pageShow: false,
@@ -308,6 +310,7 @@ export default {
                         self.c_customPage = recharge_page_custom;
                         self.setting = setting;
                         self.balance = '￥' + balance;
+                        self.template_message_list = info.data.template_message_list;
                     } else {
                         uni.showModal({
                             title: '提示',
@@ -355,7 +358,16 @@ export default {
             this.pay_price = '';
             this.selected = index;
         },
-
+        subscribe() {
+            if (this.template_message_list) {
+                //console.log('模板消息订阅', info.data.template_message_list);
+                this.$subscribe(this.template_message_list).then(res => {
+                    this.submit();
+                }).catch((e) => {
+                    console.error('模板消息订阅失败', e);
+                });
+            }
+        },
         submit: function () {
             const self = this;
             let para, c_send_type, c_lottery_limit;
