@@ -34,7 +34,7 @@
                         <template v-else-if="temp.id === 'banner'">
                             <template v-if="temp.data.banners.length > 0">
                                 <view v-if="temp.data.effect == 1 || !temp.data.effect"
-                                    :style="{ backgroundColor: temp.data.bg_padding, padding: `${temp.data.c_padding_top}rpx ${temp.data.c_padding_lr}rpx ${temp.data.c_padding_bottom}rpx` }">
+                                    :style="{ backgroundColor: temp.data.bg_padding, backgroundImage: `url(${temp.data.bg_pic_url})`, backgroundSize: 'cover', backgroundRepeat: 'no-repeat', padding: `${temp.data.c_padding_top}rpx ${temp.data.c_padding_lr}rpx ${temp.data.c_padding_bottom}rpx` }">
                                     <app-swiper :style="{ height: temp.data.height + 'rpx' }" :list="temp.data.banners"
                                         :autoplay="temp.data.autoplay === 0 ? true : false" name="pic_url"
                                         :effect3d="temp.data.style === 2 ? true : false" :height="temp.data.height"
