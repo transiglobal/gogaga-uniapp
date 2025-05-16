@@ -1,13 +1,15 @@
 const subscribe = (templateId) => {
     return new Promise((resolve, reject) => {
         // #ifdef MP_WEIXIN
-        if(wx.requestSubscribeMessage) {
+        if (wx.requestSubscribeMessage) {
+            //console.log('requestSubscribeMessage', templateId);
             wx.requestSubscribeMessage({
                 tmplIds: templateId,
-                success (res) {
+                success(res) {
                     resolve(res);
                 },
                 fail(res) {
+                    console.error('requestSubscribeMessage error', res);
                     reject(res);
                 }
             })

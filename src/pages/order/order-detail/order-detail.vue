@@ -446,7 +446,7 @@
             </view>
 
             <!--其他信息-->
-            <view class="order-detail-area"
+            <view class="order-detail-area "
                 v-if="(orderDetail.sign === 'booking' || orderDetail.sign === 'vip_card') && orderDetail.order_form && orderDetail.order_form.length">
                 <view class="order-detail-item no-border main-between cross-center">
                     <view class="order-detail-label">其他信息</view>
@@ -498,7 +498,7 @@
                     </view>
                 </view>
             </view>
-            <view>
+            <view style="position: fixed; bottom: 0; width: 100%;">
 
                 <block
                     v-if="(orderDetail.is_pay == 1 || orderDetail.pay_type == 2)
@@ -537,6 +537,7 @@
                 </view>
             </view>
         </view>
+        <view style="height: 400rpx;"></view>
     </app-layout>
 </template>
 <script>
