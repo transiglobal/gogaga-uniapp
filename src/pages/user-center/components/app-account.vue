@@ -150,9 +150,17 @@ export default {
     },
     methods: {
         router(url) {
-            uni.navigateTo({
-                url: url
-            });
+            if (url == '/pages/balance/balance') {
+                this.$subscribe(this.data.template_message_list).then(res => {
+                    uni.navigateTo({ url });
+                }).catch((e) => {
+                    console.error('模板消息订阅失败', e);
+                }).finally(() => {
+                    uni.navigateTo({ url });
+                });
+            } else {
+                uni.navigateTo({ url });
+            }
         },
         handleNumber(number) {
             let num = +number;

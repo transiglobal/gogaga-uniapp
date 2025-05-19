@@ -113,7 +113,8 @@
                             <app-order :theme="getTheme" :value="temp.data"></app-order>
                         </template>
                         <template v-else-if="temp.id === 'account'">
-                            <app-account :value="temp.data"></app-account>
+                            <app-account
+                                :value="{ ...temp.data, template_message_list: userInfo.template_message_list }"></app-account>
                         </template>
                         <template v-else-if="temp.id === 'menu'">
                             <app-menu :value="temp.data"></app-menu>
