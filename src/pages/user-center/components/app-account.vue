@@ -152,9 +152,9 @@ export default {
         router(url) {
             if (url == '/pages/balance/balance') {
                 this.$subscribe(this.data.template_message_list).then(res => {
-                    uni.navigateTo({ url });
+                    console.error('账户相关消息订阅成功');
                 }).catch((e) => {
-                    console.error('模板消息订阅失败', e);
+                    console.error('账户相关消息订阅失败', e);
                 }).finally(() => {
                     uni.navigateTo({ url });
                 });
