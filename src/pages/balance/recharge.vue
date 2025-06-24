@@ -82,7 +82,7 @@
             <app-model v-model="display" type="3">
                 <template slot="title">
                     <text style="color: #FF4544">{{ lineData.pay_price }}元</text>
-                    <text>充值奖励</text>
+                    <text>充值详情</text>
                 </template>
                 <template slot="content">
                     <scroll-view scroll-y class="r-scroll">
@@ -107,7 +107,7 @@
                             </view>
                         </view>
                         <view v-if="calcSendType(lineData.send_type, 4)">
-                            <view class="account top">会员奖励</view>
+                            <view class="account top">会员详情</view>
                             <view class="display-box dir-left cross-center">
                                 <view class="left box-grow-0 main-center">
                                     <image :src="appImg.mall.icon_member"></image>
@@ -120,7 +120,7 @@
                             </view>
                         </view>
                         <view v-if="calcSendType(lineData.send_type, 8)">
-                            <view class="account top">优惠券奖励</view>
+                            <view class="account top">优惠券明细</view>
                             <view class="display-box dir-left-nowrap cross-center"
                                 v-for="(coupon, index) in lineData.coupons" :key="index">
                                 <view class="left box-grow-0 dir-top-nowrap cross-center">
@@ -137,10 +137,10 @@
                                 <view class="text">
                                     <view v-if="coupon.type == 1 && coupon.discount_limit">优惠上限：￥{{
                                         coupon.discount_limit }}</view>
-                                    <view v-if="coupon.expire_type == 1">有效日期：领取后{{ coupon.expire_day }}天过期</view>
+                                    <!-- <view v-if="coupon.expire_type == 1">有效日期：领取后{{ coupon.expire_day }}天过期</view>
                                     <view v-if="coupon.expire_type == 2">
                                         有效日期：{{ coupon.begin_time }}至{{ coupon.end_time }}
-                                    </view>
+                                    </view> -->
                                     <view>使用范围：{{ coupon.content }}</view>
                                 </view>
                             </view>
