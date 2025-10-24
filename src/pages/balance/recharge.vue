@@ -107,7 +107,7 @@
                             </view>
                         </view>
                         <view v-if="calcSendType(lineData.send_type, 4)">
-                            <view class="account top">会员详情</view>
+                            <view class="account top">会员权益</view>
                             <view class="display-box dir-left cross-center">
                                 <view class="left box-grow-0 main-center">
                                     <image :src="appImg.mall.icon_member"></image>

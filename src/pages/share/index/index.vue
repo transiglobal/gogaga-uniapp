@@ -567,7 +567,7 @@ export default {
 
 .withdraw-btn {
     float: right;
-    width: 105rpx;
+    width: 135rpx;
     border-radius: 28rpx;
     height: 56rpx;
     line-height: 54rpx;
