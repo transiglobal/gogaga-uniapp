@@ -12,17 +12,17 @@
                         <text class="app-name" v-if="showGoodsName">{{ item.name }}</text>
                         <view class="app-price-button dir-left-nowrap main-between cross-center">
                             <text class="app-price">{{ item.price_content === '￥0.00' ? '免费' :
-                                item.price_content}}</text>
+                                item.price_content }}</text>
                             <button v-if="showBuyBtn" class="app-button" :style="{
                                 color: buyBtnStyle === 2 || buyBtnStyle === 4 ? buttonColor : 'white',
                                 borderColor: buttonColor,
                                 backgroundColor: buyBtnStyle === 1 || buyBtnStyle === 3 ? buttonColor : 'white',
                             }" :class="{
-                                            'app-filling': buyBtnStyle === 1,
-                                            'app-line': buyBtnStyle === 2,
-                                            'app-fillet-fill': buyBtnStyle === 3,
-                                            'app-rounded-line': buyBtnStyle === 4
-                                        }">{{ buyBtnText }}</button>
+                                'app-filling': buyBtnStyle === 1,
+                                'app-line': buyBtnStyle === 2,
+                                'app-fillet-fill': buyBtnStyle === 3,
+                                'app-rounded-line': buyBtnStyle === 4
+                            }">{{ buyBtnText }}</button>
                         </view>
                     </view>
                 </app-jump-button>
@@ -43,18 +43,18 @@
                         :class="{ 'main-between': goodsStyle === 1 || goodsStyle === 2, 'main-center': goodsStyle === 3 || goodsStyle === 4, 'app-margin-no-name': !showGoodsName }">
                         <view class="app-group-price">
                             <text class="app-price">{{ item.price_content === '￥0.00' ? '免费' :
-                                item.price_content}}</text>
+                                item.price_content }}</text>
                         </view>
                         <button class="app-button" :style="{
                             color: buyBtnStyle === 2 || buyBtnStyle === 4 ? buttonColor : 'white',
                             borderColor: buttonColor,
                             backgroundColor: buyBtnStyle === 1 || buyBtnStyle === 3 ? buttonColor : 'white',
                         }" :class="{
-                                    'app-filling': buyBtnStyle === 1,
-                                    'app-line': buyBtnStyle === 2,
-                                    'app-fillet-fill': buyBtnStyle === 3,
-                                    'app-rounded-line': buyBtnStyle === 4
-                                }" v-if="showBuyBtn && goodsStyle !== 3 && goodsStyle !== 4">{{ buyBtnText }}</button>
+                            'app-filling': buyBtnStyle === 1,
+                            'app-line': buyBtnStyle === 2,
+                            'app-fillet-fill': buyBtnStyle === 3,
+                            'app-rounded-line': buyBtnStyle === 4
+                        }" v-if="showBuyBtn && goodsStyle !== 3 && goodsStyle !== 4">{{ buyBtnText }}</button>
                     </view>
                 </app-jump-button>
             </view>
@@ -72,18 +72,18 @@
                         :class="{ 'main-center': goodsStyle === 3 || goodsStyle === 4, 'app-margin-no-name': !showGoodsName }">
                         <view class="app-group-price dir-top-wrap main-center">
                             <text class="app-price">{{ item.price_content === '￥0.00' ? '免费' :
-                                item.price_content}}</text>
+                                item.price_content }}</text>
                         </view>
                         <button class="app-button" :style="{
                             color: buyBtnStyle === 2 || buyBtnStyle === 4 ? buttonColor : 'white',
                             borderColor: buttonColor,
                             backgroundColor: buyBtnStyle === 1 || buyBtnStyle === 3 ? buttonColor : 'white',
                         }" :class="{
-                                    'app-filling': buyBtnStyle === 1,
-                                    'app-line': buyBtnStyle === 2,
-                                    'app-fillet-fill': buyBtnStyle === 3,
-                                    'app-rounded-line': buyBtnStyle === 4
-                                }" v-if="showBuyBtn && goodsStyle !== 3 && goodsStyle !== 4">
+                            'app-filling': buyBtnStyle === 1,
+                            'app-line': buyBtnStyle === 2,
+                            'app-fillet-fill': buyBtnStyle === 3,
+                            'app-rounded-line': buyBtnStyle === 4
+                        }" v-if="showBuyBtn && goodsStyle !== 3 && goodsStyle !== 4">
                             {{ buyBtnText }}
                         </button>
                     </view>
@@ -144,7 +144,7 @@ export default {
         goodsTagPicUrl: {
             type: String,
             default: function () {
-                return "http://v4test2.zjhejiang.com/plugins/diy/assets/images/goods-tag-xp.png";
+                return "/static/image/plugins/goods-tag-xp.png";
             }
         },
         list: {

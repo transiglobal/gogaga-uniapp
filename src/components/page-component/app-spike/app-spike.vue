@@ -201,7 +201,7 @@ export default {
         goodsTagPicUrl: {
             type: String,
             default: function () {
-                return "http://v4test2.zjhejiang.com/plugins/diy/assets/images/goods-tag-xp.png";
+                return "/static/image/plugins/goods-tag-xp.png";
             }
         },
         list: {

@@ -22,7 +22,7 @@
                 <view class="prompt dir-left-nowrap main-center cross-center" v-if="search" @click="setSearch">
                     <image src="../../../static/image/icon/icon-search.png"></image>
                     <text>{{ active == 2 ? '请输入昵称/门店搜索' : active == 0 ? '请输入ID/昵称/手机号/备注/联系方式名搜索' :
-                        '请输入ID/昵称/手机号/姓名搜索'}}</text>
+                        '请输入ID/昵称/手机号/姓名搜索' }}</text>
                 </view>
                 <view v-else style="position: relative">
                     <input
@@ -112,7 +112,7 @@
             <view class="content safe-area-inset-bottom">
                 <template v-if="list.length === 0">
                     <view class="no-people">
-                        <image src="https://v4test.zjhejiang.com/web/statics/img/app/app_admin/no-user.png"></image>
+                        <image src="/static/image/app_admin/no-user.png"></image>
                         <view>没有任何用户哦</view>
                     </view>
                 </template>
@@ -235,14 +235,15 @@
                 <view class="key-face-item">
                     <view class="nav dir-left-nowrap">
                         <view class="box-grow-1 nav-item" @click="activeRecharge(0)">
-                            <text class="integral"
-                                :class="{ 'recharge-active': rechargeStatus === 0 }">{{ rechargeDeduction === 0 ?
+                            <text class="integral" :class="{ 'recharge-active': rechargeStatus === 0 }">{{
+                                rechargeDeduction === 0 ?
                                     '扣' : rechargeDeduction === 1 ?'充': ''}}积分</text>
                         </view>
                         <view class="box-grow-1 nav-item" @click="activeRecharge(1)">
-                            <text class="balance" :class="{ 'recharge-active': rechargeStatus === 1 }">{{ rechargeDeduction
-                                === 0 ? '扣'
-                                : rechargeDeduction === 1 ?'充': ''}}余额</text>
+                            <text class="balance" :class="{ 'recharge-active': rechargeStatus === 1 }">{{
+                                rechargeDeduction
+                                    === 0 ? '扣'
+                                    : rechargeDeduction === 1 ?'充': ''}}余额</text>
                         </view>
                     </view>
                     <view class="input">

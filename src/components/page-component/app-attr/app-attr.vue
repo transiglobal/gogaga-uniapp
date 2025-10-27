@@ -17,7 +17,7 @@
                                     <view class="dir-left-nowrap cross-center" :style="{ 'color': getTheme.color }"
                                         v-if="(selectAttr && selectAttr.extra) || goods.extra">
                                         <view>{{ selectAttr.extra ? selectAttr.extra.value + selectAttr.extra.name :
-                                            goods.extra.value + goods.extra.name}}
+                                            goods.extra.value + goods.extra.name }}
                                         </view>
                                         <view v-if="!(goods.sign === 'integral_mall' && attrPrice == 0)">+</view>
                                     </view>
@@ -50,7 +50,7 @@
                                     class="wholesale-attr-item" scroll-x="true">
                                     <view class="scroll-attr-group cross-center">
                                         <view class="wholesale-attr-group t-omit">{{ item.attr_group_name.length > 10 ?
-                                            item.less_attr_group_name : item.attr_group_name}}</view>
+                                            item.less_attr_group_name : item.attr_group_name }}</view>
                                     </view>
                                     <view class="attr-name attr-background" v-for="(attr, key) in item.attr_list"
                                         :key="key"
@@ -74,8 +74,9 @@
                                         <view class="wholesale-attr-item main-between">
                                             <view class="dir-top-nowrap main-center attr-name t-omit">
                                                 <view class="t-omit">{{ item.attr_list[item.attr_list.length -
-                                                    1].attr_name}}</view>
-                                                <view class="attr-price">￥{{ goods.level_show === 1 ? item.price_member :
+                                                    1].attr_name }}</view>
+                                                <view class="attr-price">￥{{ goods.level_show === 1 ? item.price_member
+                                                    :
                                                     item.price}}</view>
                                             </view>
                                             <view class="dir-left-nowrap wholesale-number-box cross-center">
@@ -131,7 +132,8 @@
                                 class="block box-grow-0 cross-center main-center" @click.stop="numberAdd"></image>
                         </view>
                     </view>
-                    <view v-if="sign === 'wholesale'" class="total">已选<text>{{ totalNumber }}</text>件 总计<text>￥{{ totalPrice
+                    <view v-if="sign === 'wholesale'" class="total">已选<text>{{ totalNumber }}</text>件 总计<text>￥{{
+                        totalPrice
                             > 0? totalPrice : '0.00'}}</text></view>
                     <view v-if="sell_time > 0">
                         <app-sell-tip :time="sell_time" @changeTime="changeTime"></app-sell-tip>
@@ -143,7 +145,8 @@
                                 @click="cart">{{ addText }}
                             </view>
                             <view v-if="showRight" class="bd-btn box-grow-1  buy"
-                                :style="{ 'background-color': theme.background, 'color': theme.main_text }" @click="buy">
+                                :style="{ 'background-color': theme.background, 'color': theme.main_text }"
+                                @click="buy">
                                 {{ rightRemindText }}
                             </view>
                         </view>
