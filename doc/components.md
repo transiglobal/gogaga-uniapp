@@ -372,7 +372,7 @@
         data: {
           backgroundColor: "#ffffff",
           backgroundPicUrl:
-            "http://www.mgy.com/web/uploads/mall51/20190724/3d3abd2944d5d32b9a9780fd3525bb50.jpg",
+            "http://www.transiglobal.com/web/uploads/mall51/20190724/3d3abd2944d5d32b9a9780fd3525bb50.jpg",
           height: 400,
           latitude: "30.747440",
           location: "30.747440,120.784830",
@@ -407,8 +407,8 @@
             url: "",
           },
           picUrl:
-            "http://www.mgy.com/web/uploads/mall51/20190724/3d3abd2944d5d32b9a9780fd3525bb50.jpg",
-          text: "蘑菇云科技",
+            "http://www.transiglobal.com/web/uploads/mall51/20190724/3d3abd2944d5d32b9a9780fd3525bb50.jpg",
+          text: "云南传米科技",
         },
       };
     },
@@ -477,16 +477,16 @@
       return {
         data: {
           closedPicUrl:
-            "http://www.mgy.com/web/uploads/mall51/20190724/3d3abd2944d5d32b9a9780fd3525bb50.jpg",
+            "http://www.transiglobal.com/web/uploads/mall51/20190724/3d3abd2944d5d32b9a9780fd3525bb50.jpg",
           customerService: {
             opened: true,
             picUrl:
-              "http://www.mgy.com/web/uploads/mall51/20190724/3d3abd2944d5d32b9a9780fd3525bb50.jpg",
+              "http://www.transiglobal.com/web/uploads/mall51/20190724/3d3abd2944d5d32b9a9780fd3525bb50.jpg",
           },
           home: {
             opened: true,
             picUrl:
-              "http://www.mgy.com/web/uploads/mall51/20190724/3d3abd2944d5d32b9a9780fd3525bb50.jpg",
+              "http://www.transiglobal.com/web/uploads/mall51/20190724/3d3abd2944d5d32b9a9780fd3525bb50.jpg",
           },
           mApp: {
             appId: "",
@@ -501,23 +501,23 @@
             longitude: "120.763779",
             opened: true,
             picUrl:
-              "http://www.mgy.com/web/uploads/mall51/20190724/3d3abd2944d5d32b9a9780fd3525bb50.jpg",
+              "http://www.transiglobal.com/web/uploads/mall51/20190724/3d3abd2944d5d32b9a9780fd3525bb50.jpg",
           },
           navStyle: 1,
           navSwitch: 1,
           openedPicUrl:
-            "http://www.mgy.com/web/uploads/mall51/20190724/3d3abd2944d5d32b9a9780fd3525bb50.jpg",
+            "http://www.transiglobal.com/web/uploads/mall51/20190724/3d3abd2944d5d32b9a9780fd3525bb50.jpg",
           tel: {
             number: "1885813481",
             opened: true,
             picUrl:
-              "http://www.mgy.com/web/uploads/mall51/20190724/3d3abd2944d5d32b9a9780fd3525bb50.jpg",
+              "http://www.transiglobal.com/web/uploads/mall51/20190724/3d3abd2944d5d32b9a9780fd3525bb50.jpg",
           },
           useMallConfig: false,
           web: {
             opened: true,
             picUrl:
-              "http://www.mgy.com/web/uploads/mall51/20190724/3d3abd2944d5d32b9a9780fd3525bb50.jpg",
+              "http://www.transiglobal.com/web/uploads/mall51/20190724/3d3abd2944d5d32b9a9780fd3525bb50.jpg",
             url: "www.baidu.com",
           },
         },
@@ -544,9 +544,9 @@
           columns: 3,
           navs: [
             {
-              icon: "http://www.mgy.com/web/uploads/mall51/20190724/3d3abd2944d5d32b9a9780fd3525bb50.jpg",
+              icon: "http://www.transiglobal.com/web/uploads/mall51/20190724/3d3abd2944d5d32b9a9780fd3525bb50.jpg",
               icon_url:
-                "http://www.mgy.com/web/uploads/mall51/20190724/3d3abd2944d5d32b9a9780fd3525bb50.jpg",
+                "http://www.transiglobal.com/web/uploads/mall51/20190724/3d3abd2944d5d32b9a9780fd3525bb50.jpg",
               link_url: "/pages/index/index",
               name: "导航13",
               openType: "navigate",
@@ -585,8 +585,8 @@
           content:
             "sdfsdfsdfwerr2323232323232323232323232323232323232323232323232323232323232323232323",
           headerUrl:
-            "https://www.mgy.com/plugins/diy/assets/images/icon-notice-title.png",
-          icon: "http://www.mgy.com/web/uploads/mall51/20190724/3d3abd2944d5d32b9a9780fd3525bb50.jpg",
+            "https://www.transiglobal.com/plugins/diy/assets/images/icon-notice-title.png",
+          icon: "http://www.transiglobal.com/web/uploads/mall51/20190724/3d3abd2944d5d32b9a9780fd3525bb50.jpg",
           name: "公告",
           textColor: "#ffffff",
         },
@@ -612,17 +612,17 @@
         data: {
           cat_show: false,
           count: 2,
-          icon: "https://www.mgy.com/web/statics/img/app/topic/icon-topic-r.png",
+          icon: "https://www.transiglobal.com/web/statics/img/app/topic/icon-topic-r.png",
           list: [],
           logo_1:
-            "https://www.mgy.com/web/statics/img/app/topic/icon-topic-1.png",
+            "https://www.transiglobal.com/web/statics/img/app/topic/icon-topic-1.png",
           logo_2:
-            "https://www.mgy.com/web/statics/img/app/topic/icon-topic-2.png",
+            "https://www.transiglobal.com/web/statics/img/app/topic/icon-topic-2.png",
           style: "normal",
           topic_list: [
             {
               cover_pic:
-                "http://www.mgy.com/web/uploads/mall51/20190724/3d3abd2944d5d32b9a9780fd3525bb50.jpg",
+                "http://www.transiglobal.com/web/uploads/mall51/20190724/3d3abd2944d5d32b9a9780fd3525bb50.jpg",
               id: 14,
               layout: 0,
               read_count: "0人浏览",
@@ -677,7 +677,7 @@
                 children: [
                   {
                     cover_pic:
-                      "http://www.mgy.com/web/uploads/mall51/20190724/3d3abd2944d5d32b9a9780fd3525bb50.jpg",
+                      "http://www.transiglobal.com/web/uploads/mall51/20190724/3d3abd2944d5d32b9a9780fd3525bb50.jpg",
                     id: 14,
                     layout: 0,
                     read_count: "0人浏览",
@@ -697,7 +697,7 @@
             return [
               {
                 cover_pic:
-                  "http://www.mgy.com/web/uploads/mall51/20190724/3d3abd2944d5d32b9a9780fd3525bb50.jpg",
+                  "http://www.transiglobal.com/web/uploads/mall51/20190724/3d3abd2944d5d32b9a9780fd3525bb50.jpg",
                 id: 15,
                 layout: 1,
                 read_count: "0人浏览",
@@ -817,7 +817,7 @@
       goodsTagPicUrl: {
         type: String,
         default: function () {
-          return "http://www.mgy.com/plugins/diy/assets/images/goods-tag-xp.png";
+          return "http://www.transiglobal.com/plugins/diy/assets/images/goods-tag-xp.png";
         },
       },
       list: {
