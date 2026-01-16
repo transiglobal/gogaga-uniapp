@@ -48,15 +48,15 @@
                                 </view>
                                 <view class="box-grow-1 font-bold ellipsis-1">{{ mch.mch.name }}</view>
                                 <view
-                                    v-if="mch.mch.id > 0 && mch.delivery && mch.delivery.send_type === 'offline' && mch.store && mch.store.distance != '-m'"
+                                    v-if="mch.mch.id > 0 && mch.delivery && ['offline', 'dine_in'].includes(mch.delivery.send_type) && mch.store && mch.store.distance != '-m'"
                                     class="box-grow-0 dir-left-nowrap cross-center">
                                     <image src="/static/image/icon/location.png" class="mr-12"
                                         style="display: block; width: 22rpx;height: 26rpx;"></image>
                                     <view>距您{{ mch.store.distance }}</view>
                                 </view>
                             </view><!-- 商户名end -->
-                            <template v-if="mch.delivery && mch.delivery.send_type === 'offline'">
-                                <!-- 自提门店信息start -->
+                            <template v-if="mch.delivery && ['offline', 'dine_in'].includes(mch.delivery.send_type)">
+                                <!-- 自提/堂食门店信息start -->
                                 <view v-if="mch.no_store && mch.no_store === true" :class="[themeTextClass]"
                                     :style="{ 'color': !is_gift ? theme.color : '', 'paddding': '10rpx 0' }">
                                     暂无门店，请选择其他配送方式
@@ -184,7 +184,7 @@
                                         :style="{ 'color': !is_gift ? theme.color : '' }">
                                         <template v-if="mch.member_discount > 0">-¥{{ mch.member_discount }}</template>
                                         <template v-else-if="mch.member_discount < 0">+¥{{ 0 - mch.member_discount
-                                            }}</template>
+                                        }}</template>
                                         <template v-else>¥0.00</template>
                                     </view>
                                 </view>
@@ -228,7 +228,7 @@
                                     <view class="box-grow-0" :class="[themeTextClass]"
                                         :style="{ 'color': !is_gift ? theme.color : '' }">
                                         <template v-if="mch.full_reduce_discount > 0">-¥{{ mch.full_reduce_discount
-                                            }}</template>
+                                        }}</template>
                                         <template v-else-if="mch.full_reduce_discount < 0">+¥{{ 0 -
                                             mch.full_reduce_discount }}</template>
                                     </view>
@@ -315,7 +315,7 @@
                                             style="padding: 12rpx 22rpx 12rpx 0;" @click="navigateSvip(mchIndex)">
                                             <view class="vip-card-name" style="margin-right: 10rpx; line-height: 1.05;">
                                                 <template v-if="mch.vip_card_detail">{{ mch.vip_card_detail.name
-                                                    }}</template>
+                                                }}</template>
                                                 <template v-else>请选择</template>
                                             </view>
                                             <image src="/static/image/icon/order-submit/arrow-right-a.png"
@@ -325,7 +325,8 @@
                                 </view>
                             </view>
                         </template>
-                        <template v-if="mch.show_express_price !== false && mch.delivery.send_type !== 'offline'">
+                        <template
+                            v-if="mch.show_express_price !== false && !['offline', 'dine_in'].includes(mch.delivery.send_type)">
                             <!-- 运费信息start -->
                             <view class="line"></view>
                             <view class="dir-left-nowrap cross-center"
@@ -486,7 +487,7 @@
             <view class="weekly-dialog-content dir-top-nowrap main-center">
                 <view class="weekly-dialog-title">配送日期</view>
                 <view class="weekly-dialog-text" v-if="week.week_type == 5 && week.week_val">{{ week.week_val.week_val
-                    }}
+                }}
                 </view>
                 <view class="weekly-dialog-item dir-left-wrap" v-if="week.week_type == 6">
                     <view v-for="item in dateList" :key="item.day" :class="item.active ? 'active' : ''"
